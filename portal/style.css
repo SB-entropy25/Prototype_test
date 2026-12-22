@@ -922,4 +922,6 @@ main button[data-set]:disabled{cursor:default;opacity:.55}main .linkbtn[data-set
 [data-theme=dark] .navbar{background:rgba(34,38,46,.95)}[data-theme=dark] .subs button{background:rgba(34,38,46,.94)}[data-theme=dark] .tape{background:rgba(196,178,128,.6)}[data-theme=dark] .sticky li i{background:rgba(255,255,255,.1)}[data-theme=dark] .mmbox{background:rgba(255,255,255,.1)}
 [data-theme=dark] .board{background:repeating-linear-gradient(45deg,rgba(255,255,255,.022) 0 3px,transparent 3px 7px),#20362b;border-color:#5c4230}[data-theme=dark] .jump a.star{background:#2f5a45}[data-theme=dark] .jump a.star span{color:#ffe08a}
 [data-theme=dark] :is(.hud,.tip,.toast){--ink:#3b4250}[data-theme=dark] .ckgo{background:#c0392b;color:#fff}[data-theme=dark] .ckgo:hover{background:#a53024}[data-theme=dark] .ck{background:rgba(10,13,20,.66)}[data-theme=dark] .scrim{background:rgba(5,8,14,.6)}[data-theme=dark] .rtk [data-rt=mark][aria-pressed=true]{color:#2b2205}
-@media (max-width:760px){.thm{padding:8px;min-height:36px}.thm span{display:none}}
+footer .by{margin:8px 0 0;font-size:14px;font-weight:600}
+.vid .ckt{flex-wrap:wrap;gap:8px 14px}.vseg{margin:0 auto 0 6px}.vseg button{white-space:nowrap}
+@media (max-width:760px){.vseg{order:3;margin:0}.thm{padding:8px;min-height:36px}.thm span{display:none}}

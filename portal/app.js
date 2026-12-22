@@ -1821,8 +1821,14 @@ themeUI();
 /* the walkthrough video: nothing loads until it is opened */
 function openVid() { clearTimeout(S.ck && S.ck.tm); const v = $('#vid video'); $('#vid').showModal(); v.focus(); v.play().catch(() => {}); }
 // Space or K: play and pause. Left and right: 5 seconds back and ahead. They work wherever the focus is inside the window
-$('#vid').addEventListener('keydown', e => { const v = $('#vid video'), d = { ArrowRight: 5, ArrowLeft: -5 }[e.key]; if (e.ctrlKey || e.metaKey || e.altKey || e.target.id === 'vidX' && e.key === ' ') return; if (d) v.currentTime = Math.max(0, Math.min((v.duration || 0) - .1, v.currentTime + d)); else if (e.key === ' ' || e.key === 'k') { if (v.paused) v.play().catch(() => {}); else v.pause(); } else return; e.preventDefault(); e.stopPropagation(); }, true);
+$('#vid').addEventListener('keydown', e => { const v = $('#vid video'), d = { ArrowRight: 5, ArrowLeft: -5 }[e.key]; if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('button') && e.key === ' ') return; if (d) v.currentTime = Math.max(0, Math.min((v.duration || 0) - .1, v.currentTime + d)); else if (e.key === ' ' || e.key === 'k') { if (v.paused) v.play().catch(() => {}); else v.pause(); } else return; e.preventDefault(); e.stopPropagation(); }, true);
 { let t; for (const n of ['seeked', 'volumechange']) $('#vid video').addEventListener(n, () => { clearTimeout(t); t = setTimeout(() => { if ($('#vid').open) $('#vid video').focus(); }, 250); }); }      // the browser's own sliders keep the keys to themselves, so hand the focus back
+// two voices, one picture: switching keeps the moment, and the choice is remembered on this device
+const VOICE = { indian: 'walkthrough-indian.mp4?v=53', universal: 'walkthrough.mp4?v=53' }; let vidAt = 0;
+function vidVoice(k) { const v = $('#vid video'), was = !v.paused; if (v.readyState) vidAt = v.currentTime; document.querySelectorAll('#vid [data-voice]').forEach(b => b.setAttribute('aria-pressed', b.dataset.voice === k)); if (v.getAttribute('src') === VOICE[k]) return; if (vidAt) v.preload = 'metadata'; v.src = VOICE[k]; if (was) v.play().catch(() => {}); }
+$('#vid video').addEventListener('loadedmetadata', e => { if (vidAt) e.target.currentTime = vidAt; vidAt = 0; });
+document.querySelectorAll('#vid [data-voice]').forEach(b => b.addEventListener('click', () => { store.set('voice', b.dataset.voice); vidVoice(b.dataset.voice); }));
+vidVoice(VOICE[store.get('voice')] ? store.get('voice') : 'universal');
 $('#vidOpen').addEventListener('click', openVid);
 $('#vidX').addEventListener('click', () => $('#vid').close()); $('#vid').addEventListener('close', () => $('#vid video').pause()); $('#vid').addEventListener('click', e => { if (e.target.id === 'vid') $('#vid').close(); });
 D.tests.forEach(t => applyGuesses(t));
