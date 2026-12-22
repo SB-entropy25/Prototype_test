@@ -16,9 +16,9 @@ const pct = a => a == null ? '–' : Math.round(a * 100) + '%';
 const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(Math.round(n));
 const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const dt = s => new Date(s + 'T00:00:00').toLocaleDateString('en-IN', { day: 'numeric', month: 'short' });
-const accCol = a => a == null ? '#b8b4ab' : a < .5 ? '#c0392b' : a < .65 ? '#d9822b' : a < .8 ? '#86a33a' : '#2e7a4b';
-const CAP = ['#f2c230', '#3d8b52', '#3a66b5'];
-const SEC = { Physics: '#3f6fb0', Chemistry: '#2f8a7a', English: '#c2703a', 'Logical Reasoning': '#8b62b3', Mathematics: '#b38f2a' };
+const accCol = a => a == null ? 'var(--c-b8b4ab)' : a < .5 ? 'var(--c-c0392b)' : a < .65 ? 'var(--c-d9822b)' : a < .8 ? 'var(--c-86a33a)' : 'var(--c-2e7a4b)';
+const CAP = ['var(--c-f2c230)', 'var(--c-3d8b52)', 'var(--c-3a66b5)'];
+const SEC = { Physics: 'var(--c-3f6fb0)', Chemistry: 'var(--c-2f8a7a)', English: 'var(--c-c2703a)', 'Logical Reasoning': 'var(--c-8b62b3)', Mathematics: 'var(--c-b38f2a)' };
 const short = s => ({ Bonus: 'Bonus', 'Logical Reasoning': 'LR', Mathematics: 'Maths', Chemistry: 'Chem', Physics: 'Phy', English: 'Eng' }[s] || s);
 const secOf = n => n <= 30 ? 'Physics' : n <= 60 ? 'Chemistry' : n <= 70 ? 'English' : n <= 90 ? 'Logical Reasoning' : n <= 130 ? 'Mathematics'
   : ['Physics', 'Chemistry', 'Mathematics', 'Logical Reasoning'][Math.floor((n - 131) / 3)];
@@ -31,10 +31,10 @@ const cutL = c => c.cutoff + (c.off ? ` (${c.yr})` : '');
 const T = () => D.tests[S.mock - 1];
 const prevT = () => D.tests[S.mock - 2];
 const QUAL = {
-  perfect: ['Perfect', '#2e7a4b', 'Right, and inside both time limits'], overtime: ['Overtime', '#d9822b', 'Over 2× your subject average and slower than the class, or over 1.75× the class time for that question'],
-  confused: ['Confused', '#8b62b3', 'A second full fight, or 2+ option changes'], wasted: ['Too fast, wrong', '#e0796b', 'Wrong in under half the class time, and well under your own average'],
-  plain_wrong: ['Wrong', '#c0392b', 'Wrong, but not from rushing'], guess: ['Guessed', '#d0467f', 'Answered so fast it looks like a guess'],
-  dead: ['Dead time', '#8f9198', 'Worked on it, then left it blank'], skipped: ['Skipped', '#d6d0c3', 'Left blank after a glance'],
+  perfect: ['Perfect', 'var(--c-2e7a4b)', 'Right, and inside both time limits'], overtime: ['Overtime', 'var(--c-d9822b)', 'Over 2× your subject average and slower than the class, or over 1.75× the class time for that question'],
+  confused: ['Confused', 'var(--c-8b62b3)', 'A second full fight, or 2+ option changes'], wasted: ['Too fast, wrong', 'var(--c-e0796b)', 'Wrong in under half the class time, and well under your own average'],
+  plain_wrong: ['Wrong', 'var(--c-c0392b)', 'Wrong, but not from rushing'], guess: ['Guessed', 'var(--c-d0467f)', 'Answered so fast it looks like a guess'],
+  dead: ['Dead time', 'var(--c-8f9198)', 'Worked on it, then left it blank'], skipped: ['Skipped', 'var(--c-d6d0c3)', 'Left blank after a glance'],
 };
 const MIST = { misread: ['Misread the question', 'You told us you misread it'], unstudied: ['Not studied yet', 'You told us this chapter is still pending'], silly: ['Silly slip', 'Easy question, wrong'], concept: ['Concept gap', 'Normal time, still wrong'], rushed: ['Answered too fast', 'Wrong in under half the class time, and well under your own average'],
   time_sink: ['Time sink', 'Fought it long, still wrong'], changed_correct_to_wrong: ['Changed right → wrong', 'You had it right first'], guess: ['Guess', 'Looked like a guess'] };
@@ -254,8 +254,8 @@ function whyUI(x) {
 function guessCard(t) {
   const G = t.sheet.filter(x => x.gx), mine = G.filter(x => x.mine), ask = G.filter(x => !x.mine), r = G.filter(x => x.st === 'correct'), w = G.length - r.length, a = solvedAcc(t);
   return `<h4>Your guesses ${NEW}</h4>${G.length ? `<p class="lead"><b>${G.length}</b> guessed: ${r.length} right, ${w} wrong, <b class="${3 * r.length - w < 0 ? 'red' : 'green'}">${sg(3 * r.length - w)}</b>. On the ones you really solved, your accuracy is <b>${pct(a)}</b>${Math.abs(a - t.score.acc) >= .01 ? `, not ${pct(t.score.acc)}` : ''}.</p>
-     <div class="stackbar" style="margin-bottom:6px">${[[mine.length, '#d0467f', 'marked by you'], [ask.length, '#eba9c6;color:#5b1836', 'look like guesses']].filter(z => z[0]).map(([v, c, l]) => `<span style="flex:${v};background:${c}" data-tip="<b>${v}</b> ${l}">${v}</span>`).join('')}</div>
-     <div class="legend"><span><i style="background:#d0467f"></i>marked by you</span><span><i style="background:#eba9c6"></i>looks like a guess</span></div>
+     <div class="stackbar" style="margin-bottom:6px">${[[mine.length, 'var(--c-d0467f)', 'marked by you'], [ask.length, 'var(--c-eba9c6);color:var(--c-5b1836)', 'look like guesses']].filter(z => z[0]).map(([v, c, l]) => `<span style="flex:${v};background:${c}" data-tip="<b>${v}</b> ${l}">${v}</span>`).join('')}</div>
+     <div class="legend"><span><i style="background:var(--c-d0467f)"></i>marked by you</span><span><i style="background:var(--c-eba9c6)"></i>looks like a guess</span></div>
      ${ask.length ? `<div class="gm"><span><b>${ask.length}</b> ${ask.length === 1 ? 'looks like a guess. Was it?' : 'look like guesses. Were they?'}</span><button data-gall="me">Yes, mark ${ask.length === 1 ? 'it' : 'all ' + ask.length}</button><button data-gall="no">No, I solved them</button></div>` : ''}
      ${r.length ? `<div class="whatif"><b>${r.length}</b> came right by luck. Revise ${r.length === 1 ? 'it' : 'them'} like wrong ones.<div class="chips" data-in="lucky" style="margin-top:8px">${r.slice(0, 9).map(x => chip(x.n, 'c')).join('')}</div></div>` : ''}`
     : `<p class="lead">None. Everything you answered, you worked out.</p>`}
@@ -265,7 +265,7 @@ function guessCard(t) {
 
 /* ═════ easy first: did you judge quick, long and hard ones right? ═════ */
 D.tests.forEach(t => t.sheet.forEach(x => { x.typ = t.typical; }));      // class time on the middle question of that paper
-const KIND = { quick: ['Quick ones', '#2e7a4b', 'Take on sight'], long: ['Simple but long', '#d9822b', 'Save for round 2'], hard: ['Hard', '#c0392b', 'Leave fast, try last'] };
+const KIND = { quick: ['Quick ones', 'var(--c-2e7a4b)', 'Take on sight'], long: ['Simple but long', 'var(--c-d9822b)', 'Save for round 2'], hard: ['Hard', 'var(--c-c0392b)', 'Leave fast, try last'] };
 const kindOf = x => x.d === 'H' || x.coh < 40 ? 'hard' : x.cls > x.typ ? 'long' : 'quick';
 const took = x => x.h.length && x.h[0][4] === 'answered' && !x.gx;                          // answered the first time you opened it
 const trap = x => kindOf(x) === 'long' && isMain(x) && !x.gx && x.h.length > 0 && (took(x) ? x.h[0][1] > x.lim || x.st === 'wrong' : x.h[0][1] > x.lv);      // a long one that pulled you in on the first look
@@ -281,14 +281,14 @@ function renderPick() {
   const see = q.n ? q.spotted / q.n : 1, qa = q.right + q.wrong ? q.right / (q.right + q.wrong) : 0, tr = l.n ? P.traps.length / l.n : 0, walked = q.n - q.spotted, unseen = q.X.filter(x => !x.h.length).length;
   const lostMin = sum(h.X.filter(x => x.st !== 'correct'), x => x.t) / 60;
   const head = unseen >= 4 ? [`${unseen} quick ones never got opened`, 'bad'] : see < .8 ? [`You walked past ${walked} quick ones`, 'bad'] : qa < .75 ? ['You find the quick ones, then slip on them', 'bad'] : tr > .25 ? ['You spot quick ones well. Long ones still pull you in', 'meh'] : ['Good judging: quick ones first, long ones later', 'good'];
-  const col = { first: '#2e7a4b', later: '#b9d5c1;color:#17321f', wrong: '#c0392b', guess: '#d0467f', blank: '#85888f' };
+  const col = { first: 'var(--c-2e7a4b)', later: 'var(--c-b9d5c1);color:var(--on-pale)', wrong: 'var(--c-c0392b)', guess: 'var(--c-d0467f)', blank: 'var(--c-85888f)' };
   const bar = z => `<span class="stackbar">${[[z.first, 'first', 'right on the first look'], [z.right - z.first, 'later', 'right on coming back'], [z.wrong, 'wrong', 'wrong'], [z.guess, 'guess', 'guessed'], [z.blank, 'blank', 'left blank']].filter(a => a[0]).map(([n, c, s]) => `<span style="flex:${n};background:${col[c]}" data-tip="<b>${n}</b> ${s}">${n}</span>`).join('')}</span>`;
   const V = { quick: unseen >= 4 ? [`${unseen} never opened`, 'bad'] : walked >= .1 * q.n && walked >= 3 ? [`missed ${walked} on sight`, see < .8 ? 'bad' : 'meh'] : qa < .75 ? ['spotted, but slipped', 'meh'] : ['well picked', 'good'],
     long: !l.n ? ['none here', 'n'] : tr > .4 ? ['pulled you in', 'bad'] : tr > .25 ? ['some traps', 'meh'] : ['well judged', 'good'], hard: !h.n ? ['none here', 'n'] : lostMin >= 25 ? ['fought too long', 'bad'] : lostMin >= 15 ? ['a bit long', 'meh'] : ['under control', 'good'] };
   const say = { quick: `<b>${q.right} of ${q.n}</b> right${q.wrong ? `, ${q.wrong} wrong (−${4 * q.wrong})` : ''}`, long: P.traps.length ? `<b>${P.traps.length} of ${l.n}</b> should have waited: wrong or over time at first look` : `<b>${l.right} of ${l.n}</b> right`, hard: `<b>${h.right} of ${h.n}</b> right. <b>${Math.round(lostMin)} min</b> went to the ones you didn't get` };
   const mx = Math.max(q.per10, l.per10, h.per10, 1), row = z => `<button class="krow" data-set="pk:${z.k}" ${z.n ? '' : 'disabled'}><span class="kn"><b>${KIND[z.k][0]}</b><small>${KIND[z.k][2]}</small></span><span class="kb">${bar(z)}<em>${say[z.k]}</em></span>
       <span class="kp" data-tip="Marks you made every 10 minutes on these"><i style="width:${Math.max(3, 100 * Math.max(0, z.per10) / mx)}%;background:${KIND[z.k][1]}"></i><b>${Math.round(z.per10)}</b></span><span class="pill ${V[z.k][1]}">${V[z.k][0]}</span></button>`;
-  const cell = (s, k) => { const z = P.of(k, s); return z.n ? `<td><button data-set="pk:${k}|${s}" style="color:${z.right / z.n < .5 ? '#c0392b' : z.right / z.n >= .8 ? '#2e7a4b' : 'inherit'}">${z.right}<small>/${z.n}</small></button></td>` : '<td class="muted">–</td>'; };
+  const cell = (s, k) => { const z = P.of(k, s); return z.n ? `<td><button data-set="pk:${k}|${s}" style="color:${z.right / z.n < .5 ? 'var(--c-c0392b)' : z.right / z.n >= .8 ? 'var(--c-2e7a4b)' : 'inherit'}">${z.right}<small>/${z.n}</small></button></td>` : '<td class="muted">–</td>'; };
   const B = P.of('quick', st.s), H = P.of('hard', st.s), L = P.of('long', st.s), miss = B.X.filter(x => x.st !== 'correct' || x.gx), nm = short(st.s);
   const tough = !B.n ? `<p>No quick ones in ${st.s} this time. Take it last.</p>` : miss.length >= 2 ? `<p><b>${B.n} quick ones</b> were in it, worth ${3 * B.n} marks. You solved ${B.right}. ${H.min >= B.min && H.n ? `Meanwhile its hard ones took <b>${Math.round(H.min)} min for ${H.marks < 0 ? '−' + -H.marks : plural(H.marks, 'mark')}</b>.` : ''}</p><div class="chips" data-in="pkx:${st.s}">${miss.slice(0, 8).map(x => chip(x.n, x.st === 'wrong' ? 'w' : '')).join('')}</div>`
     : `<p>You solved <b>${B.right} of its ${B.n}</b> quick ones: good judging.${L.n >= 3 ? ` The marks now sit in the long ones, ${L.right} of ${L.n} right.` : ''}</p>`;
@@ -316,7 +316,7 @@ function spotsHTML(all) {
   const box = (k, h, d, todo, none) => { const L = A.filter(c => c.spot === k); return `<div class="spot ${k}"><h5>${h} <b>${L.length}</b></h5><p>${d}</p>${L.length ? L.slice(0, 4).map(c => `<button data-set="ch:${c.ch}"><span>${c.ch}<small>${short(c.sec)}</small></span><span class="dts" data-tip="${c.sr} right · ${c.sw} wrong · ${c.no} left or guessed, of ${c.n}">${dots(c)}</span><em>${c.lost ? '−' + c.lost : '0'}</em></button>`).join('') + (L.length > 4 ? `<div class="small">and ${L.slice(4).map(c => `<button class="linkbtn" data-set="ch:${c.ch}">${c.ch}</button>`).join(', ')}</div>` : '') + `<div class="do"><b>Do this:</b> ${todo}</div>` : `<div class="do">${none}</div>`}</div>`; };
   const nw = A.some(c => c.spot === 'new');
   return `<div class="spots${nw ? ' three' : ''}">${nw ? box('new', 'Not studied yet', 'You told us. These are not mistakes, just pending.', 'finish the chapter first. Until then, skip its questions on sight.', '') : ''}${box('weak', 'Weak spots', 'More than half left blank or guessed. You avoid these.', 'learn the basics first, then 10 easy questions. No timer yet.', 'None. You really try something from every chapter.')}${box('prac', 'Practice spots', 'You try them, but get more wrong than right.', '15 timed questions, then redo the ones you got wrong.', 'None. Where you try, you mostly get it.')}</div>
-    <div class="legend"><span><i style="background:#2e7a4b;border-radius:50%"></i>right</span><span><i style="background:#c0392b;border-radius:50%"></i>wrong</span><span><i class="dho"></i>left blank or guessed</span><span>chapters with 2+ questions</span></div>`;
+    <div class="legend"><span><i style="background:var(--c-2e7a4b);border-radius:50%"></i>right</span><span><i style="background:var(--c-c0392b);border-radius:50%"></i>wrong</span><span><i class="dho"></i>left blank or guessed</span><span>chapters with 2+ questions</span></div>`;
 }
 
 /* ═════ what kind of mock was this, and the plan for the next one ═════ */
@@ -442,18 +442,18 @@ function road(t) {
   const sc = t.score.total, P = story(t), tot = t.potential.total, tg = dreams(t);
   const W = small.matches ? 400 : 1000, L = small.matches ? 16 : 30, R = W - L, Y = 52, LBL = small.matches ? 118 : 130, near = tg.filter(c => c.cutoff > sc - 25);
   const lo = sc - 12, hi = Math.max(tot, ...near.map(c => c.cutoff)) + 10, x = v => L + (R - L) * (v - lo) / (hi - lo);
-  const G = ['#2e7a4b', '#4f9367', '#75ad87', '#9cc6a9', '#c0dcc8'];
-  let g = `<line x1="${L}" x2="${R}" y1="${Y}" y2="${Y}" stroke="#d9d0bd" stroke-width="14" stroke-linecap="round"/>`, run = sc;
+  const G = ['var(--c-2e7a4b)', 'var(--c-4f9367)', 'var(--c-75ad87)', 'var(--c-9cc6a9)', 'var(--c-c0dcc8)'];
+  let g = `<line x1="${L}" x2="${R}" y1="${Y}" y2="${Y}" stroke="var(--c-d9d0bd)" stroke-width="14" stroke-linecap="round"/>`, run = sc;
   P.forEach((s, i) => { const a = x(run), b = x(run + s.marks); run += s.marks; const w = b - a;
     g += `<rect x="${a + 1}" y="${Y - 10}" width="${Math.max(3, w - 2)}" height="20" rx="4" fill="${G[i]}" data-set="${s.set}" style="cursor:pointer" data-tip="<b>+${s.marks}</b> ${s.title}"/>
-      ${w > (i === P.length - 1 ? 46 : 26) ? `<text x="${(a + b) / 2}" y="${Y + 5}" text-anchor="middle" font-family="Bahnschrift" font-size="13" font-weight="600" fill="${i < 2 ? '#fff' : '#17321f'}" pointer-events="none">+${s.marks}</text>` : ''}
-      ${w > 26 && i < 3 ? `<circle cx="${Math.min((a + b) / 2, x(tot) - 30)}" cy="${Y - 23}" r="9" fill="#23262d"/><text x="${Math.min((a + b) / 2, x(tot) - 30)}" y="${Y - 19}" text-anchor="middle" font-family="Bahnschrift" font-size="11.5" fill="#fff">${i + 1}</text>` : ''}`; });
-  g += `<circle cx="${x(sc)}" cy="${Y}" r="11" fill="#23262d" stroke="#fbf8f1" stroke-width="3"/><text x="${x(sc)}" y="${Y - 20}" text-anchor="middle" font-family="Bahnschrift" font-size="19" font-weight="700" fill="#23262d">${sc}</text>
-    <circle cx="${x(tot)}" cy="${Y}" r="11" fill="#fbf8f1" stroke="#2e7a4b" stroke-width="4"/><text x="${x(tot)}" y="${Y - 20}" text-anchor="middle" font-family="Bahnschrift" font-size="19" font-weight="700" fill="#2e7a4b">${tot}</text>`;
+      ${w > (i === P.length - 1 ? 46 : 26) ? `<text x="${(a + b) / 2}" y="${Y + 5}" text-anchor="middle" font-family="Bahnschrift" font-size="13" font-weight="600" fill="${i < 2 ? 'var(--c-fff)' : 'var(--c-17321f)'}" pointer-events="none">+${s.marks}</text>` : ''}
+      ${w > 26 && i < 3 ? `<circle cx="${Math.min((a + b) / 2, x(tot) - 30)}" cy="${Y - 23}" r="9" fill="var(--c-23262d)"/><text x="${Math.min((a + b) / 2, x(tot) - 30)}" y="${Y - 19}" text-anchor="middle" font-family="Bahnschrift" font-size="11.5" fill="var(--c-fff)">${i + 1}</text>` : ''}`; });
+  g += `<circle cx="${x(sc)}" cy="${Y}" r="11" fill="var(--c-23262d)" stroke="var(--c-fbf8f1)" stroke-width="3"/><text x="${x(sc)}" y="${Y - 20}" text-anchor="middle" font-family="Bahnschrift" font-size="19" font-weight="700" fill="var(--c-23262d)">${sc}</text>
+    <circle cx="${x(tot)}" cy="${Y}" r="11" fill="var(--c-fbf8f1)" stroke="var(--c-2e7a4b)" stroke-width="4"/><text x="${x(tot)}" y="${Y - 20}" text-anchor="middle" font-family="Bahnschrift" font-size="19" font-weight="700" fill="var(--c-2e7a4b)">${tot}</text>`;
   const ends = []; let rows = 1;
   near.map((c, i) => [c, tg.indexOf(c)]).sort((a, b) => a[0].cutoff - b[0].cutoff).forEach(([c, i]) => { const px = x(c.cutoff), end = px > R - 60, ok = c.cutoff <= tot, a = end ? px - LBL : px - LBL / 2; let row = 0; while (ends[row] > a) row++; ends[row] = a + LBL + 4; rows = Math.max(rows, row + 1);
-    g += `<line x1="${px}" x2="${px}" y1="${Y + 10}" y2="${Y + 27 + row * 18}" stroke="#85888f" stroke-width="1.5"/><path d="M${px} ${Y + 14} l7 8 l-7 8 l-7 -8 z" fill="${CAP[i]}" stroke="#fbf8f1" stroke-width="1.5"/>
-      <text x="${px}" y="${Y + 43 + row * 18}" text-anchor="${end ? 'end' : 'middle'}" font-size="13" fill="#23262d">${c.campus} ${c.short} <tspan font-family="Bahnschrift" fill="#5a5e67">${c.cutoff}${ok && c.cutoff > sc ? ' ✓' : ''}</tspan></text>`; });
+    g += `<line x1="${px}" x2="${px}" y1="${Y + 10}" y2="${Y + 27 + row * 18}" stroke="var(--c-85888f)" stroke-width="1.5"/><path d="M${px} ${Y + 14} l7 8 l-7 8 l-7 -8 z" fill="${CAP[i]}" stroke="var(--c-fbf8f1)" stroke-width="1.5"/>
+      <text x="${px}" y="${Y + 43 + row * 18}" text-anchor="${end ? 'end' : 'middle'}" font-size="13" fill="var(--c-23262d)">${c.campus} ${c.short} <tspan font-family="Bahnschrift" fill="var(--c-5a5e67)">${c.cutoff}${ok && c.cutoff > sc ? ' ✓' : ''}</tspan></text>`; });
   return `<div class="roadx"><svg viewBox="0 0 ${W} ${102 + Math.max(0, rows - 1) * 18}" role="img" aria-label="From ${sc} today to ${tot} with the fixable marks">${g}</svg></div>`;
 }
 /* a careful but slow student has few bad habits: the leak is the questions they never reached */
@@ -471,7 +471,7 @@ function renderBoard() {
     redo: s => `Use the time you had left on the guesses that suit you best, at your own accuracy for easy, medium and hard. Minus what the guesses really gave.`,
     time: () => `Stop every long fight at the limit. You lose the ${t.overtime.forgone} marks those extra minutes earned, and use the ${t.overtime.freed_min} min on questions you guessed or left, at your own accuracy for easy, medium and hard.` };
   const held = k => { const s = t.potential.steps.find(z => z.key === k), n = stepQs(t, s).length - s.qs.length; return n > 0 ? ` ${n} more came after ${cmin(C.go.min)}, so ${n === 1 ? 'it is' : 'they are'} already inside the bonus number.` : ''; };
-  const card = (c, i) => `<article class="paper note n${i + 1} ${i ? '' : 'lead1'} ${!i && LD.kind === 'habit' ? 'top1' : ''}" style="--g:${['#2e7a4b', '#4f9367', '#75ad87'][i]}"><i class="pinx"></i>
+  const card = (c, i) => `<article class="paper note n${i + 1} ${i ? '' : 'lead1'} ${!i && LD.kind === 'habit' ? 'top1' : ''}" style="--g:${['var(--c-2e7a4b)', 'var(--c-4f9367)', 'var(--c-75ad87)'][i]}"><i class="pinx"></i>
       <div class="nh"><span class="nl"><span class="no">${i + 1}</span>${!i && LD.kind === 'habit' ? '<span class="lbl r">Biggest loss</span>' : ''}</span><span class="stake">+${c.marks}<small>marks</small></span></div>
       <h3>${c.title}</h3><p>${c.body}</p>
       ${c.calc ? `<dl class="calc">${c.calc.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
@@ -484,8 +484,8 @@ function renderBoard() {
   const study = `<article class="paper note study ${big ? 'top1 wide' : ''}"><i class="pinx"></i><div class="nh"><span class="nl"><span class="lbl ${big ? 'r' : ''}">${big ? 'Biggest loss' : 'Study first'}</span></span><span class="stake">−${Math.round(st.gap)}<small>vs ${st.vs}</small></span></div>
         <div class="sg"><div><h3>${st.s}: ${String(st.me.marks).replace('-', '−')} of ${st.max}${st.was != null && Math.abs(st.me.marks - st.was) >= 10 ? `, ${st.me.marks < st.was ? 'down' : 'up'} from ${st.was}` : ''}</h3>
         <p>${st.wrong} wrong${st.blank >= 5 ? ` and <b>${st.blank} blank</b>` : ''} here. ${((w, c) => !w ? '' : !c ? 'None of the wrong ones are concept gaps, they are habits (slips, speed, changes, guesses).' : c === w ? (w === 1 ? 'The wrong one is a concept gap.' : `All ${w} wrong ones are concept gaps.`) : `<b>${c}</b> ${c === 1 ? 'is a concept gap' : 'are concept gaps'}, the other ${w - c === 1 ? 'one is a habit' : `${w - c} are habits`} (slips, speed, changes, guesses).`)(st.wrong, st.concept)}${st.pend ? ` ${st.pend} ${st.pend === 1 ? 'is' : 'are'} from chapters you haven’t studied yet.` : ''}${big && sq.n >= 3 ? ` You solved ${sq.right} of its ${sq.n} quick ones.` : ''}${st.worst.length ? ' Start with:' : ''}</p>
-        ${st.worst.length ? `<div class="chips">${st.worst.map(([c, v]) => `<button class="ch" style="border-color:#c0392b" data-set="ch:${c}">${v.spot ? `<small>${{ new: 'not studied', weak: 'learn' }[v.spot] || 'practise'}</small> ` : ''}${c} <b>${v.r}/${v.n}</b></button>`).join('')}</div>` : ''}</div>
-        ${big ? `<div><div class="cmp">${prev ? bar(`Mock ${prev.mock}`, prev.compare.you[st.s].marks, '#b8b4ab') : ''}${bar('This mock', st.me.marks, '#c0392b')}${bar(st.vs, st.me.marks + st.gap, '#2e7a4b')}</div>${week ? `<div class="fix"><b>This week:</b> ${week}</div>` : ''}</div>` : ''}</div>
+        ${st.worst.length ? `<div class="chips">${st.worst.map(([c, v]) => `<button class="ch" style="border-color:var(--c-c0392b)" data-set="ch:${c}">${v.spot ? `<small>${{ new: 'not studied', weak: 'learn' }[v.spot] || 'practise'}</small> ` : ''}${c} <b>${v.r}/${v.n}</b></button>`).join('')}</div>` : ''}</div>
+        ${big ? `<div><div class="cmp">${prev ? bar(`Mock ${prev.mock}`, prev.compare.you[st.s].marks, 'var(--c-b8b4ab)') : ''}${bar('This mock', st.me.marks, 'var(--c-c0392b)')}${bar(st.vs, st.me.marks + st.gap, 'var(--c-2e7a4b)')}</div>${week ? `<div class="fix"><b>This week:</b> ${week}</div>` : ''}</div>` : ''}</div>
         <div class="acts">${st.blank > st.wrong ? openBtn('sec:' + st.s + '~blank', `See the ${st.blank} blank`) : openBtn('sec:' + st.s + '~wrong', `See the ${st.wrong} wrong`)}<a href="#compare">Where the gap is →</a></div></article>`;
   $('#board').innerHTML = `<div class="bh"><h2>Check these first <span class="new">Must see</span></h2>
       <p>${big ? `<b>${st.s}</b> cost you the most. ` : ''}${tot - sc <= 0 ? `Your habits are clean. What is missing is <b>${rc ? 'speed' : 'study'}</b>` : `<b>${tot - sc} marks</b> ${big ? 'across the paper ' : ''}were yours without studying anything new`}${crossed.length ? `. Enough for <b>${crossed.map(c => c.campus + ' ' + c.short).join(' and ')}</b>` : ''}.</p></div>
@@ -493,7 +493,7 @@ function renderBoard() {
     <div class="paper roadp">${road(t)}<div class="small roadc">Your score, plus each fix below. Official BITSAT ${t.year} cutoffs, the year this paper is based on.</div>
       ${small.length ? `<div class="alsos">Smaller ones: ${small.map(s => `<button data-set="${s.set}"><b>+${s.marks}</b> ${s.title}</button>`).join('')}</div>` : ''}
       ${A.length ? `<details class="more"><summary>The logic behind each number</summary>${A.map((s, i) => `<p><b>${i + 1}. ${s.title} (+${s.marks}).</b> ${HOW[s.key](t.potential.steps.find(z => z.key === s.key))}${held(s.key)}</p>`).join('')}<p>No question is counted twice. Concept gaps are left out, because those need study. Estimates, not promises.</p></details>` : ''}</div>
-    <div class="notes3">${rc ? `<article class="paper note reach" style="--g:#2a4b97"><i class="pinx"></i><div class="nh"><span class="lbl b">Speed</span><span class="stake">${rc.n}<small>left blank</small></span></div>
+    <div class="notes3">${rc ? `<article class="paper note reach" style="--g:var(--c-2a4b97)"><i class="pinx"></i><div class="nh"><span class="lbl b">Speed</span><span class="stake">${rc.n}<small>left blank</small></span></div>
       <h3>${rc.q} quick ones were still waiting</h3><p>At your <b>${pct(rc.a)}</b> they were worth about <b>${sg(rc.worth)}</b>, and the class needs only ${rc.need} min for all of them. You take ${mmss(rc.me)} a question${rc.me > rc.cl * 1.1 ? `, the class takes ${mmss(rc.cl)} on the same ones` : ''}.</p>
       <div class="chips" data-in="reach" style="margin-bottom:12px">${t.sheet.filter(getSet('reach').fn).slice(0, 12).map(x => chip(x.n, '')).join('')}</div>
       <div class="fix"><b>Next mock:</b> ${roundOne(t)}</div>
@@ -507,7 +507,7 @@ function renderBoard() {
 }
 
 /* ═════ 3a. bonus: go or stay? Every word about the bonus on this page comes from t.call, which bonus_call.py decides ═════ */
-const CODE = { skip: ['avoid', '#c0392b'], early: ['too early', '#c9c2b3'], unseen: ['new ones first', '#a9aab0'], redo: ['solve your guesses', '#d98bb0'], busy: ['stay', '#2e7a4b'], recheck: ['stay: rechecks pay', '#86a33a'], go: ['go', '#2a4b97'], late: ['too late', '#d9822b'] };
+const CODE = { skip: ['avoid', 'var(--c-c0392b)'], early: ['too early', 'var(--c-c9c2b3)'], unseen: ['new ones first', 'var(--c-a9aab0)'], redo: ['solve your guesses', 'var(--c-d98bb0)'], busy: ['stay', 'var(--c-2e7a4b)'], recheck: ['stay: rechecks pay', 'var(--c-86a33a)'], go: ['go', 'var(--c-2a4b97)'], late: ['too late', 'var(--c-d9822b)'] };
 const hleft = m => { const v = 180 - m, h = Math.floor(v / 60), r = v % 60; return h ? `${h} h${r ? ` ${r} min` : ''}` : `${r} min`; };
 const p100 = v => Math.round(v * 100), s1 = v => (v < 0 ? '−' : '+') + Math.abs(v).toFixed(1);
 function callOf(t) {
@@ -540,9 +540,9 @@ function callOf(t) {
 }
 function renderCall() {
   const t = T(), C = t.call, a = C.at, v = callOf(t), b = t.bonus, L = t.recheck.late, bar = p100(C.bars.decent), top = p100(C.bars.strong), low = Math.min(C.today, C.avg), op = b.unlocked;
-  const word = { go: ['GO', '#2a4b97'], stay: ['STAY', '#2e7a4b'], meh: ['CLOSE', '#a86412'], avoid: ['AVOID', '#c0392b'] }[v.tone];
+  const word = { go: ['GO', 'var(--c-2a4b97)'], stay: ['STAY', 'var(--c-2e7a4b)'], meh: ['CLOSE', 'var(--c-a86412)'], avoid: ['AVOID', 'var(--c-c0392b)'] }[v.tone];
   const row = (l, n, val, pill, c) => `<li><span class="ckl"><b>${l}</b><small>${n}</small></span><span class="ckv">${val}</span><span class="pill ${c}">${pill}</span></li>`;
-  const accBar = (n, x) => `<span class="ab"><em>${n}</em><i><u style="width:${p100(x)}%;background:${x < C.bars.decent ? '#c0392b' : x < C.bars.strong ? '#86a33a' : '#2e7a4b'}"></u><s style="left:${bar}%"></s><s style="left:${top}%"></s></i><b>${p100(x)}%</b></span>`;
+  const accBar = (n, x) => `<span class="ab"><em>${n}</em><i><u style="width:${p100(x)}%;background:${x < C.bars.decent ? 'var(--c-c0392b)' : x < C.bars.strong ? 'var(--c-86a33a)' : 'var(--c-2e7a4b)'}"></u><s style="left:${bar}%"></s><s style="left:${top}%"></s></i><b>${p100(x)}%</b></span>`;
   const s110 = C.seen110, l110 = s110 && 180 - s110;
   const rows = [
     row('110 questions seen', s110 ? `${l110} min left. 30 or more is fast.` : 'Not reached in this mock.', s110 ? cmin(s110) : '–', !s110 ? 'not yet' : l110 >= C.bars.left ? 'fast enough' : 'too late', !s110 || l110 < C.bars.left ? 'bad' : 'good'),
@@ -577,28 +577,28 @@ function renderSim() {
   const t = T(), C = t.call, R = C.rows, op = t.bonus.unlocked, key = S.lane && C.lanes[S.lane] ? S.lane : 'you', lane = C.lanes[key], A = lane.rows, n = A.length, ph = small.matches;
   const W = ph ? 350 : 520, L = 30, Rr = W - 8, top = 16, bot = 122, x = m => L + (Rr - L) * (m - 120) / 60, m0 = R[0][0], mE = R[n - 1][0];
   const ws = A.map(r => r[3]), lo = Math.min(0, Math.floor(Math.min(...ws) / 5) * 5), hi = Math.max(10, Math.ceil(Math.max(...ws, lane.line) / 5) * 5), y = v => bot - (bot - top) * (v - lo) / (hi - lo), st = hi - lo > 30 ? 10 : 5;
-  let g = ''; for (let v = lo; v <= hi; v += st) g += `<line x1="${L}" x2="${Rr}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? '#ece6d8' : '#cfc6b3'}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#6d7079">${v < 0 ? '−' + -v : v}</text>`;
+  let g = ''; for (let v = lo; v <= hi; v += st) g += `<line x1="${L}" x2="${Rr}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? 'var(--c-ece6d8)' : 'var(--c-cfc6b3)'}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--c-6d7079)">${v < 0 ? '−' + -v : v}</text>`;
   const runs = []; A.forEach((r, i) => { const z = runs[runs.length - 1]; if (z && z[0] === r[0]) z[2] = R[i][0]; else runs.push([r[0], R[i][0], R[i][0]]); });
   runs.forEach((r, i) => { const a = x(r[1]), e = x(i + 1 < runs.length ? runs[i + 1][1] : Math.min(180, r[2])), w = Math.max(3, e - a), [lb, c] = CODE[r[0]], s0 = lb.split(':')[0], s = r[0] === 'late' && w < 60 ? 'late' : s0, dark = r[0] === 'early' || r[0] === 'unseen';
-    if (r[0] === 'go') g += `<rect x="${a}" y="${top}" width="${w}" height="${bot - top}" fill="#2a4b97" opacity=".09"/>`;
-    g += `<rect x="${a}" y="${bot + 8}" width="${Math.max(2, w - 2)}" height="20" rx="4" fill="${c}" data-tip="<b>${lb}</b><br>${cmin(r[1])} – ${cmin(r[2])}"/>${w > s.length * 6.4 + 8 ? `<text x="${a + w / 2 - 1}" y="${bot + 22}" text-anchor="middle" font-size="12" font-weight="600" fill="${dark ? '#23262d' : '#fff'}" pointer-events="none">${s}</text>` : ''}`; });
-  if (op && mE < 180) g += `<rect x="${x(mE)}" y="${bot + 8}" width="${Rr - x(mE)}" height="20" rx="4" fill="#dfe5f3"/><text x="${(x(mE) + Rr) / 2}" y="${bot + 22}" text-anchor="middle" font-size="12" fill="#2a4b97">${ph ? 'bonus' : 'you were in the bonus'}</text>`;
-  g += `<line x1="${L}" x2="${Rr}" y1="${y(lane.line)}" y2="${y(lane.line)}" stroke="#2a4b97" stroke-width="1.6" stroke-dasharray="5 4"/>
-    <path d="${A.map((r, i) => (i ? 'L' : 'M') + x(R[i][0]).toFixed(1) + ' ' + y(r[3]).toFixed(1)).join('')}" fill="none" stroke="#23262d" stroke-width="2" stroke-linejoin="round"/><g id="simMark"></g>`;
-  for (let m = 120; m <= 180; m += 15) g += `<text x="${x(m)}" y="${bot + 43}" text-anchor="${m === 180 ? 'end' : m === 120 ? 'start' : 'middle'}" font-size="11.5" fill="#5a5e67">${m === 180 ? 'bell' : cmin(m)}</text>`;
+    if (r[0] === 'go') g += `<rect x="${a}" y="${top}" width="${w}" height="${bot - top}" fill="var(--c-2a4b97)" opacity=".09"/>`;
+    g += `<rect x="${a}" y="${bot + 8}" width="${Math.max(2, w - 2)}" height="20" rx="4" fill="${c}" data-tip="<b>${lb}</b><br>${cmin(r[1])} – ${cmin(r[2])}"/>${w > s.length * 6.4 + 8 ? `<text x="${a + w / 2 - 1}" y="${bot + 22}" text-anchor="middle" font-size="12" font-weight="600" fill="${dark ? 'var(--c-23262d)' : 'var(--c-fff)'}" pointer-events="none">${s}</text>` : ''}`; });
+  if (op && mE < 180) g += `<rect x="${x(mE)}" y="${bot + 8}" width="${Rr - x(mE)}" height="20" rx="4" fill="var(--c-dfe5f3)"/><text x="${(x(mE) + Rr) / 2}" y="${bot + 22}" text-anchor="middle" font-size="12" fill="var(--c-2a4b97)">${ph ? 'bonus' : 'you were in the bonus'}</text>`;
+  g += `<line x1="${L}" x2="${Rr}" y1="${y(lane.line)}" y2="${y(lane.line)}" stroke="var(--c-2a4b97)" stroke-width="1.6" stroke-dasharray="5 4"/>
+    <path d="${A.map((r, i) => (i ? 'L' : 'M') + x(R[i][0]).toFixed(1) + ' ' + y(r[3]).toFixed(1)).join('')}" fill="none" stroke="var(--c-23262d)" stroke-width="2" stroke-linejoin="round"/><g id="simMark"></g>`;
+  for (let m = 120; m <= 180; m += 15) g += `<text x="${x(m)}" y="${bot + 43}" text-anchor="${m === 180 ? 'end' : m === 120 ? 'start' : 'middle'}" font-size="11.5" fill="var(--c-5a5e67)">${m === 180 ? 'bell' : cmin(m)}</text>`;
   const gos = runs.filter(r => r[0] === 'go'), who = key === 'you' ? 'you' : `someone ${key}% accurate`, all12 = Math.round(12 * lane.each);
   const line = lane.tier === 'low' ? `<b>${key === 'you' ? 'For you' : `At ${key}%`}, avoid it at every minute.</b> All 12 together are worth about ${sg(all12)}. ${Math.ceil(all12 / 4)} fixed mistakes are worth that too.`
     : gos.length ? `<b>${key === 'you' ? 'Your' : `At ${key}%, the`} window: ${cmin(gos[0][1])} to ${cmin(gos[gos.length - 1][2])}.</b> ${lane.tier === 'strong' ? 'This accurate, always aim for the bonus.' : 'Before that, your own paper paid better.'}`
       : `<b>${key === 'you' ? 'No minute said go.' : `At ${key}%, still no go.`}</b> There were new ones left to open, or new answers were still coming.`;
   const start = S.simMock === t.mock && S.sim ? S.sim : C.at.min, cur = Math.max(m0, Math.min(mE, start));
   $('#simCard').innerHTML = `<h4>Go or stay, minute by minute</h4>
-    <p class="lead">Slide the time. The black line is what your own paper paid in the last 10 minutes. Under the dashed line it has <b>dried up</b>.</p>
+    <p class="lead">Slide the time. The solid line is what your own paper paid in the last 10 minutes. Under the dashed line it has <b>dried up</b>.</p>
     <div class="what"><span>If your accuracy was</span>${Object.keys(C.lanes).map(k => `<button data-lane="${k}" aria-pressed="${k === key}">${k === 'you' ? `You ${p100(Math.min(C.today, C.avg))}%` : k + '%'}</button>`).join('')}</div>
     <svg class="simsvg" viewBox="0 0 ${W} 170" role="img" aria-label="For each minute from 2:00: whether ${who} should stay, go to the bonus or avoid it">${g}</svg>
     <input type="range" min="120" max="180" value="${cur}" id="simR" style="width:calc(${100 * (Rr - L) / W}% + 16px);margin-left:calc(${100 * L / W}% - 8px)" aria-label="Minute of the test">
     <div class="simout six" id="simO"></div><div class="whatif" id="simW"></div>
     <p class="lead" style="margin:10px 0 0">${line}</p>
-    <div class="legend"><span><i style="background:#23262d;height:3px;vertical-align:3px"></i>marks per 10 min from your paper</span><span><i style="background:#2a4b97;height:3px;vertical-align:3px"></i>dry line: half of what the bonus pays (${lane.line})</span></div>
+    <div class="legend"><span><i style="background:var(--c-23262d);height:3px;vertical-align:3px"></i>marks per 10 min from your paper</span><span><i style="background:var(--c-2a4b97);height:3px;vertical-align:3px"></i>dry line: half of what the bonus pays (${lane.line})</span></div>
     ${rel(['#callCard', 'The verdict'], ['#loopCard', 'Your rechecks'], ['#timeline', 'Replay it'])}`;
   const upd = () => { let m = +$('#simR').value; if (m > mE) $('#simR').value = m = mE; const i = m - m0, r = R[i], q = A[i], [code, fit, jump, win] = q; S.sim = m; S.simMock = t.mock;
     const [, seen, unseen, blanks, nw, old, fix, broke] = r, net = 4 * (fix - broke);
@@ -607,7 +607,7 @@ function renderSim() {
       go: `<b>Go.</b> ${q[4] ? `Only ${nw} new in 10 minutes${old ? `, rechecks ${sg(net)}` : ''}.` : 'Any later and all 12 will not fit.'} Guess the ${plural(blanks, 'blank')} and open the bonus.`,
       redo: `<b>Solve your guesses first.</b> ${C.redo ? `${C.redo.n} answers were` : 'Too many answers are'} quick guesses. Solving one pays as much as a bonus question, and nothing gets locked.`,
       late: fit ? `<b>Too late.</b> Only ${plural(fit, 'bonus question')} would fit. Use the time on your blanks and a short recheck.` : '<b>Too late</b> for even one bonus question.' }[code];
-    $('#simMark').innerHTML = `<line x1="${x(m)}" x2="${x(m)}" y1="${top - 6}" y2="${bot + 30}" stroke="#23262d" stroke-width="1.4"/><circle cx="${x(m)}" cy="${y(win)}" r="5.5" fill="${CODE[code][1]}" stroke="#fbf8f1" stroke-width="2"/>`;
+    $('#simMark').innerHTML = `<line x1="${x(m)}" x2="${x(m)}" y1="${top - 6}" y2="${bot + 30}" stroke="var(--c-23262d)" stroke-width="1.4"/><circle cx="${x(m)}" cy="${y(win)}" r="5.5" fill="${CODE[code][1]}" stroke="var(--c-fbf8f1)" stroke-width="2"/>`;
     $('#simO').innerHTML = [[cmin(m), 'on the clock'], [blanks, 'still blank'], [nw, 'new in 10 min'], [old ? sg(net) : '–', 'from rechecks'], [fit, 'bonus Qs fit'], [`≈ ${sg(jump)}`, 'bonus is worth']].map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('');
     $('#simW').innerHTML = why; $('#simW').style.borderLeft = `4px solid ${CODE[code][1]}`; };
   $('#simR').oninput = upd; $('#simCard').onclick = e => { const k = e.target.dataset.lane; if (k) { S.lane = k; renderSim(); } }; upd();
@@ -617,7 +617,7 @@ function renderSim() {
 function renderLoop() {
   const t = T(), k = t.recheck, C = t.call, L = k.late, a = k.all45, ar = t.after_rush;
   const seq = t.track.filter(([s, d, , , q]) => s >= (k.on ? k.start_sec - 1 : 8100) && s < k.end_sec && q <= 130);
-  const kind = { answer: ['#2e7a4b', 'solved new'], rush: ['#d0467f', 'quick guess'], change: ['#d9822b', 'old answer changed'], recheck: ['#a9aab0', 'old answer reopened'], skip: ['#e2dccf', 'looked, moved on'] };
+  const kind = { answer: ['var(--c-2e7a4b)', 'solved new'], rush: ['var(--c-d0467f)', 'quick guess'], change: ['var(--c-d9822b)', 'old answer changed'], recheck: ['var(--c-a9aab0)', 'old answer reopened'], skip: ['var(--c-e2dccf)', 'looked, moved on'] };
   const strip = `<div class="seqs" aria-label="Every question you opened, in order">${seq.map(([s, d, c, r, q]) => `<button class="sq" data-q="${q}" style="background:${kind[c][0]}" data-tip="<b>${qn(q)}</b> · ${kind[c][1]}${c === 'answer' || c === 'change' ? ', ' + { c: 'right', w: 'wrong', b: 'blank' }[r] : ''}<br>${hms(s)} for ${d}s"></button>`).join('')}</div>
     <div class="legend">${Object.values(kind).map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')}<span class="muted">one square = one question opened, in order</span></div>`;
   const need = Math.max(1, Math.round(C.per10 / 4)), rule = `Rechecking is worth it while it fixes about <b>${plural(need, 'answer')} every 10 minutes</b>. That matches the bonus at your accuracy. Below that it is only a safety check.`;
@@ -627,7 +627,7 @@ function renderLoop() {
     return;
   }
   const at0 = C.rows.find(r => r[0] >= k.start_min) || C.rows[0], could = Math.min(Math.floor(L.minutes * 60 / C.sec_q), at0[3]), worth = Math.round(could * (4 * C.today - 1));
-  const rate = [['Rechecking old', L.per10, '#8f9198'], ['Solving new', k.new_min ? 10 * k.new_marks / k.new_min : 0, '#2e7a4b'], ['Bonus, estimated', C.per10, '#2a4b97']], mx = Math.max(...rate.map(r => Math.abs(r[1])), 1);
+  const rate = [['Rechecking old', L.per10, 'var(--c-8f9198)'], ['Solving new', k.new_min ? 10 * k.new_marks / k.new_min : 0, 'var(--c-2e7a4b)'], ['Bonus, estimated', C.per10, 'var(--c-2a4b97)']], mx = Math.max(...rate.map(r => Math.abs(r[1])), 1);
   const lastRush = Math.max(0, ...t.track.filter(z => z[2] === 'rush').map(z => z[0])), newAfter = t.track.filter(v => v[2] === 'answer' && v[0] > lastRush && v[4] <= 130).length;
   const [head, pill, say] = { paid: ['Good rechecking: it paid', 'good', 'Worth staying for. Go to the bonus only when the fixes stop.'], slow: ['Rechecks helped, but slowly', 'meh', 'One checking pass is enough. Then new questions, or the bonus.'],
     dry: ['Going round old answers for no gain', 'meh', 'Rechecking is good until it stops fixing things. Here it had stopped.'], hurt: ['Rechecks cost you marks', 'bad', 'Change an answer only when you can point to the mistake.'] }[L.grade];
@@ -647,9 +647,9 @@ function renderRounds() {
   const t = T(), R = t.rounds, z = r2Of(t), p1 = 10 * sum(R, r => r.one_marks) / sum(R, r => r.one_min), p2 = z.min ? 10 * z.marks / z.min : 0;
   const head = z.lost > z.back ? [`One round, not two: ${z.lost} of the ${z.left} you left ended as a guess or a blank`, 'bad'] : z.back >= 6 && z.marks > 0 ? [`Your second round worked`, 'good', sg(z.marks)] : z.back >= 3 && z.marks <= 0 ? ['You came back, but it gave nothing', 'meh', sg(z.marks)] : ['You solved almost everything in one go', 'meh'];
   const P = { worked: ['worked', 'good'], little: ['small gain', 'meh'], nogain: ['no gain', 'bad'], unfinished: ['not finished', 'bad'], fought: ['fought too long', 'meh'], one: ['one go', 'n'] };
-  const rows = R.map(r => { const w = r.back - r.back_right, g1 = r.n - r.one - r.left, c = [[r.one, '#b9d5c1', 'solved on the first look'], [r.back_right, '#2e7a4b', 'round 2, right'], [w, '#c0392b', 'round 2, wrong'], [r.guessed + g1, '#d0467f', g1 && r.guessed ? 'guessed, now or later' : g1 ? 'guessed on the first look' : 'left, then guessed'], [r.blank, '#85888f', 'left, blank at the bell']].filter(a => a[0]);
+  const rows = R.map(r => { const w = r.back - r.back_right, g1 = r.n - r.one - r.left, c = [[r.one, 'var(--c-b9d5c1)', 'solved on the first look'], [r.back_right, 'var(--c-2e7a4b)', 'round 2, right'], [w, 'var(--c-c0392b)', 'round 2, wrong'], [r.guessed + g1, 'var(--c-d0467f)', g1 && r.guessed ? 'guessed, now or later' : g1 ? 'guessed on the first look' : 'left, then guessed'], [r.blank, 'var(--c-85888f)', 'left, blank at the bell']].filter(a => a[0]);
     const txt = [r.back ? `Back for ${r.back}: <b>${r.back_right} right, ${sg(r.back_marks)}</b> in ${r.back_min < 1 ? 'under a minute' : Math.round(r.back_min) + ' min'}` : '', g1 ? `${g1} guessed on the first look` : '', r.guessed ? `${r.guessed} guessed` : '', r.blank ? `${r.blank} blank` : ''].filter(Boolean).join(' · ') || 'Nothing left for later';
-    return `<button class="rrow" ${r.left ? `data-set="left:${r.sec}"` : 'disabled'}><b>${short(r.sec)}</b><span class="stackbar">${c.map(([n, col, l]) => `<span style="flex:${n};background:${col}${col === '#b9d5c1' ? ';color:#17321f' : ''}" data-tip="<b>${n}</b> ${l}">${n}</span>`).join('')}</span><span class="rt">${txt}</span><span class="pill ${P[r.grade][1]}">${P[r.grade][0]}</span></button>`; }).join('');
+    return `<button class="rrow" ${r.left ? `data-set="left:${r.sec}"` : 'disabled'}><b>${short(r.sec)}</b><span class="stackbar">${c.map(([n, col, l]) => `<span style="flex:${n};background:${col}${col === 'var(--c-b9d5c1)' ? ';color:var(--on-pale)' : ''}" data-tip="<b>${n}</b> ${l}">${n}</span>`).join('')}</span><span class="rt">${txt}</span><span class="pill ${P[r.grade][1]}">${P[r.grade][0]}</span></button>`; }).join('');
   const lateN = sum(R, r => r.late.length), lateMin = sum(R, r => r.late_min), lateR = sum(R, r => r.late_right), lateQ = R.flatMap(r => r.late).map(n => t.sheet[n - 1]).sort((a, b) => b.h[0][1] - a.h[0][1]);
   const lost = R.filter(r => r.lost_qs.length >= 3).sort((a, b) => b.lost_qs.length - a.lost_qs.length)[0];
   const stuck = sum(R, r => r.stuck.length), over = sum(R, r => r.stuck_over);
@@ -663,7 +663,7 @@ function renderRounds() {
     <p class="lead">You left <b>${z.left}</b> on the first look and came back to answer <b>${z.back}</b> of them properly${z.back ? `: ${z.right} right in ${Math.round(z.min)} min` : ''}.${z.back >= 3 ? ` ${z.heavy} of those were long or hard ones, which is what round 2 is for.` : ''}</p>
     ${(p => p && p.p !== 'best' ? `<p class="small own g">You said “${p.name.toLowerCase()}”. ${p.na ? 'This is what your clicks did.' : p.ok ? 'Your clicks agree.' : p.half ? 'Your clicks agree, partly.' : 'Your clicks don’t show it.'}</p>` : '')(planOf(t))}
     <div class="rrows">${rows}</div>
-    <div class="legend">${[['#b9d5c1', 'first look'], ['#2e7a4b', 'round 2, right'], ['#c0392b', 'round 2, wrong'], ['#d0467f', 'guessed'], ['#85888f', 'left blank']].map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>
+    <div class="legend">${[['var(--c-b9d5c1)', 'first look'], ['var(--c-2e7a4b)', 'round 2, right'], ['var(--c-c0392b)', 'round 2, wrong'], ['var(--c-d0467f)', 'guessed'], ['var(--c-85888f)', 'left blank']].map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>
     ${tips.length ? `<ul class="tips">${tips.join('')}</ul>` : ''}
     <div class="fix" style="margin-top:14px"><b>Next mock:</b> ${rule} <button class="linkbtn" data-note="${rule}">Add to my learnings</button></div>
     ${rel(['#pickCard', 'Quick, long or hard?'], z.back && ['r2', `The ${z.back} from round 2`], z.lost && ['r2lost', `${z.lost} guessed or blank`], ['#c-calc', 'Calculation-heavy'], ['#c-conf', 'Fought twice'], ['#routeCard', 'Your route'])}`;
@@ -687,9 +687,9 @@ function last15HTML(t) {
 /* ═════ 4b. the route: which subject, when, how long ═════ */
 function renderRoute() {
   const t = T(), R = t.route.stops, seen = {}, pay = t.speed.slice().sort((a, b) => b.per_min - a.per_min), first = R[0].sec;
-  const html = R.map(r => { if (r.tiny) return `<div class="stopx hop"><b>${r.hops} quick hops</b><span>${r.min < 1 ? Math.round(r.min * 60) + 's' : Math.round(r.min) + ' min'}, ${r.ans} answered</span><small>${clock(r.at)}</small><em>${r.subs.slice(0, 14).map(s => `<i style="background:${SEC[s] || '#2a4b97'}" data-tip="${s}"></i>`).join('')}</em></div>`;
+  const html = R.map(r => { if (r.tiny) return `<div class="stopx hop"><b>${r.hops} quick hops</b><span>${r.min < 1 ? Math.round(r.min * 60) + 's' : Math.round(r.min) + ' min'}, ${r.ans} answered</span><small>${clock(r.at)}</small><em>${r.subs.slice(0, 14).map(s => `<i style="background:${SEC[s] || 'var(--c-2a4b97)'}" data-tip="${s}"></i>`).join('')}</em></div>`;
     seen[r.sec] = (seen[r.sec] || 0) + 1; const a = r.ans ? r.right / r.ans : null;
-    return `<div class="stopx" style="--c:${SEC[r.sec] || '#2a4b97'};flex:0 0 ${Math.round(Math.min(230, 112 + r.min * 1.9))}px"><b>${r.sec === 'Logical Reasoning' ? 'LR' : r.sec}${seen[r.sec] > 1 ? ` <u>back, ${seen[r.sec] === 2 ? '2nd' : seen[r.sec] === 3 ? '3rd' : seen[r.sec] + 'th'} time</u>` : ''}</b><span><strong>${r.min < 1 ? Math.round(r.min * 60) + 's' : Math.round(r.min) + ' min'}</strong> · ${r.ans} answered</span><small>${clock(r.at)}${r.ans ? ` · ${r.right} right` : ''}</small></div>`; }).join('<span class="lnk"></span>');
+    return `<div class="stopx" style="--c:${SEC[r.sec] || 'var(--c-2a4b97)'};flex:0 0 ${Math.round(Math.min(230, 112 + r.min * 1.9))}px"><b>${r.sec === 'Logical Reasoning' ? 'LR' : r.sec}${seen[r.sec] > 1 ? ` <u>back, ${seen[r.sec] === 2 ? '2nd' : seen[r.sec] === 3 ? '3rd' : seen[r.sec] + 'th'} time</u>` : ''}</b><span><strong>${r.min < 1 ? Math.round(r.min * 60) + 's' : Math.round(r.min) + ' min'}</strong> · ${r.ans} answered</span><small>${clock(r.at)}${r.ans ? ` · ${r.right} right` : ''}</small></div>`; }).join('<span class="lnk"></span>');
   const fp = pay.find(s => s.section === first), rank = pay.indexOf(fp) + 1, sameStart = D.tests.slice(0, S.mock).map(x => [x.mock, x.route.stops[0].sec, x.phases[0]]);
   const starts = {}; sameStart.forEach(([m, s, p]) => (starts[s] = starts[s] || []).push(p)); const sk = Object.keys(starts);
   const avg = a => Math.round(a.reduce((x, p) => x + p.correct, 0) / a.length);
@@ -725,7 +725,7 @@ function renderTime() {
      ${rel(['over', `All ${o.n}`], t.confusion.again && ['#c-conf', `${t.confusion.again} fought twice`], oMark >= 2 && ['over~mark', `${oMark} you'd marked for review`], ['#c-ripple', 'What came next'])}`],
     ['c-ripple', 2, `<h4>The next 2 questions after overtime</h4>
      <p class="lead">${rp.n_ans < 8 ? 'Too few to judge this time.' : drop <= -.08 ? `You got <b>${got} of ${rp.n_ans}</b> right here. About ${was} was normal for you on these. The long fight may have followed you into them.` : drop >= .05 ? `You bounced back: <b>${got} of ${rp.n_ans}</b> right, when about ${was} was normal for you.` : `<b>${got} of ${rp.n_ans}</b> right, about normal for you on these.`}</p>
-     ${bars([['Expected', usual, '#8f9198'], ['You got', rp.next_acc, drop <= -.08 ? '#c0392b' : '#2e7a4b']])}
+     ${bars([['Expected', usual, 'var(--c-8f9198)'], ['You got', rp.next_acc, drop <= -.08 ? 'var(--c-c0392b)' : 'var(--c-2e7a4b)']])}
      ${t.panic.length ? `<div class="sub">Panic moves: easy ones lost right after</div>
      <div class="panic">${t.panic.slice(0, 3).map(p => `<div>${chip(p.after)} took <b>${mmss(p.after_sec)}</b> → ${chip(p.q, p.final === 'correct' ? 'c' : 'w')} ${p.kind === 'skipped' ? `skipped after ${p.glance_sec}s${p.final === 'correct' ? ', got it later' : ''}` : `rushed in ${p.glance_sec}s, wrong`}<br><span class="muted">${p.chapter} · ${p.cohort}% of the class got it</span></div>`).join('')}</div>
      <div class="verdict red" style="font-size:16.5px">Breathe for 5 seconds before the next one.</div>` : `<p class="small" style="margin-top:12px">No panic moves: you didn't skip or rush an easy one after a long fight.</p>`}
@@ -740,14 +740,14 @@ function renderTime() {
     ['c-pace', 4, `<h4>Time per question, by subject</h4>
      <p class="lead">Faster than the class average in <b>${faster.length} of ${vt.length}</b> subjects.${gap300.you > gap300.s300 + 5 ? ` Biggest gap to the 300+ scorers: <b>${gap300.section}</b>, ${mmss(gap300.you)} vs ${mmss(gap300.s300)} a question.` : ' You are already at the 300+ pace everywhere.'}</p>
      <div class="sttab"><div class="h"><span>Subject</span><span>You</span><span>Class</span><span>300+</span><span>Topper</span><span></span></div>
-     ${vt.map(v => { const X = s => (3 + 94 * s / vMax).toFixed(1) + '%', dot = (s, c, r = 5) => `<circle cx="${X(s)}" cy="11" r="${r}" fill="${c}" stroke="#fbf8f1" stroke-width="1.5"/>`;
+     ${vt.map(v => { const X = s => (3 + 94 * s / vMax).toFixed(1) + '%', dot = (s, c, r = 5) => `<circle cx="${X(s)}" cy="11" r="${r}" fill="${c}" stroke="var(--c-fbf8f1)" stroke-width="1.5"/>`;
        return `<div class="r"><span>${short(v.section)}</span><b class="${v.you > v.cls ? 'red' : ''}">${mmss(v.you)}</b><span>${mmss(v.cls)}</span><span>${mmss(v.s300)}</span><span>${mmss(v.topper)}</span>
-        <svg data-tip="<b>${v.section}</b> · ${v.n} questions you opened<br>You ${mmss(v.you)} · class ${mmss(v.cls)} · 300+ ${mmss(v.s300)} · topper ${mmss(v.topper)}"><line x1="${X(Math.min(v.you, v.topper))}" x2="${X(Math.max(v.you, v.cls))}" y1="11" y2="11" stroke="#e2dacb" stroke-width="3"/>
-        ${dot(v.cls, '#9a968c')}${dot(v.s300, '#2e7a4b')}${dot(v.topper, '#2a4b97')}${dot(v.you, '#c0392b', 6)}</svg></div>`; }).join('')}</div>
-     <div class="legend"><span><i style="background:#c0392b;border-radius:50%"></i>you</span><span><i style="background:#9a968c;border-radius:50%"></i>class average</span><span><i style="background:#2e7a4b;border-radius:50%"></i>300+ scorers</span><span><i style="background:#2a4b97;border-radius:50%"></i>topper</span><span class="muted">Averages over the questions you opened. Class, 300+ and topper times are dummy.</span></div>${doit(paceSave(t))}`],
+        <svg data-tip="<b>${v.section}</b> · ${v.n} questions you opened<br>You ${mmss(v.you)} · class ${mmss(v.cls)} · 300+ ${mmss(v.s300)} · topper ${mmss(v.topper)}"><line x1="${X(Math.min(v.you, v.topper))}" x2="${X(Math.max(v.you, v.cls))}" y1="11" y2="11" stroke="var(--c-e2dacb)" stroke-width="3"/>
+        ${dot(v.cls, 'var(--c-9a968c)')}${dot(v.s300, 'var(--c-2e7a4b)')}${dot(v.topper, 'var(--c-2a4b97)')}${dot(v.you, 'var(--c-c0392b)', 6)}</svg></div>`; }).join('')}</div>
+     <div class="legend"><span><i style="background:var(--c-c0392b);border-radius:50%"></i>you</span><span><i style="background:var(--c-9a968c);border-radius:50%"></i>class average</span><span><i style="background:var(--c-2e7a4b);border-radius:50%"></i>300+ scorers</span><span><i style="background:var(--c-2a4b97);border-radius:50%"></i>topper</span><span class="muted">Averages over the questions you opened. Class, 300+ and topper times are dummy.</span></div>${doit(paceSave(t))}`],
     ['c-calc', 2, `<h4>Calculation-heavy questions</h4>
      <p class="lead">${c.acc != null && n.acc != null && c.acc < n.acc - .08 ? `Calculations cost you: <b>${pct(c.acc)}</b> right vs ${pct(n.acc)} on the rest.` : `Calculations are holding up: ${pct(c.acc)} vs ${pct(n.acc)} on the rest.`}</p>
-     ${bars([['Calc-heavy', c.acc, '#d9822b'], ['Others', n.acc, '#8f9198']])}
+     ${bars([['Calc-heavy', c.acc, 'var(--c-d9822b)'], ['Others', n.acc, 'var(--c-8f9198)']])}
      <p class="small" style="margin:10px 0 0">${c.n} calc-heavy questions · ${mmss(c.avg_sec)} each${calcDo(t).cls ? `, the class takes ${mmss(calcDo(t).cls)}` : ''}</p>${doit(calcDo(t).txt)}${rel(['#roundCard', 'Leave them for round 2'], ['calc~wrong', 'Calc-heavy and wrong'], ['calc~over', 'Calc-heavy and overtime'])}`],
     ['c-quality', 4, `<h4>Attempt quality</h4><p class="lead"><b>${pct(t.quality.perfect ? t.quality.perfect.n / qTot : 0)}</b> of your 130 were perfect attempts: right, on time. Tap a tile to see those questions.</p>
      <div class="qbar">${Qk.map(k => `<span style="flex:${t.quality[k].n};background:${QUAL[k][1]}" data-tip="<b>${QUAL[k][0]}: ${t.quality[k].n}</b><br>${QUAL[k][2]}"></span>`).join('')}</div>
@@ -772,8 +772,8 @@ function renderMistakes() {
      <details class="more"><summary>How we decide</summary><p>Silly = an easy question wrong. Too fast = under half the class time for that question, and under three-quarters of your own subject average. Time sink = overtime, still wrong. Changed = your first answer was right. Everything else wrong at a normal pace is a concept gap. Your own word always wins: open a question to change its reason. Each wrong answer costs 4 (the 3 you missed + 1 negative).</p></details></article>
    <article class="paper card s2" id="c-diff"><h4>Easy, medium, hard</h4><p class="lead">${easyGift ? `<b>${plural(easyGift, 'easy one')}</b> wrong (−${t.easy.lost}). ` : 'No easy slips. '}Hard: each attempt was worth <b>${he >= .05 ? '+' : he <= -.05 ? '−' : ''}${Math.abs(he).toFixed(1)}</b> marks. ${he >= .6 ? 'Worth trying, after the easy and medium ones.' : he >= .05 ? 'Barely above zero: leave more of them for last.' : he > -.05 ? 'They gave you nothing: leave most of them for last.' : 'They cost you marks: leave them till everything else is done.'}</p>
      <div class="dm">${['Easy', 'Medium', 'Hard'].map(d => { const x = DF[d]; const seg = (v, c, l) => v ? `<span style="flex:${v};background:${c}" data-tip="${d}: ${v} ${l}">${v}</span>` : '';
-       return `<button class="linkbtn" data-set="d:${d[0]}">${d}</button><span class="stackbar" style="width:${100 * x.n / dmx}%">${seg(x.correct, '#2e7a4b', 'right')}${seg(x.wrong, '#c0392b', 'wrong')}${seg(x.blank, '#85888f', 'blank')}</span><span class="v" style="font-family:var(--num);font-weight:600;text-align:right">${pct(x.acc)}</span>`; }).join('')}</div>
-     <div class="legend"><span><i style="background:#2e7a4b"></i>right</span><span><i style="background:#c0392b"></i>wrong</span><span><i style="background:#85888f"></i>blank</span></div>
+       return `<button class="linkbtn" data-set="d:${d[0]}">${d}</button><span class="stackbar" style="width:${100 * x.n / dmx}%">${seg(x.correct, 'var(--c-2e7a4b)', 'right')}${seg(x.wrong, 'var(--c-c0392b)', 'wrong')}${seg(x.blank, 'var(--c-85888f)', 'blank')}</span><span class="v" style="font-family:var(--num);font-weight:600;text-align:right">${pct(x.acc)}</span>`; }).join('')}</div>
+     <div class="legend"><span><i style="background:var(--c-2e7a4b)"></i>right</span><span><i style="background:var(--c-c0392b)"></i>wrong</span><span><i style="background:var(--c-85888f)"></i>blank</span></div>
      <details class="more"><summary>When is a guess worth it?</summary><p>+3 and −1 means you break even at 25% sure. Blind guess: 0. One option ruled out: +0.3. Two ruled out: +1. So rule out options first, and use blind guesses only to open the bonus.</p></details>
      ${(d => d && d.d !== 'mark' ? `<p class="small own g">With two options left you ${{ pick: 'pick one', leave: 'leave it blank', fight: 'keep solving' }[d.d]}. ${d.fix}</p>` : '')(doubtOf(t))}
      ${rel(['easy', 'Easy ones missed'], ['late', 'Easy ones met late'])}</article>
@@ -783,16 +783,16 @@ function renderMistakes() {
      ${rel(['class', `All ${ce.length}`], ['#c-mist', 'Why they went wrong'])}</article>
    <article class="paper card s3" id="c-change"><h4>Should you change answers? ${NEW}</h4>
      <p class="lead">${ch.back.net < 0 ? `Yes while solving, no on a second visit. Coming back later <b class="red">lost</b> you marks.` : ch.back.n && ch.during.net > ch.back.net ? `Changing while you're still solving works for you. Coming back later added ${ch.back.net ? sg(ch.back.net) : 'nothing'}.` : `${plural(ch.during.fixed + ch.back.fixed, 'answer')} fixed, ${ch.during.broke + ch.back.broke} broken: changing gave you nothing this time.`}</p>
-     <div class="chgt">${two.map(([l, c, s]) => `<button data-set="${s}" ${c.n ? '' : 'disabled'}><span>${l}</span><span class="dots">${'<i style="background:#2e7a4b"></i>'.repeat(c.fixed)}${'<i style="background:#c0392b"></i>'.repeat(c.broke)}${'<i style="background:#b8b4ab"></i>'.repeat(c.still)}</span><b class="${c.net < 0 ? 'red' : c.net > 0 ? 'green' : ''}">${sg(c.net)}</b></button>`).join('')}</div>
-     <div class="legend"><span><i style="background:#2e7a4b"></i>wrong → right</span><span><i style="background:#c0392b"></i>right → wrong</span><span><i style="background:#b8b4ab"></i>wrong → wrong</span></div>
+     <div class="chgt">${two.map(([l, c, s]) => `<button data-set="${s}" ${c.n ? '' : 'disabled'}><span>${l}</span><span class="dots">${'<i style="background:var(--c-2e7a4b)"></i>'.repeat(c.fixed)}${'<i style="background:var(--c-c0392b)"></i>'.repeat(c.broke)}${'<i style="background:var(--c-b8b4ab)"></i>'.repeat(c.still)}</span><b class="${c.net < 0 ? 'red' : c.net > 0 ? 'green' : ''}">${sg(c.net)}</b></button>`).join('')}</div>
+     <div class="legend"><span><i style="background:var(--c-2e7a4b)"></i>wrong → right</span><span><i style="background:var(--c-c0392b)"></i>right → wrong</span><span><i style="background:var(--c-b8b4ab)"></i>wrong → wrong</span></div>
      ${doit(changeDo(ch))}
      ${rel(['mt:changed_correct_to_wrong', 'Right → wrong'], ['#loopCard', 'Late rechecks'], ['#c-conf', 'Kept switching'])}</article>
    <article class="paper card s3" id="c-conf">${confHTML(t)}</article>
    <article class="paper card s3" id="c-guess">${guessCard(t)}</article>
    <article class="paper card s3" id="c-marked"><h4>Marked for review: is your doubt right? ${NEW}</h4>
      <p class="lead">You marked <b>${m.n}</b>. ${m.acc != null && m.other_acc - m.acc >= .08 ? `Your doubt means something: <b>${pct(m.acc)}</b> right on marked ones, ${pct(m.other_acc)} on the rest.` : `Marked ones did about as well as the rest (${pct(m.acc)} vs ${pct(m.other_acc)}), so trust yourself more.`}</p>
-     <div class="stackbar" style="margin-bottom:6px">${[[m.right, '#2e7a4b', 'right'], [m.wrong, '#c0392b', 'wrong'], [m.blank, '#85888f', 'left blank']].filter(a => a[0]).map(([v, c, l]) => `<span style="flex:${v};background:${c}" data-tip="${v} ${l}">${v}</span>`).join('')}</div>
-     <div class="legend"><span><i style="background:#2e7a4b"></i>right</span><span><i style="background:#c0392b"></i>wrong</span><span><i style="background:#85888f"></i>blank</span></div>
+     <div class="stackbar" style="margin-bottom:6px">${[[m.right, 'var(--c-2e7a4b)', 'right'], [m.wrong, 'var(--c-c0392b)', 'wrong'], [m.blank, 'var(--c-85888f)', 'left blank']].filter(a => a[0]).map(([v, c, l]) => `<span style="flex:${v};background:${c}" data-tip="${v} ${l}">${v}</span>`).join('')}</div>
+     <div class="legend"><span><i style="background:var(--c-2e7a4b)"></i>right</span><span><i style="background:var(--c-c0392b)"></i>wrong</span><span><i style="background:var(--c-85888f)"></i>blank</span></div>
      <p class="lead" style="margin:10px 0 0">${m.never.length ? `<b>${m.never.length}</b> you marked and never reopened. A mark only helps if you come back.` : 'You came back to every one of them.'}</p>
      ${(d => d && d.d === 'mark' ? `<p class="small own g">You said you mark a question when two options are left. ${d.ok ? 'Your clicks agree.' : d.half ? 'Your clicks agree, partly.' : 'Your clicks don’t show it.'}</p>` : '')(doubtOf(t))}${m.n ? doit(markDo(m)) : ''}
      ${rel(['mark', `All ${m.n}`], m.never.length && ['never', `${m.never.length} never reopened`], ['mark~over', 'Marked and overtime'])}</article>`;
@@ -818,7 +818,7 @@ function renderCompare() {
   $('#gapCard').innerHTML = `<div class="tlhead"><p class="lead bigl" style="margin:0">${lead}</p><div class="seg" role="group" aria-label="Compare with">${order.map(k => `<button data-band="${k}" aria-pressed="${k === b}">${k === 'goal' ? `Next target: ${C.goal.target.score}` : BAND[k]}</button>`).join('')}</div></div>${b === 'goal' ? goalLine(t) : ''}
     <div class="split2" style="margin-top:14px"><div><div class="sub">Marks, subject by subject</div>
       <div class="gap">${rows.map(([s, g, k]) => `<${k ? 'button' : 'div'} class="gr" ${k ? `data-set="${k}~wrong"` : ''} data-tip="<b>${s}</b><br>You ${s === 'Bonus' ? Y.bonus : Math.round(Y[s].marks)} · ${nameOf(b)} ${Math.round(s === 'Bonus' ? G.bonus : G[s].marks)}"><span>${short(s)}</span><span class="ax"><i class="${g > 0 ? 'b' : 'a'}" style="width:${50 * Math.abs(g) / mx}%"></i></span><b>${Math.abs(g) < .5 ? '±0' : g > 0 ? '−' + Math.round(g) : '+' + Math.round(-g)}</b></${k ? 'button' : 'div'}>`).join('')}</div>
-      <div class="legend"><span><i style="background:#c0392b"></i>they are ahead</span><span><i style="background:#2e7a4b"></i>you are ahead</span></div></div>
+      <div class="legend"><span><i style="background:var(--c-c0392b)"></i>they are ahead</span><span><i style="background:var(--c-2e7a4b)"></i>you are ahead</span></div></div>
     <div><div class="sub">What they do differently</div><table class="cmpt"><thead><tr><th></th><th>You</th><th>${nameOf(b)}</th></tr></thead><tbody>
       ${M.map(([l, y, g, f, d]) => { const w = d * (y - g) < -(Math.abs(g) * .04); return `<tr><td>${l}</td><td class="${w ? 'red' : 'green'}"><b>${f(y)}</b></td><td>${f(g)}</td></tr>`; }).join('')}</tbody></table>
       ${dg[1] > 3 ? `<p class="lead" style="margin:10px 0 0">Most of their lead is in <b>${dg[0].toLowerCase()}</b> questions (${Math.round(dg[1])} marks)${dg[0] === 'Hard' ? '' : ', not the hard ones'}.</p>` : ''}</div></div>
@@ -854,8 +854,8 @@ function renderZones() {
     <div class="sub" style="margin-top:18px">Every chapter</div>
     <p class="lead">Weakest first in each subject. Tap a chapter for its questions.</p>
     <div class="heat">${SUBJ.filter(s => by[s]).map(s => `<div class="row"><span>${s}</span><div class="chips">${by[s].sort((a, b) => (a.acc ?? -1) - (b.acc ?? -1)).map(c =>
-      `<button class="ch" data-set="ch:${c.ch}" style="border-color:${accCol(c.acc)};background:${accCol(c.acc)}1f" data-tip="<b>${c.ch}</b> (${c.sub})<br>${c.r} right · ${c.w} wrong · ${c.b} blank of ${c.n} asked${c.no > c.b ? `<br>${c.no - c.b} of them guessed` : ''}">${{ prac: '<i class="al">▲</i>', weak: '<i class="al o">○</i>', new: '<i class="al nw">◆</i>' }[spotOf(c)] || ''}${c.ch} <b>${pct(c.acc)}</b></button>`).join('')}</div></div>`).join('')}</div>
-    <div class="key">${[['#c0392b', 'under 50%'], ['#d9822b', '50–65%'], ['#86a33a', '65–80%'], ['#2e7a4b', '80%+']].map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')}<span><b class="al">▲</b> practice spot</span><span><b class="al o">○</b> weak spot</span>${t.nys.size ? '<span><b class="al nw">◆</b> not studied yet</span>' : ''}</div>`;
+      `<button class="ch" data-set="ch:${c.ch}" style="border-color:${accCol(c.acc)};background:color-mix(in srgb,${accCol(c.acc)} 12.157%,transparent)" data-tip="<b>${c.ch}</b> (${c.sub})<br>${c.r} right · ${c.w} wrong · ${c.b} blank of ${c.n} asked${c.no > c.b ? `<br>${c.no - c.b} of them guessed` : ''}">${{ prac: '<i class="al">▲</i>', weak: '<i class="al o">○</i>', new: '<i class="al nw">◆</i>' }[spotOf(c)] || ''}${c.ch} <b>${pct(c.acc)}</b></button>`).join('')}</div></div>`).join('')}</div>
+    <div class="key">${[['var(--c-c0392b)', 'under 50%'], ['var(--c-d9822b)', '50–65%'], ['var(--c-86a33a)', '65–80%'], ['var(--c-2e7a4b)', '80%+']].map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')}<span><b class="al">▲</b> practice spot</span><span><b class="al o">○</b> weak spot</span>${t.nys.size ? '<span><b class="al nw">◆</b> not studied yet</span>' : ''}</div>`;
   const sg_ = $('#heat .seg'); if (sg_) sg_.onclick = e => { const v = e.target.dataset.chall; if (v != null) { S.chAll = !!v; renderZones(); } };
 }
 
@@ -935,17 +935,17 @@ function renderTimeline() {
   const ALL = [['answer', 'Solved new'], ['skip', small.matches ? 'Moved on' : 'Tried, moved on'], ['recheck', small.matches ? 'Rechecked' : 'Rechecked old'], ['rush', 'Quick guesses'], ['bonus', 'Bonus']];
   const base = k => k === 'change' ? 'recheck' : k, lanes = ALL.filter(l => vis.some(v => base(v[2]) === l[0]));      // empty rows are left out
   const laneOf = k => lanes.findIndex(l => l[0] === base(k));
-  const col = (k, r) => k === 'answer' || k === 'bonus' ? (r === 'c' ? (k === 'bonus' ? '#2a4b97' : '#2e7a4b') : r === 'w' ? '#c0392b' : '#b8b4ab')
-    : k === 'change' ? '#d9822b' : k === 'recheck' ? '#8f9198' : k === 'rush' ? '#d0467f' : '#d3ccbd';
+  const col = (k, r) => k === 'answer' || k === 'bonus' ? (r === 'c' ? (k === 'bonus' ? 'var(--c-2a4b97)' : 'var(--c-2e7a4b)') : r === 'w' ? 'var(--c-c0392b)' : 'var(--c-b8b4ab)')
+    : k === 'change' ? 'var(--c-d9822b)' : k === 'recheck' ? 'var(--c-8f9198)' : k === 'rush' ? 'var(--c-d0467f)' : 'var(--c-d3ccbd)';
   const what = { answer: 'solved', skip: 'tried, moved on', recheck: 'rechecked, kept', change: 'changed answer', rush: 'quick guess', bonus: 'bonus question' }, res = { c: 'right', w: 'wrong', b: 'blank' };
   const x = s => padL + (Math.max(lo, Math.min(hi, s)) - lo) * pps, xf = s => 1000 * s / 10800;
   // flags above the chart, packed into as many rows as they need
   const ev = [], k = t.recheck, C = t.call;
-  if (k.on) ev.push([k.start_sec, `rechecks start: ${sg(k.late.net)} in all`, '#85503a']);
-  if (C.go) ev.push([C.go.min * 60, t.bonus.unlocked ? 'paper dried up, time to go' : `dried up: bonus time, ${plural(C.go.blanks, 'blank')}`, '#2a4b97']);
-  const rs = t.track.filter(z => z[2] === 'rush'); if (rs.length) ev.push([rs[0][0], `${rs.length} quick guesses, ~${Math.round(t.rush.avg_sec)}s each`, '#b0306a']);
-  if (!zoom) t.bursts.forEach(b => ev.push([b.sec, `${b.n} guesses, ${b.correct} right`, '#b0306a']));
-  if (t.bonus.unlocked) ev.push([10800 - t.bonus.mins_left * 60, `bonus opens, ${sg(t.bonus.marks)}`, '#2a4b97']); else ev.push([10800, t.bonus.blanks_left ? `bell: ${plural(t.bonus.blanks_left, 'blank')}` : 'bell: bonus not opened', C.verdict === 'missed' ? '#c0392b' : '#5a5e67']);
+  if (k.on) ev.push([k.start_sec, `rechecks start: ${sg(k.late.net)} in all`, 'var(--c-85503a)']);
+  if (C.go) ev.push([C.go.min * 60, t.bonus.unlocked ? 'paper dried up, time to go' : `dried up: bonus time, ${plural(C.go.blanks, 'blank')}`, 'var(--c-2a4b97)']);
+  const rs = t.track.filter(z => z[2] === 'rush'); if (rs.length) ev.push([rs[0][0], `${rs.length} quick guesses, ~${Math.round(t.rush.avg_sec)}s each`, 'var(--c-b0306a)']);
+  if (!zoom) t.bursts.forEach(b => ev.push([b.sec, `${b.n} guesses, ${b.correct} right`, 'var(--c-b0306a)']));
+  if (t.bonus.unlocked) ev.push([10800 - t.bonus.mins_left * 60, `bonus opens, ${sg(t.bonus.marks)}`, 'var(--c-2a4b97)']); else ev.push([10800, t.bonus.blanks_left ? `bell: ${plural(t.bonus.blanks_left, 'blank')}` : 'bell: bonus not opened', C.verdict === 'missed' ? 'var(--c-c0392b)' : 'var(--c-5a5e67)']);
   ev.sort((p, q) => p[0] - q[0]);
   const rows = []; const flags = ev.map(([s, label, c]) => { const px = x(s), w = label.length * 7.6 + 16, end = px + w > Wc - 6, a = end ? px - w : px, b = end ? px : px + w; let r = 0; while (rows[r] && rows[r].some(([p, q]) => a < q + 14 && b > p - 14)) r++; (rows[r] = rows[r] || []).push([a, b]); return { px, label, c, end, r }; });
   const lh = 22, gap = 9, routeY = 12 + rows.length * 20 + 8, top = routeY + 32, bot = top + lanes.length * (lh + gap) - gap, sTop = bot + 22, sBot = sTop + 58, H = sBot + 28;
@@ -956,62 +956,62 @@ function renderTimeline() {
   const final = t.score.total, gave = peak[1] - final;
   let dry = [0, 0, 0], prev = 8100; [...l45.filter(p => p[2] > 0).map(p => p[0]), endS].forEach(s => { if (s - prev > dry[0]) dry = [s - prev, prev, s]; prev = s; });
   // fixed label column
-  let lab = `<text x="${LW - 8}" y="${routeY + 15}" text-anchor="end" font-size="${LF}" fill="#23262d" font-weight="600">Subject</text>`;
-  lab += lanes.map((l, i) => `<text x="${LW - 8}" y="${top + i * (lh + gap) + lh / 2 + 4}" text-anchor="end" font-size="${LF}" fill="#5a5e67">${l[1]}</text>`).join('');
-  lab += `<text x="${LW - 8}" y="${sTop + 24}" text-anchor="end" font-size="${LF}" fill="#23262d" font-weight="600">Your score</text><text x="${LW - 8}" y="${sTop + 42}" text-anchor="end" font-size="${LF}" font-family="Bahnschrift" fill="#5a5e67">${s0} → ${final}</text>`;
+  let lab = `<text x="${LW - 8}" y="${routeY + 15}" text-anchor="end" font-size="${LF}" fill="var(--c-23262d)" font-weight="600">Subject</text>`;
+  lab += lanes.map((l, i) => `<text x="${LW - 8}" y="${top + i * (lh + gap) + lh / 2 + 4}" text-anchor="end" font-size="${LF}" fill="var(--c-5a5e67)">${l[1]}</text>`).join('');
+  lab += `<text x="${LW - 8}" y="${sTop + 24}" text-anchor="end" font-size="${LF}" fill="var(--c-23262d)" font-weight="600">Your score</text><text x="${LW - 8}" y="${sTop + 42}" text-anchor="end" font-size="${LF}" font-family="Bahnschrift" fill="var(--c-5a5e67)">${s0} → ${final}</text>`;
   // scrolling chart
   let g = '';
-  if (!zoom) g += `<rect x="${x(8100)}" y="${routeY - 4}" width="${x(10800) - x(8100)}" height="${sBot - routeY + 8}" fill="url(#hatch)"/><text x="${x(8100) + 6}" y="${routeY - 8}" font-size="11" fill="#8a6a22">last 45 →</text>`;
-  if (k.on) { const a = x(k.start_sec), e = x(k.end_sec), li = laneOf('recheck'); g += `<rect x="${a}" y="${top + li * (lh + gap) - 4}" width="${e - a}" height="${lh + 8}" fill="#eadfc8" rx="5"/>`; }
+  if (!zoom) g += `<rect x="${x(8100)}" y="${routeY - 4}" width="${x(10800) - x(8100)}" height="${sBot - routeY + 8}" fill="url(#hatch)"/><text x="${x(8100) + 6}" y="${routeY - 8}" font-size="11" fill="var(--c-8a6a22)">last 45 →</text>`;
+  if (k.on) { const a = x(k.start_sec), e = x(k.end_sec), li = laneOf('recheck'); g += `<rect x="${a}" y="${top + li * (lh + gap) - 4}" width="${e - a}" height="${lh + 8}" fill="var(--c-eadfc8)" rx="5"/>`; }
   const minor = zoom ? 60 : 600, major = zoom ? 300 : 1800;
   for (let s = lo; s <= hi; s += minor) { const mj = s % major === 0;
-    g += `<line x1="${x(s)}" x2="${x(s)}" y1="${routeY}" y2="${sBot}" stroke="${mj ? '#e2dacb' : '#f0ebe0'}"/>`
-      + `<text x="${x(s)}" y="${H - 8}" text-anchor="middle" font-size="${mj ? 12 : 10.5}" fill="${mj ? '#5a5e67' : '#85888f'}" ${mj ? 'font-weight="600"' : ''}>${zoom && !mj ? ':' + String(Math.floor(s / 60) % 60).padStart(2, '0') : clock(s)}</text>`; }
+    g += `<line x1="${x(s)}" x2="${x(s)}" y1="${routeY}" y2="${sBot}" stroke="${mj ? 'var(--c-e2dacb)' : 'var(--c-f0ebe0)'}"/>`
+      + `<text x="${x(s)}" y="${H - 8}" text-anchor="middle" font-size="${mj ? 12 : 10.5}" fill="${mj ? 'var(--c-5a5e67)' : 'var(--c-85888f)'}" ${mj ? 'font-weight="600"' : ''}>${zoom && !mj ? ':' + String(Math.floor(s / 60) % 60).padStart(2, '0') : clock(s)}</text>`; }
   const runs = []; vis.forEach(([s, d, , , q], i) => { const sec = q > 130 ? 'Bonus' : secOf(q), nx = vis[i + 1] ? vis[i + 1][0] : s + d, r = runs[runs.length - 1];
     if (r && r.sec === sec) r.e = nx; else runs.push({ sec, s, e: nx }); });
   g += runs.map(r => { const a = x(r.s), w = Math.max(1, x(r.e) - a), lb = w >= r.sec.length * 6.6 + 12 ? r.sec : w >= 40 ? short(r.sec) : w >= 15 ? short(r.sec)[0] : '';
-    return `<rect x="${a.toFixed(1)}" y="${routeY}" width="${w.toFixed(1)}" height="20" fill="${SEC[r.sec] || '#2a4b97'}" fill-opacity=".28" stroke="#fbf8f1" stroke-width="1.5" data-tip="<b>${r.sec}</b><br>${hms(r.s)} – ${hms(r.e)}"/>
-      ${lb ? `<text x="${a + w / 2}" y="${routeY + 14}" text-anchor="middle" font-size="11.5" font-weight="600" fill="#23262d" pointer-events="none">${lb}</text>` : ''}`; }).join('');
-  g += lanes.map((l, i) => `<line x1="0" x2="${Wc}" y1="${top + i * (lh + gap) + lh / 2}" y2="${top + i * (lh + gap) + lh / 2}" stroke="#e6dfd0"/>`).join('');
+    return `<rect x="${a.toFixed(1)}" y="${routeY}" width="${w.toFixed(1)}" height="20" fill="${SEC[r.sec] || 'var(--c-2a4b97)'}" fill-opacity=".28" stroke="var(--c-fbf8f1)" stroke-width="1.5" data-tip="<b>${r.sec}</b><br>${hms(r.s)} – ${hms(r.e)}"/>
+      ${lb ? `<text x="${a + w / 2}" y="${routeY + 14}" text-anchor="middle" font-size="11.5" font-weight="600" fill="var(--c-23262d)" pointer-events="none">${lb}</text>` : ''}`; }).join('');
+  g += lanes.map((l, i) => `<line x1="0" x2="${Wc}" y1="${top + i * (lh + gap) + lh / 2}" y2="${top + i * (lh + gap) + lh / 2}" stroke="var(--c-e6dfd0)"/>`).join('');
   g += vis.map(([s, d, kk, r, q]) => { const a = x(s), w = Math.max(3, x(s + d) - a - 1), yy = top + laneOf(kk) * (lh + gap), f = t.sheet[q - 1], never = kk === 'skip' && isBlank(f);
     return `<g class="tb" data-kind="${base(kk)}"><rect x="${a.toFixed(1)}" y="${yy}" width="${w.toFixed(1)}" height="${lh}" rx="3" fill="${never ? 'url(#dead)' : col(kk, r)}"
       data-q="${q}" style="cursor:pointer" data-tip="<b>${qn(q)}</b> · ${never ? 'tried, blank at the bell' : what[kk]}${kk === 'answer' || kk === 'change' || kk === 'rush' || kk === 'bonus' ? ' · ' + res[r] : ''}<br>${f.ch}<br>at ${hms(s)} for ${mmss(d)}${d > f.cls * 1.75 ? ' · class average ' + mmss(f.cls) : ''}"/>
-      ${w >= 22 ? `<text x="${a + w / 2}" y="${yy + lh / 2 + 4}" text-anchor="middle" font-size="10.5" font-family="Bahnschrift,sans-serif" fill="${kk === 'skip' ? '#23262d' : '#fff'}" ${never ? 'stroke="#efe9dc" stroke-width="3" paint-order="stroke"' : ''} pointer-events="none">${q > 130 ? 'B' + (q - 130) : q}${w > 120 ? ' · ' + mmss(d) : ''}</text>` : ''}</g>`; }).join('');
+      ${w >= 22 ? `<text x="${a + w / 2}" y="${yy + lh / 2 + 4}" text-anchor="middle" font-size="10.5" font-family="Bahnschrift,sans-serif" fill="${kk === 'skip' ? 'var(--c-23262d)' : 'var(--c-fff)'}" ${never ? 'stroke="var(--c-efe9dc)" stroke-width="3" paint-order="stroke"' : ''} pointer-events="none">${q > 130 ? 'B' + (q - 130) : q}${w > 120 ? ' · ' + mmss(d) : ''}</text>` : ''}</g>`; }).join('');
   // score strip
-  if (dry[0] >= 360) { const a = x(dry[1]), e = x(dry[2]); g += `<rect x="${a}" y="${sTop - 4}" width="${e - a}" height="${sBot - sTop + 4}" fill="#c0392b" opacity=".07"/>${e - a > 170 ? `<text x="${(a + e) / 2}" y="${sBot - 5}" text-anchor="middle" ${HAND} font-size="15" fill="#c0392b">dry spell: ${Math.round(dry[0] / 60)} min, no right answer</text>` : ''}`; }
-  g += `<line x1="0" x2="${Wc}" y1="${sBot}" y2="${sBot}" stroke="#d9d0bd"/><path d="${path}" fill="none" stroke="#23262d" stroke-width="2"/>`;
-  if (gave >= 3) g += `<circle cx="${x(peak[0])}" cy="${sy(peak[1])}" r="5" fill="#2e7a4b" stroke="#fbf8f1" stroke-width="2"/><text x="${x(peak[0]) + (x(peak[0]) > Wc - 190 ? -9 : 9)}" y="${sy(peak[1]) - 4}" text-anchor="${x(peak[0]) > Wc - 190 ? 'end' : 'start'}" ${HAND} font-size="16" fill="#2e7a4b" stroke="#fbf8f1" stroke-width="4" paint-order="stroke">peak ${peak[1]} at ${clock(peak[0])}</text>`;
-  g += `<circle cx="${x(endS)}" cy="${sy(final)}" r="4.5" fill="#23262d" stroke="#fbf8f1" stroke-width="2"/><text x="${x(endS) - 8}" y="${sy(final) + (gave >= 3 ? 15 : -7)}" text-anchor="end" font-family="Bahnschrift" font-size="13" font-weight="600" fill="#23262d" stroke="#fbf8f1" stroke-width="4" paint-order="stroke">${final}</text>`;
+  if (dry[0] >= 360) { const a = x(dry[1]), e = x(dry[2]); g += `<rect x="${a}" y="${sTop - 4}" width="${e - a}" height="${sBot - sTop + 4}" fill="var(--c-c0392b)" opacity=".07"/>${e - a > 170 ? `<text x="${(a + e) / 2}" y="${sBot - 5}" text-anchor="middle" ${HAND} font-size="15" fill="var(--c-c0392b)">dry spell: ${Math.round(dry[0] / 60)} min, no right answer</text>` : ''}`; }
+  g += `<line x1="0" x2="${Wc}" y1="${sBot}" y2="${sBot}" stroke="var(--c-d9d0bd)"/><path d="${path}" fill="none" stroke="var(--c-23262d)" stroke-width="2"/>`;
+  if (gave >= 3) g += `<circle cx="${x(peak[0])}" cy="${sy(peak[1])}" r="5" fill="var(--c-2e7a4b)" stroke="var(--c-fbf8f1)" stroke-width="2"/><text x="${x(peak[0]) + (x(peak[0]) > Wc - 190 ? -9 : 9)}" y="${sy(peak[1]) - 4}" text-anchor="${x(peak[0]) > Wc - 190 ? 'end' : 'start'}" ${HAND} font-size="16" fill="var(--c-2e7a4b)" stroke="var(--c-fbf8f1)" stroke-width="4" paint-order="stroke">peak ${peak[1]} at ${clock(peak[0])}</text>`;
+  g += `<circle cx="${x(endS)}" cy="${sy(final)}" r="4.5" fill="var(--c-23262d)" stroke="var(--c-fbf8f1)" stroke-width="2"/><text x="${x(endS) - 8}" y="${sy(final) + (gave >= 3 ? 15 : -7)}" text-anchor="end" font-family="Bahnschrift" font-size="13" font-weight="600" fill="var(--c-23262d)" stroke="var(--c-fbf8f1)" stroke-width="4" paint-order="stroke">${final}</text>`;
   flags.forEach(({ px, label, c, end, r }) => { const ty = 10 + r * 20;
     g += `<line x1="${px}" x2="${px}" y1="${ty + 4}" y2="${bot + 3}" stroke="${c}" stroke-width="1.5" stroke-dasharray="4 3" pointer-events="none"/><circle cx="${px}" cy="${ty + 4}" r="3.5" fill="${c}"/>
-      <text x="${end ? px - 8 : px + 8}" y="${ty + 9}" text-anchor="${end ? 'end' : 'start'}" ${HAND} font-size="16.5" fill="${c}" stroke="#fbf8f1" stroke-width="4" paint-order="stroke">${label}</text>`; });
-  g += `<g id="ph" pointer-events="none"><line y1="${routeY - 4}" y2="${sBot}" stroke="#23262d" stroke-width="1.6"/><path d="M-6 ${routeY - 11} h12 l-6 8 z" fill="#23262d"/><circle id="phd" r="4.5" fill="#c0392b" stroke="#fbf8f1" stroke-width="2"/></g>`;
+      <text x="${end ? px - 8 : px + 8}" y="${ty + 9}" text-anchor="${end ? 'end' : 'start'}" ${HAND} font-size="16.5" fill="${c}" stroke="var(--c-fbf8f1)" stroke-width="4" paint-order="stroke">${label}</text>`; });
+  g += `<g id="ph" pointer-events="none"><line y1="${routeY - 4}" y2="${sBot}" stroke="var(--c-23262d)" stroke-width="1.6"/><path d="M-6 ${routeY - 11} h12 l-6 8 z" fill="var(--c-23262d)"/><circle id="phd" r="4.5" fill="var(--c-c0392b)" stroke="var(--c-fbf8f1)" stroke-width="2"/></g>`;
   const mm = t.track.map(([s, d, kk, r]) => `<rect x="${xf(s).toFixed(1)}" y="0" width="${Math.max(.8, xf(s + d) - xf(s)).toFixed(1)}" height="14" fill="${col(kk, r)}"/>`).join('');
   // where the last 45 minutes went
   const L45 = t.track.filter(([s]) => s >= 8100), pick = (...ks) => L45.filter(z => ks.includes(z[2])), mins = a => a.reduce((n, z) => n + z[1], 0) / 60;
   const nw = pick('answer'), rc = pick('recheck', 'change'), sk = pick('skip'), dead = sk.filter(z => isBlank(t.sheet[z[4] - 1]) && z[4] <= 130), deadQ = [...new Set(dead.map(z => z[4]))];
-  const parts = [['answer', 'Solving new', mins(nw), '#2e7a4b', `${nw.length} Qs · ${nw.filter(z => z[3] === 'c').length} right`],
-    ['skip', 'Tried, moved on', mins(sk), '#d3ccbd', `${plural(sk.length, 'visit')}${deadQ.length ? ` · ${deadQ.length} never answered` : ''}`],
-    ['recheck', 'Rechecking old', mins(rc), '#8f9198', `${rc.length} visits · ${rc.filter(z => z[2] === 'change').length} changed`],
-    ['rush', 'Quick guesses', mins(pick('rush')), '#d0467f', t.rush ? `${t.rush.n} Qs · ${sg(t.rush.net)}` : ''], ['bonus', 'Bonus', mins(pick('bonus')), '#2a4b97', `${t.bonus.correct}/${t.bonus.attempted} right · ${sg(t.bonus.marks)}`]].filter(p => p[2] > .05);
+  const parts = [['answer', 'Solving new', mins(nw), 'var(--c-2e7a4b)', `${nw.length} Qs · ${nw.filter(z => z[3] === 'c').length} right`],
+    ['skip', 'Tried, moved on', mins(sk), 'var(--c-d3ccbd)', `${plural(sk.length, 'visit')}${deadQ.length ? ` · ${deadQ.length} never answered` : ''}`],
+    ['recheck', 'Rechecking old', mins(rc), 'var(--c-8f9198)', `${rc.length} visits · ${rc.filter(z => z[2] === 'change').length} changed`],
+    ['rush', 'Quick guesses', mins(pick('rush')), 'var(--c-d0467f)', t.rush ? `${t.rush.n} Qs · ${sg(t.rush.net)}` : ''], ['bonus', 'Bonus', mins(pick('bonus')), 'var(--c-2a4b97)', `${t.bonus.correct}/${t.bonus.attempted} right · ${sg(t.bonus.marks)}`]].filter(p => p[2] > .05);
   const used = parts.reduce((a, p) => a + p[2], 0), tot = Math.max(45, used), good = mins(nw) + mins(pick('bonus')), lostT = mins(sk) + mins(rc), early = Math.round((10800 - endS) / 60);
   const verdict = [gave >= 3 ? `You peaked at ${peak[1]} at ${clock(peak[0])}. The last ${Math.round((endS - peak[0]) / 60)} minutes gave back ${gave}.` : dry[0] >= 600 ? `Not one right answer for ${Math.round(dry[0] / 60)} minutes, from ${clock(dry[1])} to ${clock(dry[2])}.` : `Your score was still climbing at the end: ${sg(final - at215)} in the last 45.`,
     mins(dead) >= 5 ? `${Math.round(mins(dead))} minutes went on ${deadQ.length === 1 ? qn(deadQ[0]) : deadQ.map(qn).join(', ')}, blank at the bell. By your limit (${byPace(t, 'stop', [...new Set(deadQ.map(n => t.sheet[n - 1].sec))].slice(0, 2))}), decide: solve, guess or move.` : lostT >= 12 ? `${Math.round(lostT)} of the 45 minutes added nothing new: ${Math.round(mins(sk))} on questions you left, ${Math.round(mins(rc))} on old answers.` : `${Math.round(good)} minutes went to new questions and the bonus. That's the right place.${early >= 3 ? ` You also finished ${early} min early.` : ''}`];
   const stat = [[at215, 'score at 2:15'], [gave >= 3 ? peak[1] : final, gave >= 3 ? `peak, at ${clock(peak[0])}` : 'final score'], [gave >= 3 ? final : sg(final - at215), gave >= 3 ? 'final score' : 'gained in the last 45'], [`${Math.round(dry[0] / 60)} min`, `without a right answer, from ${clock(dry[1])}`]];
-  const leg = [['#2e7a4b', 'right'], ['#c0392b', 'wrong'], ['#d3ccbd', 'moved on'], ['repeating-linear-gradient(45deg,#c9bfab 0 3px,#efe9dc 3px 6px)', 'blank at the bell', () => vis.some(v => v[2] === 'skip' && isBlank(t.sheet[v[4] - 1]))], ['#8f9198', 'rechecked, kept'], ['#d9822b', 'changed', () => vis.some(v => v[2] === 'change')], ['#d0467f', 'quick guess', () => rs.length], ['#2a4b97', 'bonus right', () => t.bonus.unlocked], ['#eadfc8', 'recheck loop', () => k.on]].filter(l => !l[2] || l[2]());
+  const leg = [['var(--c-2e7a4b)', 'right'], ['var(--c-c0392b)', 'wrong'], ['var(--c-d3ccbd)', 'moved on'], ['repeating-linear-gradient(45deg,var(--c-c9bfab) 0 3px,var(--c-efe9dc) 3px 6px)', 'blank at the bell', () => vis.some(v => v[2] === 'skip' && isBlank(t.sheet[v[4] - 1]))], ['var(--c-8f9198)', 'rechecked, kept'], ['var(--c-d9822b)', 'changed', () => vis.some(v => v[2] === 'change')], ['var(--c-d0467f)', 'quick guess', () => rs.length], ['var(--c-2a4b97)', 'bonus right', () => t.bonus.unlocked], ['var(--c-eadfc8)', 'recheck loop', () => k.on]].filter(l => !l[2] || l[2]());
   $('#timeline').innerHTML = `<div class="tlhead"><div><h4 class="tlt">Every minute, replayed ${NEW}</h4><p class="lead" style="margin:0">Each block is one visit to a question, as wide as the time it took. Press play, or move over the chart.</p></div>
       <div class="seg" role="group" aria-label="Timeline range"><button data-zoom="1" aria-pressed="${zoom}">Last 45 min</button><button data-zoom="0" aria-pressed="${!zoom}">Full 3 hours</button></div></div>
     <div class="hud"><button class="play" id="play" aria-label="Replay">▶</button><div><b id="hT"></b><span>test clock</span></div><div><b id="hS"></b><span>score so far</span></div><div><b id="hB"></b><span>still blank</span></div><div class="now"><b id="hQ"></b><span id="hD"></span></div></div>
     <div class="mmrow"><span>Whole test</span><div class="mm" title="Click to jump there"><svg viewBox="0 0 1000 14" preserveAspectRatio="none">${mm}</svg><div class="mmbox"></div></div></div>
-    <div class="jumps"><span>Jump to</span>${[...(zoom ? [] : [[8100, 'last 45 starts', '#b08a3a']]), ...ev, ...(gave >= 3 ? [[peak[0], 'peak score', '#2e7a4b']] : [])].sort((a, b) => a[0] - b[0]).map(([sec, label, c]) => `<button data-jump="${sec}" style="--c:${c}">${clock(sec)} ${label.split(/[,:]/)[0]}</button>`).join('')}</div>
+    <div class="jumps"><span>Jump to</span>${[...(zoom ? [] : [[8100, 'last 45 starts', 'var(--c-b08a3a)']]), ...ev, ...(gave >= 3 ? [[peak[0], 'peak score', 'var(--c-2e7a4b)']] : [])].sort((a, b) => a[0] - b[0]).map(([sec, label, c]) => `<button data-jump="${sec}" style="--c:${c}">${clock(sec)} ${label.split(/[,:]/)[0]}</button>`).join('')}</div>
     <div class="tlwrap" data-in="${zoom ? 'l45' : 'all'}"><svg class="tllab" width="${LW}" height="${H}">${lab}</svg>
       <div class="tlr"><div class="tlx" tabindex="0"><svg width="${Wc}" height="${H}" role="img" aria-label="Every question you opened, ${zoom ? 'last 45 minutes' : 'across 3 hours'}, with your running score">
-        <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="#fbf3e2"/><line y2="8" stroke="#f3e8cf" stroke-width="3"/></pattern>
-        <pattern id="dead" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#efe9dc"/><line y2="6" stroke="#c9bfab" stroke-width="5"/></pattern></defs>${g}</svg></div></div></div>
+        <defs><pattern id="hatch" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="8" height="8" fill="var(--c-fbf3e2)"/><line y2="8" stroke="var(--c-f3e8cf)" stroke-width="3"/></pattern>
+        <pattern id="dead" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="var(--c-efe9dc)"/><line y2="6" stroke="var(--c-c9bfab)" stroke-width="5"/></pattern></defs>${g}</svg></div></div></div>
     <div class="legend">${leg.map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>
     <div class="went"><div class="went4">${stat.map(([v, l]) => `<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>
       <h4>Where your last 45 minutes went <span class="small" style="font-weight:400">tap one to light it up in the chart</span></h4>
-      <div class="wbar">${parts.map(p => `<span style="flex:${p[2]};background:${p[3]}" data-tip="<b>${p[1]}</b>: ${p[2].toFixed(1)} min<br>${p[4]}"></span>`).join('')}${tot > used + .3 ? `<span style="flex:${tot - used};background:repeating-linear-gradient(45deg,#eee7d8 0 4px,#f8f4ea 4px 8px)" data-tip="${early >= 3 ? 'Submitted early' : 'Moving between questions'}"></span>` : ''}</div>
+      <div class="wbar">${parts.map(p => `<span style="flex:${p[2]};background:${p[3]}" data-tip="<b>${p[1]}</b>: ${p[2].toFixed(1)} min<br>${p[4]}"></span>`).join('')}${tot > used + .3 ? `<span style="flex:${tot - used};background:repeating-linear-gradient(45deg,var(--c-eee7d8) 0 4px,var(--c-f8f4ea) 4px 8px)" data-tip="${early >= 3 ? 'Submitted early' : 'Moving between questions'}"></span>` : ''}</div>
       <div class="wkey" style="--n:${parts.length}">${parts.map(p => `<button data-hl="${p[0]}" aria-pressed="false"><i style="background:${p[3]}"></i><b>${Math.round(p[2])} min</b><span>${p[1]}</span><small>${p[4]}</small></button>`).join('')}</div>
       <div class="hand wv">${verdict.map(v => `<div>${v}</div>`).join('')}</div>
       ${rel(['#simCard', 'Bonus: go or stay?'], ['#loopCard', 'Your late rechecks'], deadQ.length && ['dead', 'Time spent, left blank'], ['#routeCard', 'Your route through the paper'])}</div>`;
@@ -1053,7 +1053,7 @@ function renderSheet() {
     <div class="meta">Mock ${t.mock} · ${dt(t.date)} · ${t.level} paper<br><span class="pat" title="Which real paper this mock is modelled on">Pattern: ${t.pattern}</span></div>
     <div class="scoreRow">
       <div class="score">
-        <svg class="circ" viewBox="0 0 200 120" preserveAspectRatio="none"><path d="${scribble(196, 112)}" transform="translate(2 4)" fill="none" stroke="#c0392b" stroke-width="2.6" stroke-linecap="round" pathLength="1" class="draw"/></svg>
+        <svg class="circ" viewBox="0 0 200 120" preserveAspectRatio="none"><path d="${scribble(196, 112)}" transform="translate(2 4)" fill="none" stroke="var(--c-c0392b)" stroke-width="2.6" stroke-linecap="round" pathLength="1" class="draw"/></svg>
         <span class="n">${s.total}</span><span class="of">/390</span>
         ${delta != null ? `<span class="delta">${sg(delta)} since Mock ${p.mock}</span>` : ''}
         <div class="split">${s.main} main ${s.bonus ? `+ ${s.bonus} bonus` : '· bonus not opened'}</div>
@@ -1084,13 +1084,13 @@ function renderSheet() {
 function stone(c, i, score) {
   const gap = c.cutoff - score, ok = gap <= 0, campus = c.campus.toUpperCase();
   return `<div class="stone" data-tip="<b>${c.campus} · ${c.programme}</b><br>${Object.entries(c.y).map(([y, v]) => `${y}: ${+y === c.yr ? `<b>${v}</b>` : v}`).join(' · ')}<br>${c.off ? `Not offered in ${T().year}, so ${c.yr} is used` : `This paper is based on ${c.yr}`}"><svg viewBox="0 0 100 132" role="img" aria-label="${c.campus} ${c.short}: ${ok ? 'crossed by ' + -gap : gap + ' marks to go'}">
-      <path d="M8 128 V50 A42 42 0 0 1 92 50 V128 Z" fill="#fdfcf8" stroke="#bdb6a6" stroke-width="1.5"/>
+      <path d="M8 128 V50 A42 42 0 0 1 92 50 V128 Z" fill="var(--c-fdfcf8)" stroke="var(--c-bdb6a6)" stroke-width="1.5"/>
       <path d="M8 58 V50 A42 42 0 0 1 92 50 V58 Z" fill="${CAP[i]}"/>
-      <text x="50" y="44" text-anchor="middle" font-family="Bahnschrift,sans-serif" font-size="${campus.length > 7 ? 10.5 : 13}" font-weight="700" fill="${i === 0 ? '#2b2205' : '#fff'}">${campus}</text>
-      <text x="50" y="78" text-anchor="middle" font-family="Constantia,Georgia,serif" font-size="15" font-weight="700" fill="#23262d">${c.short}</text>
-      <text x="50" y="106" text-anchor="middle" font-family="Bahnschrift,sans-serif" font-size="25" font-weight="600" fill="${ok ? '#2e7a4b' : '#23262d'}">${ok ? '✓' : gap}</text>
-      <text x="50" y="121" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.5" fill="#6a6d74">${ok ? 'crossed by ' + -gap : gap === 1 ? 'mark to go' : 'marks to go'}</text>
-      <rect x="2" y="126" width="96" height="6" rx="2" fill="#9b968b"/></svg><div class="lab">#${i + 1} · cutoff ${cutL(c)}</div></div>`;
+      <text x="50" y="44" text-anchor="middle" font-family="Bahnschrift,sans-serif" font-size="${campus.length > 7 ? 10.5 : 13}" font-weight="700" fill="${i === 0 ? 'var(--c-2b2205)' : 'var(--c-fff)'}">${campus}</text>
+      <text x="50" y="78" text-anchor="middle" font-family="Constantia,Georgia,serif" font-size="15" font-weight="700" fill="var(--c-23262d)">${c.short}</text>
+      <text x="50" y="106" text-anchor="middle" font-family="Bahnschrift,sans-serif" font-size="25" font-weight="600" fill="${ok ? 'var(--c-2e7a4b)' : 'var(--c-23262d)'}">${ok ? '✓' : gap}</text>
+      <text x="50" y="121" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.5" fill="var(--c-6a6d74)">${ok ? 'crossed by ' + -gap : gap === 1 ? 'mark to go' : 'marks to go'}</text>
+      <rect x="2" y="126" width="96" height="6" rx="2" fill="var(--c-9b968b)"/></svg><div class="lab">#${i + 1} · cutoff ${cutL(c)}</div></div>`;
 }
 function renderGoals() {
   const t = T(), sc = t.score.total, tg = dreams(t), pot = t.potential.total;
@@ -1112,11 +1112,11 @@ function renderGoals() {
 /* ═════ 2b. the 3 hours, stop by stop ═════ */
 const START_MIN = 20;      // questions to attempt in the first 30 minutes, at the very least
 function renderPhases() {
-  const t = T(), P = t.phases, total = 180, col = ['#2f8a7a', '#3f6fb0', '#b38f2a', '#d9822b', '#c0392b'];
+  const t = T(), P = t.phases, total = 180, col = ['var(--c-2f8a7a)', 'var(--c-3f6fb0)', 'var(--c-b38f2a)', 'var(--c-d9822b)', 'var(--c-c0392b)'];
   const WHY = { start: 'bank the easy, quick marks', settle: 'find your rhythm', middle: 'the bulk of the paper', push: 'close the gaps', final: 'solve, recheck or bonus?' };
   const rate = p => p.marks / (p.end - p.start);
   const best = P.reduce((a, b) => rate(b) > rate(a) ? b : a);
-  const D3 = [['E', 'Easy', '#2e7a4b'], ['M', 'Medium', '#d9822b'], ['H', 'Hard', '#c0392b']];
+  const D3 = [['E', 'Easy', 'var(--c-2e7a4b)'], ['M', 'Medium', 'var(--c-d9822b)'], ['H', 'Hard', 'var(--c-c0392b)']];
   const rail = `<div class="rail"><div class="line"></div>
     ${[0, 30, 60, 120, 150, 180].map(m => `<span class="stop ${best.start === m ? 'best' : ''}" style="left:${100 * m / total}%"></span><span class="t" style="left:${100 * m / total}%">${clock(m * 60)}</span>`).join('')}
     ${t.first_look_min ? `<span class="pin" style="left:${100 * t.first_look_min / total}%">saw all 130 by ${clock(t.first_look_min * 60)}</span>` : ''}</div>`;
@@ -1144,7 +1144,7 @@ function renderPhases() {
     notes.push(`${worst.name} dipped to ${pct(worst.acc)}${worst.diff.Hard.n >= worst.attempted / 2 ? `: mostly hard ones (${worst.diff.Hard.n} of ${worst.attempted})` : ''}${worst.guessed ? `, ${worst.guessed} of them quick guesses` : ''}.`);
   notes.push(`Best stretch: ${best.name}, ${sg(best.marks)} in ${best.end - best.start} min.`);
   const fe = feelOf(t); if (fe && (fe.f === 'tired' || fe.f === 'nerv')) notes.unshift(`You said “${fe.name.toLowerCase()}”. ${fe.verdict} ${fe.me.say}`);
-  $('#phaseCard').innerHTML = `<p class="lead" style="margin-bottom:0">Questions you <b>answered for the first time</b> in each stretch, how many were right, and the easy / medium / hard mix. The darker part of each bar is what you got right.</p>
+  $('#phaseCard').innerHTML = `<p class="lead" style="margin-bottom:0">Questions you <b>answered for the first time</b> in each stretch, how many were right, and the easy / medium / hard mix. The solid part of each bar is what you got right.</p>
     ${rail}<div class="phases">${cards}</div><div class="phnote">${notes.map(n => `<div>${n}</div>`).join('')}</div>${rel(['#pickCard', 'Easy ones first?'], ['#roundCard', 'Your two rounds'], ['#routeCard', 'Your subject route'], ['#c-diff', 'Easy, medium, hard'])}`;
 }
 
@@ -1205,14 +1205,14 @@ function renderOMR() {
   const extra = S.filter && (S.filter.startsWith('ql:') || S.filter.startsWith('mt:')) ? `<button aria-pressed="true" data-f="${S.filter}">${flabel}<b>${t.sheet.filter(fn).length}</b></button>` : '';
   const blocks = [['Physics', 1, 30], ['Chemistry', 31, 60], ['English', 61, 70], ['Logical Reasoning', 71, 90], ['Mathematics', 91, 130], ['Bonus', 131, 142]];
   $('#omr').innerHTML = `<div class="filters">${FILTERS.map(([k, l, f]) => `<button data-f="${k}" aria-pressed="${(S.filter || 'all') === k}">${l}<b>${t.sheet.filter(f).length}</b></button>`).join('')}${extra}</div>
-    ${blocks.map(([nm, a, b]) => `<div class="blk"><h5><i style="background:${SEC[nm] || '#2a4b97'}"></i>${nm} · ${a > 130 ? 'B1–B12' : a + '–' + b}</h5><div class="bubbles">${t.sheet.filter(x => x.n >= a && x.n <= b).map(x =>
+    ${blocks.map(([nm, a, b]) => `<div class="blk"><h5><i style="background:${SEC[nm] || 'var(--c-2a4b97)'}"></i>${nm} · ${a > 130 ? 'B1–B12' : a + '–' + b}</h5><div class="bubbles">${t.sheet.filter(x => x.n >= a && x.n <= b).map(x =>
       `<button class="bub ${x.st} ${x.mine ? 'g' : x.gx ? 'g2' : ''} ${x.chg ? 'chg' : ''} ${x.mk ? 'mk' : ''} ${fn(x) ? '' : 'dim'} ${S.sel === x.n ? 'sel' : ''}" data-q="${x.n}" data-tip="<b>${qn(x.n)}</b> · ${x.ch}<br>${x.st.replace('_', ' ')}${x.v ? ` · you ${mmss(x.t)} · class ${mmss(x.cls)}` : ''}${x.otr ? `<br><b>overtime:</b> ${(w => [w.byYou && `${w.you.toFixed(1)}× your ${short(x.sec)} average`, w.byCls && `${w.cls.toFixed(1)}× class`].filter(Boolean).join(', '))(otWhy(x))}` : ''}${x.mk ? '<br>marked for review' : ''}${x.mine ? '<br>your marked guess' : x.gx ? '<br>looks like a guess' : ''}">${x.n > 130 ? 'B' + (x.n - 130) : x.n}</button>`).join('')}</div></div>`).join('')}
-    <div class="legend"><span><i style="background:var(--green);border-radius:50%"></i>right</span><span><i style="background:var(--red);border-radius:50%"></i>wrong</span><span><i style="border:2px solid #b9b2a2;border-radius:50%;width:8px;height:8px"></i>blank</span>
-      <span><i style="box-shadow:0 0 0 2px var(--rush);border-radius:50%;background:#fff"></i>guess, marked by you</span><span><i style="box-shadow:0 0 0 2px #eba9c6;border-radius:50%;background:#fff"></i>looks like a guess</span><span><i style="background:var(--amber);border-radius:50%"></i>changed</span><span><i class="mki"></i>marked for review</span></div>`;
+    <div class="legend"><span><i style="background:var(--green);border-radius:50%"></i>right</span><span><i style="background:var(--red);border-radius:50%"></i>wrong</span><span><i style="border:2px solid var(--c-b9b2a2);border-radius:50%;width:8px;height:8px"></i>blank</span>
+      <span><i style="box-shadow:0 0 0 2px var(--rush);border-radius:50%;background:var(--c-fff)"></i>guess, marked by you</span><span><i style="box-shadow:0 0 0 2px var(--c-eba9c6);border-radius:50%;background:var(--c-fff)"></i>looks like a guess</span><span><i style="background:var(--amber);border-radius:50%"></i>changed</span><span><i class="mki"></i>marked for review</span></div>`;
 }
 /* the option you were holding, visit by visit (gaps between visits compressed) */
 function answerStrip(x) {
-  const col = o => o == null ? '#e5dfd2' : o === x.key ? '#2e7a4b' : '#c0392b';
+  const col = o => o == null ? 'var(--c-e5dfd2)' : o === x.key ? 'var(--c-2e7a4b)' : 'var(--c-c0392b)';
   const parts = x.h.map((h, i) => {
     const [en, sp, start] = h, end = en + Math.max(1, sp); let cur = start, from = en; const seg = [];
     h[6].forEach(([ts, , , a]) => { if (ts > from) seg.push([from, ts, cur]); cur = a; from = Math.max(from, ts); });
@@ -1223,7 +1223,7 @@ function answerStrip(x) {
         return `<i style="width:${w}%;background:${col(o)}" data-tip="${o ? 'Holding <b>' + o + '</b>' + (o === x.key ? ' (correct)' : ' (wrong)') : 'No answer'}<br>${hms(a)} – ${hms(b)}">${o && w > 22 ? o : ''}</i>`; }).join('')}</span>`;
   }).join('');
   return `<div class="astrip-h">What you were holding <span class="muted">· each block is one visit; gaps squeezed</span></div><div class="astrip">${parts}</div>
-    <div class="legend" style="margin-top:4px"><span><i style="background:#2e7a4b"></i>correct option</span><span><i style="background:#c0392b"></i>wrong option</span><span><i style="background:#e5dfd2"></i>no answer</span></div>`;
+    <div class="legend" style="margin-top:4px"><span><i style="background:var(--c-2e7a4b)"></i>correct option</span><span><i style="background:var(--c-c0392b)"></i>wrong option</span><span><i style="background:var(--c-e5dfd2)"></i>no answer</span></div>`;
 }
 function renderJourney() {
   const t = T();
@@ -1245,7 +1245,7 @@ function journeyHTML(x, inKey) {
     ${x.st === 'wrong' && x.had ? `<div class="hadit"><b>You had this right.</b> You picked <b>${x.key}</b> at ${hms(x.had[0])}${x.had[2] ? `, held it ${x.had[1] < 120 ? x.had[1] + 's' : Math.round(x.had[1] / 60) + ' min'}, then changed to <b>${x.fin}</b> at ${hms(x.had[2])}` : ''}. That flip cost 4 marks.</div>`
       : x.st === 'correct' && x.h.some(h => h[6].some(c => c[3] && c[3] !== x.key)) ? `<div class="hadit good"><b>Good fix.</b> You had a wrong option first and changed it to <b>${x.key}</b>.</div>`
       : x.fin && x.st === 'wrong' ? `<p class="lead" style="margin:0 0 10px">You marked <b>${x.fin}</b>. Answer: <b>${x.key}</b>.</p>` : ''}
-    <div class="cmp" style="grid-template-columns:88px 1fr 40px">${[['You', x.t, x.otr ? '#c0392b' : '#23262d'], ownA && [`Your ${short(x.sec)} avg`, ownA, '#7d8494'], ['Class, this Q', x.cls, '#9a968c'], ['Allotted', x.ideal, '#d3c6a6'], ['300+ avg', x.s3, '#2e7a4b'], ['Topper', x.top, '#2a4b97']].filter(Boolean).map(([l, v, c]) =>
+    <div class="cmp" style="grid-template-columns:88px 1fr 40px">${[['You', x.t, x.otr ? 'var(--c-c0392b)' : 'var(--c-23262d)'], ownA && [`Your ${short(x.sec)} avg`, ownA, 'var(--c-7d8494)'], ['Class, this Q', x.cls, 'var(--c-9a968c)'], ['Allotted', x.ideal, 'var(--c-d3c6a6)'], ['300+ avg', x.s3, 'var(--c-2e7a4b)'], ['Topper', x.top, 'var(--c-2a4b97)']].filter(Boolean).map(([l, v, c]) =>
       `<span>${l}</span><span class="bar"><span style="width:${100 * v / mx}%;background:${c}"></span></span><span class="v">${mmss(v)}</span>`).join('')}</div>
     ${x.v ? x.st !== 'correct' && x.st !== 'wrong' && glance(x) ? `<p class="small" style="margin:6px 0 0">Only a ${secs(x.t)} look. The class takes ${mmss(x.cls)} on this one.</p>` : `<p class="small" style="margin:6px 0 0">${x.otr ? `<b class="red">Why overtime:</b> ${otText(x)}` : x.mt === 'rushed' && x.hs ? `<b class="red">Why rushed:</b> only <b>${(x.t / x.cls).toFixed(1)}×</b> the class time (${mmss(x.cls)}) and <b>${(x.t / ownA).toFixed(1)}×</b> your ${short(x.sec)} average (${mmss(ownA)})` : `${(x.t / x.cls).toFixed(1)}× the class average for this question${T().overtime.sec_avg[x.sec] ? ` and ${(x.t / T().overtime.sec_avg[x.sec]).toFixed(1)}× your ${short(x.sec)} average (${mmss(T().overtime.sec_avg[x.sec])})` : ''}${T().overtime.sec_avg[x.sec] && x.t > 2 * T().overtime.sec_avg[x.sec] ? '. You were faster than the class, so it is a long question, not overtime' : '. Not overtime'}`}. <span class="muted">Allotted time is only a guide.</span></p>` : ''}
     ${x.cf ? (z => `<p class="small" style="margin:6px 0 0"><b class="red">Confusion:</b> ${[z.kind !== 'flip' && `${mmss(z.fight[0])} on the first real try, then ${mmss(z.fight[1])} more`, z.kind !== 'again' && `switched ${z.path.join(' → ')}`].filter(Boolean).join('; ')}.</p>`)(t.confusion.qs.find(q => q.q === x.n)) : ''}
@@ -1261,23 +1261,23 @@ function renderTrend() {
   const lo = Math.floor((Math.min(...vals) - 20) / 20) * 20, hi = Math.ceil((Math.max(...vals) + 10) / 20) * 20;
   const x = i => L + 34 + (R - L - 68) * (D.tests.length === 1 ? .5 : i / (D.tests.length - 1)), y = v => bot - (bot - top) * (v - lo) / (hi - lo);
   let g = '';
-  for (let v = lo; v <= hi; v += 20) g += `<line x1="${L}" x2="${R + 10}" y1="${y(v)}" y2="${y(v)}" stroke="#ece6d8"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#85888f">${v}</text>`;
+  for (let v = lo; v <= hi; v += 20) g += `<line x1="${L}" x2="${R + 10}" y1="${y(v)}" y2="${y(v)}" stroke="var(--c-ece6d8)"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="var(--c-85888f)">${v}</text>`;
   const below = (a, k) => tg.some(b => b !== a && b[k].cutoff > a[k].cutoff && y(a[k].cutoff) - y(b[k].cutoff) < 13);
   const nT = D.tests.length, edge = k => k <= 0 ? L : k >= nT ? R + 10 : (x(k - 1) + x(k)) / 2, ends = [];
   tg.map((a, i) => [a, i, y(a[nT - 1].cutoff)]).sort((a, b) => a[2] - b[2]).forEach(([a, i, ly]) => { ends.push(Math.max(ly, ends.length ? ends[ends.length - 1] + 15 : 0));
-    g += `<path d="${a.map((c, k) => `${k ? 'L' : 'M'}${edge(k)} ${y(c.cutoff)} L${edge(k + 1)} ${y(c.cutoff)}`).join(' ')}" fill="none" stroke="${CAP[i]}" stroke-width="2" stroke-dasharray="6 5"/>${a.slice(0, -1).map((c, k) => `<text x="${edge(k) + 5}" y="${y(c.cutoff) + (below(a, k) ? 13 : -5)}" font-size="11" font-family="Bahnschrift,sans-serif" fill="#5a5e67" stroke="#fbf8f1" stroke-width="3.5" paint-order="stroke">${c.cutoff}</text>`).join('')}
-      <text x="${R + 16}" y="${ends[ends.length - 1] + 4}" font-size="12" fill="#23262d">${a[0].campus} ${a[0].short} <tspan fill="#5a5e67">${a[nT - 1].cutoff}</tspan></text>`; });
-  g += `<path d="${D.tests.map((t, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(t.potential.total)).join('')}" fill="none" stroke="#2e7a4b" stroke-width="2" stroke-dasharray="3 4"/>`;
-  { const k = D.tests.length - 1, pv = D.tests[k].potential.total, off = [-9, 18].map(o => [o, Math.min(...tg.map(a => Math.abs(y(a[k].cutoff) - (y(pv) + o - 5))), Math.abs(y(D.tests[k].score.total) - (y(pv) + o - 5)))]).sort((a, b) => b[1] - a[1])[0][0]; g += `<text x="${x(k)}" y="${y(pv) + off}" text-anchor="middle" ${HAND} font-size="15" fill="#2e7a4b" stroke="#fbf8f1" stroke-width="4" paint-order="stroke">potential ${pv}</text>`; }
-  g += `<path d="${D.tests.map((t, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(t.score.total)).join('')}" fill="none" stroke="#23262d" stroke-width="2.2"/>`;
+    g += `<path d="${a.map((c, k) => `${k ? 'L' : 'M'}${edge(k)} ${y(c.cutoff)} L${edge(k + 1)} ${y(c.cutoff)}`).join(' ')}" fill="none" stroke="${CAP[i]}" stroke-width="2" stroke-dasharray="6 5"/>${a.slice(0, -1).map((c, k) => `<text x="${edge(k) + 5}" y="${y(c.cutoff) + (below(a, k) ? 13 : -5)}" font-size="11" font-family="Bahnschrift,sans-serif" fill="var(--c-5a5e67)" stroke="var(--c-fbf8f1)" stroke-width="3.5" paint-order="stroke">${c.cutoff}</text>`).join('')}
+      <text x="${R + 16}" y="${ends[ends.length - 1] + 4}" font-size="12" fill="var(--c-23262d)">${a[0].campus} ${a[0].short} <tspan fill="var(--c-5a5e67)">${a[nT - 1].cutoff}</tspan></text>`; });
+  g += `<path d="${D.tests.map((t, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(t.potential.total)).join('')}" fill="none" stroke="var(--c-2e7a4b)" stroke-width="2" stroke-dasharray="3 4"/>`;
+  { const k = D.tests.length - 1, pv = D.tests[k].potential.total, off = [-9, 18].map(o => [o, Math.min(...tg.map(a => Math.abs(y(a[k].cutoff) - (y(pv) + o - 5))), Math.abs(y(D.tests[k].score.total) - (y(pv) + o - 5)))]).sort((a, b) => b[1] - a[1])[0][0]; g += `<text x="${x(k)}" y="${y(pv) + off}" text-anchor="middle" ${HAND} font-size="15" fill="var(--c-2e7a4b)" stroke="var(--c-fbf8f1)" stroke-width="4" paint-order="stroke">potential ${pv}</text>`; }
+  g += `<path d="${D.tests.map((t, i) => (i ? 'L' : 'M') + x(i) + ' ' + y(t.score.total)).join('')}" fill="none" stroke="var(--c-23262d)" stroke-width="2.2"/>`;
   D.tests.forEach((t, i) => {
     const on = t.mock === S.mock, pr = predict(t.score.total, t);
     g += `<circle cx="${x(i)}" cy="${y(t.score.total)}" r="14" fill="transparent" style="cursor:pointer" data-mock="${t.mock}" data-tip="<b>Mock ${t.mock}</b> · ${dt(t.date)}<br>Score <b>${t.score.total}</b> · potential ${t.potential.total}<br>Accuracy ${pct(t.score.acc)} · ${pr.best ? `cleared ${pr.best.campus} ${pr.best.short}` : 'no cutoff cleared'} (${t.year})"/>
-      <circle cx="${x(i)}" cy="${y(t.score.total)}" r="${on ? 7 : 5}" fill="${on ? '#c0392b' : '#23262d'}" stroke="#fbf8f1" stroke-width="2" pointer-events="none"/>
-      <text x="${x(i)}" y="${y(t.score.total) + 22}" text-anchor="middle" font-family="Bahnschrift,sans-serif" font-size="14" font-weight="600" fill="#23262d" stroke="#fbf8f1" stroke-width="4" paint-order="stroke" pointer-events="none">${t.score.total}</text>
-      <text x="${x(i)}" y="${bot + 18}" text-anchor="middle" font-size="12" fill="${on ? '#23262d' : '#85888f'}">Mock ${t.mock}</text>
-      <text x="${x(i)}" y="${bot + 34}" text-anchor="middle" font-size="11" fill="#85888f">${pct(t.score.acc)} acc</text>
-      <text x="${x(i)}" y="${bot + 49}" text-anchor="middle" font-size="11" fill="#85888f">${t.year} paper</text>`;
+      <circle cx="${x(i)}" cy="${y(t.score.total)}" r="${on ? 7 : 5}" fill="${on ? 'var(--c-c0392b)' : 'var(--c-23262d)'}" stroke="var(--c-fbf8f1)" stroke-width="2" pointer-events="none"/>
+      <text x="${x(i)}" y="${y(t.score.total) + 22}" text-anchor="middle" font-family="Bahnschrift,sans-serif" font-size="14" font-weight="600" fill="var(--c-23262d)" stroke="var(--c-fbf8f1)" stroke-width="4" paint-order="stroke" pointer-events="none">${t.score.total}</text>
+      <text x="${x(i)}" y="${bot + 18}" text-anchor="middle" font-size="12" fill="${on ? 'var(--c-23262d)' : 'var(--c-85888f)'}">Mock ${t.mock}</text>
+      <text x="${x(i)}" y="${bot + 34}" text-anchor="middle" font-size="11" fill="var(--c-85888f)">${pct(t.score.acc)} acc</text>
+      <text x="${x(i)}" y="${bot + 49}" text-anchor="middle" font-size="11" fill="var(--c-85888f)">${t.year} paper</text>`;
   });
   const first = D.tests[0].score.total, last = D.tests[D.tests.length - 1].score.total;
   $('#trend').innerHTML = `<h4>Score vs your dream three</h4><p class="lead">${D.tests.length < 2 ? 'Your first point.' : `<b>${D.tests.map(t => t.score.total).join(' → ')}</b>: ${last > first ? `up ${last - first}` : last < first ? `down ${first - last}` : 'level'} over ${D.tests.length} mocks.`} Each mock is set against the cutoffs of its own paper’s year, so the coloured lines step. The dotted green line is your score with the fixable leaks plugged.</p>
@@ -1504,11 +1504,11 @@ function renderCk(keep) {
   if (c.res) { el.innerHTML = ckResult(); $('#ck h2').focus({ preventScroll: true }); return; }
   const [h, sub, body] = ckBody(k), tap = TAPS.includes(k), act = document.activeElement, sel = keep && act && el.contains(act) ? [...act.attributes].filter(a => a.name.startsWith('data-')).map(a => `[${a.name}="${a.value}"]`).join('') : '';
   const yes = c.ch.size ? `${c.ch.size === 1 ? 'This one is' : `These ${c.ch.size} are`} pending` : 'I’ve studied them all';
-  el.innerHTML = `<div class="ckp paper"><span class="tape" style="left:42%"></span>${c.i ? '' : '<p class="proto">This is a dummy prototype project</p>'}
+  el.innerHTML = `<div class="ckp paper"><span class="tape" style="left:42%"></span>${c.i ? '' : '<p class="proto">Prototype project</p>'}
     <div class="ckt"><span class="ckd" aria-label="Question ${c.i + 1} of ${N}">${c.steps.map((s, i) => `<i class="${i < c.i ? 'f' : i === c.i ? 'c' : ''}"></i>`).join('')}</span><button class="linkbtn" data-ck="quit">${c.edit ? 'Cancel' : c.did.size ? 'Skip the rest' : c.fresh ? 'Skip to my score' : 'Close'}</button></div>
     <div class="ckb">${!c.i && !c.edit ? `<p class="ckhi"><b>${c.fresh ? 'Three hours done. Breathe.' : `Mock ${t.mock}, one quick look back.`}</b>${N} quick taps, about a minute. Your clicks show what happened. Only you know why.</p>${c.edit ? '' : '<button class="ckvid" data-ck="video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span>First time here? <u>Watch how to use this analysis</u>&nbsp;<span style="white-space:nowrap">(2 min)</span></span></button>'}` : ''}
     <h2 tabindex="-1" id="ckT">${h}</h2>${sub ? `<p class="cks">${sub}</p>` : ''}${body}</div>
-    <div class="ckf">${c.i ? '<button class="linkbtn" data-ck="back">Back</button>' : '<span class="small">Stays on this device</span>'}<span></span>${tap && c[k] == null ? `<button class="linkbtn" data-ck="skip">${k === 'gut' ? 'No idea' : k === 'feel' ? 'Not sure' : 'Don’t remember'}</button>` : `${tap ? '' : '<button class="linkbtn" data-ck="skip">Not sure</button>'}<button class="ckgo" data-ck="next">${tap ? 'Next' : yes}</button>`}</div>${c.i ? '' : '<p class="proto b">This is a dummy prototype project</p>'}</div>`;
+    <div class="ckf">${c.i ? '<button class="linkbtn" data-ck="back">Back</button>' : '<span class="small">Stays on this device</span>'}<span></span>${tap && c[k] == null ? `<button class="linkbtn" data-ck="skip">${k === 'gut' ? 'No idea' : k === 'feel' ? 'Not sure' : 'Don’t remember'}</button>` : `${tap ? '' : '<button class="linkbtn" data-ck="skip">Not sure</button>'}<button class="ckgo" data-ck="next">${tap ? 'Next' : yes}</button>`}</div></div>`;
   const f = sel && $('#ck ' + sel); if (keep) { $('#ck .ckb').scrollTop = scr; if (f) f.focus({ preventScroll: true }); } else $('#ck h2').focus({ preventScroll: true });
 }
 function ckGo(skip) {
@@ -1633,8 +1633,8 @@ function renderAgain() {
   const c = A.clean.length, k = A.again.length, top = A.again.slice(0, 5), better = A.again.filter(x => x.lost < x.was.lost).length;
   el.innerHTML = `<h4>Did Mock ${A.p.mock}’s mistakes come back? ${NEW}</h4>
     <p class="lead"><b>${plural(A.n, 'chapter')}</b> cost you marks last time and came again. ${c ? `<b class="green">${c} clean</b> this time` : 'None came clean this time'}${k ? `, <b class="red">${k} cost you again</b> (−${A.lost}).` : '. Every one of them. Well done.'}</p>
-    <div class="stackbar" style="margin-bottom:6px">${[[c, '#2e7a4b', 'clean now'], [k, '#c0392b', 'cost you again']].filter(a => a[0]).map(([v, col, l]) => `<span style="flex:${v};background:${col}" data-tip="${plural(v, 'chapter')} ${l}">${v}</span>`).join('')}</div>
-    <div class="legend"><span><i style="background:#2e7a4b"></i>clean this time</span><span><i style="background:#c0392b"></i>cost you again</span></div>
+    <div class="stackbar" style="margin-bottom:6px">${[[c, 'var(--c-2e7a4b)', 'clean now'], [k, 'var(--c-c0392b)', 'cost you again']].filter(a => a[0]).map(([v, col, l]) => `<span style="flex:${v};background:${col}" data-tip="${plural(v, 'chapter')} ${l}">${v}</span>`).join('')}</div>
+    <div class="legend"><span><i style="background:var(--c-2e7a4b)"></i>clean this time</span><span><i style="background:var(--c-c0392b)"></i>cost you again</span></div>
     ${rd ? `<p class="small own g">${rd.r === 'no' ? 'You didn’t solve them again after that mock.' : `You solved ${rd.r === 'all' ? 'most' : 'a few'} of them again after that mock.`} ${c > k ? 'More came clean than came back.' : rd.r === 'all' ? 'They have not stuck yet, so give them one more try after two days.' : 'Do all of them this time, and see how this bar moves.'}</p>` : ''}
     ${top.length ? `<div class="agl"><div class="h"><span>Lost marks</span><span>Mock ${A.p.mock}</span><span>now</span></div>${top.map(x => `<button data-set="ch:${x.ch}"><span>${x.ch}<small>${short(x.sec)}</small></span><b>−${x.was.lost}</b><b class="${x.lost < x.was.lost ? '' : 'red'}">−${x.lost}</b></button>`).join('')}</div>` : ''}
     ${doit(k ? 'Solve each wrong one again with the solution closed. Do it today, then once more after two days.' : 'Do the same with this mock’s wrong ones.')}
@@ -1651,7 +1651,7 @@ function rtPool(t, c, all) {      // all = every subject, before the size is cut
   if (all) return L; if (c.sec) L = L.filter(x => x.sec === c.sec);
   return c.size && L.length > c.size ? L.slice().sort((a, b) => b.coh - a.coh).slice(0, c.size).sort((a, b) => a.n - b.n) : L;
 }
-const RTC = { fixed: ['fixed', '#2e7a4b'], luck: ['right, but guessed', '#d9a02b'], wrong: ['still wrong', '#c0392b'], blank: ['left blank', '#b8b4ab'] };
+const RTC = { fixed: ['fixed', 'var(--c-2e7a4b)'], luck: ['right, but guessed', 'var(--c-d9a02b)'], wrong: ['still wrong', 'var(--c-c0392b)'], blank: ['left blank', 'var(--c-b8b4ab)'] };
 /* what one finished retest says */
 function rtRes(t, r) {
   const R = r.qs.map(n => { const x = t.sheet[n - 1], a = r.a[n] || {}; return { x, n, o: a.o || null, s: a.s || 0, g: !!a.g, k: !a.o ? 'blank' : a.o !== x.key ? 'wrong' : a.g ? 'luck' : 'fixed' }; }), n = k => R.filter(z => z.k === k).length;
@@ -1671,7 +1671,7 @@ function rtSay(t, E) {      // the two or three things this retest proves
   if (slow.length >= 2) L.push([slow.length, 0, `<b>${slow.length} came right but past your limit.</b> You know them, not fast enough yet: ${qs(slow)}.`]);
   return L.sort((a, b) => b[0] - a[0]).slice(0, 4);
 }
-const rtBar = E => `<div class="stackbar rtbar">${Object.entries(RTC).filter(([k]) => E[k]).map(([k, [l, c]]) => `<span style="flex:${E[k]};background:${c}${k === 'blank' ? ';color:#23262d' : ''}" data-tip="<b>${E[k]}</b> ${l}">${E[k]}</span>`).join('')}</div><div class="legend">${Object.entries(RTC).filter(([k]) => E[k]).map(([k, [l, c]]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>`;
+const rtBar = E => `<div class="stackbar rtbar">${Object.entries(RTC).filter(([k]) => E[k]).map(([k, [l, c]]) => `<span style="flex:${E[k]};background:${c}${k === 'blank' ? ';color:var(--c-23262d)' : ''}" data-tip="<b>${E[k]}</b> ${l}">${E[k]}</span>`).join('')}</div><div class="legend">${Object.entries(RTC).filter(([k]) => E[k]).map(([k, [l, c]]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>`;
 const rtHead = E => `<b>${E.fixed} of ${E.R.length}</b> fixed`, rtNet = (t, E) => E.net > 0 ? `Worth <b class="green">+${E.net} marks</b>: this paper would have been <b>${t.score.total + E.net}</b>, not ${t.score.total}.${E.lost ? ` (−${E.lost} for ${E.lost === 1 ? 'a blank' : 'blanks'} that came out wrong.)` : ''}` : 'No marks won back this time. Read the solutions first, then try again.';
 const rtSays = L => L.length ? `<ul class="ckch">${L.map(l => `<li class="${l[1] ? 'y' : 'n'}">${l[2]}</li>`).join('')}</ul>` : '';
 
@@ -1688,7 +1688,7 @@ function renderRetest() {
       <div>${rtSays(rtSay(t, E))}<div class="acts">${E.left.length ? `<button class="open" data-rt="left">Try the ${E.left.length === 1 ? 'last one' : E.left.length + ' left'} again</button>` : '<span class="lbl g">All fixed</span>'}<button class="linkbtn" data-rt="show">See every question</button></div>${runs.length > 1 ? `<p class="small" style="margin:12px 0 0">Your retests of this mock: ${runs.slice(-5).map(r => { const e = rtRes(t, r); return `${e.fixed} of ${e.R.length}`; }).join(' → ')} fixed</p>` : ''}</div></div>` : ''}
     <div class="rtg2"><div><p class="ckq" style="margin-top:0">What should be in it?</p><div class="ckopts">${M.map(([m, a, b]) => `<button class="ckopt" data-rt="set" data-k="mode" data-v="${m}" aria-pressed="${c.mode === m}" ${off(m) ? 'disabled' : ''}><i>${off(m) ? 0 : all[m]}</i><span><b>${a}</b><small>${b}</small></span></button>`).join('')}</div>
       ${bb || ny ? `<div class="ckseg rtx1">${bb ? `<button data-rt="set" data-k="bonus" data-v="${c.bonus ? 0 : 1}" aria-pressed="${!!c.bonus}">${c.bonus ? '✓ ' : '+ '}${bb} bonus you never opened</button>` : ''}${ny ? `<button data-rt="set" data-k="skip" data-v="${c.skip ? 0 : 1}" aria-pressed="${!!c.skip}">${c.skip ? '✓ ' : ''}Leave out chapters not studied yet</button>` : ''}</div>` : ''}</div>
-    <div><p class="ckq" style="margin-top:0">Which subject?</p><div class="rtsub">${[['', 'All', A.length], ...rows.map(r => [r[0], r[0], r[1]])].map(([v, l, n]) => `<button data-rt="set" data-k="sec" data-v="${v}" aria-pressed="${c.sec === v}"><span>${l}</span><i><u style="width:${v ? 100 * n / mx : 100}%;background:${SEC[v] || '#23262d'}"></u></i><b>${n}</b></button>`).join('')}</div>
+    <div><p class="ckq" style="margin-top:0">Which subject?</p><div class="rtsub">${[['', 'All', A.length], ...rows.map(r => [r[0], r[0], r[1]])].map(([v, l, n]) => `<button data-rt="set" data-k="sec" data-v="${v}" aria-pressed="${c.sec === v}"><span>${l}</span><i><u style="width:${v ? 100 * n / mx : 100}%;background:${SEC[v] || 'var(--c-23262d)'}"></u></i><b>${n}</b></button>`).join('')}</div>
       ${sz.length ? `<p class="ckq">How many?</p>${seg('size', [...sz.map(n => [n, `Easiest ${n}`]), [0, `All ${base.length}`]])}` : ''}
       <p class="ckq">Timer</p>${seg('timer', [[1, `Class pace: ${mins(rtCls(L))}`], [0, 'No timer']])}</div></div>
     <div class="rtgo"><p>${c.timer ? `The class took ${mins(rtCls(L))} on ${L.length === 1 ? 'this question' : `these ${L.length}`}. You get the same.` : 'No limit. We still note the time you take on each one.'}</p><button class="ckgo" data-rt="start" ${L.length ? '' : 'disabled'}>Start: ${plural(L.length, 'question')}</button></div>`;
@@ -1814,8 +1814,15 @@ document.addEventListener('mousemove', e => {
   const x = Math.min(e.clientX + 14, innerWidth - tip.offsetWidth - 8), y = e.clientY + 16 + tip.offsetHeight > innerHeight ? e.clientY - tip.offsetHeight - 10 : e.clientY + 16;
   tip.style.left = x + 'px'; tip.style.top = y + 'px';
 });
+/* dark mode: one attribute on the page, remembered on this device. The head script sets it before the first paint */
+const isDark = () => document.documentElement.dataset.theme === 'dark', themeUI = () => { const b = $('#theme'), d = isDark(); b.setAttribute('aria-pressed', d); b.setAttribute('aria-label', 'Dark mode'); b.title = d ? 'Switch to light' : 'Switch to dark'; b.querySelector('span').textContent = d ? 'Light' : 'Dark'; };
+$('#theme').addEventListener('click', () => { if (isDark()) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = 'dark'; store.set('theme', isDark() ? 'dark' : 'light'); themeUI(); });
+themeUI();
 /* the walkthrough video: nothing loads until it is opened */
-function openVid() { clearTimeout(S.ck && S.ck.tm); $('#vid').showModal(); $('#vid video').play().catch(() => {}); }
+function openVid() { clearTimeout(S.ck && S.ck.tm); const v = $('#vid video'); $('#vid').showModal(); v.focus(); v.play().catch(() => {}); }
+// Space or K: play and pause. Left and right: 5 seconds back and ahead. They work wherever the focus is inside the window
+$('#vid').addEventListener('keydown', e => { const v = $('#vid video'), d = { ArrowRight: 5, ArrowLeft: -5 }[e.key]; if (e.ctrlKey || e.metaKey || e.altKey || e.target.id === 'vidX' && e.key === ' ') return; if (d) v.currentTime = Math.max(0, Math.min((v.duration || 0) - .1, v.currentTime + d)); else if (e.key === ' ' || e.key === 'k') { if (v.paused) v.play().catch(() => {}); else v.pause(); } else return; e.preventDefault(); e.stopPropagation(); }, true);
+{ let t; for (const n of ['seeked', 'volumechange']) $('#vid video').addEventListener(n, () => { clearTimeout(t); t = setTimeout(() => { if ($('#vid').open) $('#vid video').focus(); }, 250); }); }      // the browser's own sliders keep the keys to themselves, so hand the focus back
 $('#vidOpen').addEventListener('click', openVid);
 $('#vidX').addEventListener('click', () => $('#vid').close()); $('#vid').addEventListener('close', () => $('#vid video').pause()); $('#vid').addEventListener('click', e => { if (e.target.id === 'vid') $('#vid').close(); });
 D.tests.forEach(t => applyGuesses(t));
