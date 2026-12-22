@@ -905,7 +905,7 @@ main button[data-set]:disabled{cursor:default;opacity:.55}main .linkbtn[data-set
 @media (max-width:640px){.vidb small,.who{font-size:12.5px}.vidb{padding:7px 12px 7px 8px;font-size:12.5px}.vidb small{display:none}.brand .tag{display:none}}
 .proto{margin:0;text-align:center;font-size:13px;line-height:1.4;font-weight:600;color:var(--ink)}
 .wrap>.proto{grid-column:1/-1;margin:10px 0 0;padding:6px 14px;border-radius:6px;background:#f2c230;color:#2b2205}footer .proto{display:table;margin:0 auto 10px;padding:6px 16px;border-radius:6px;background:#f2c230;color:#2b2205}
-.ckp>.proto{flex:none;font-size:12.5px;font-weight:400;color:var(--ink-2);padding-bottom:9px}
+.ckp>.proto{flex:none;font-size:12.5px;font-weight:400;color:var(--ink-2);padding-bottom:9px}.ckp>.proto span{display:block;text-wrap:balance}
 .ckvid{appearance:none;border:0;background:none;font:inherit;font-size:14.5px;color:var(--ink-2);cursor:pointer;display:flex;align-items:center;gap:7px;text-align:left;padding:4px 0;margin:-6px 0 14px}.ckvid svg{flex:none;width:22px;height:22px;padding:2px 1px 2px 3px;border-radius:50%;background:var(--ink);color:#f2c230}.ckvid u{color:var(--blue);font-weight:600;text-underline-offset:3px}
 
 /* ── v53: the dark mode switch, and the same Pilani at night ── */
