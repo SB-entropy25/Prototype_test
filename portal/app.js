@@ -1504,11 +1504,11 @@ function renderCk(keep) {
   if (c.res) { el.innerHTML = ckResult(); $('#ck h2').focus({ preventScroll: true }); return; }
   const [h, sub, body] = ckBody(k), tap = TAPS.includes(k), act = document.activeElement, sel = keep && act && el.contains(act) ? [...act.attributes].filter(a => a.name.startsWith('data-')).map(a => `[${a.name}="${a.value}"]`).join('') : '';
   const yes = c.ch.size ? `${c.ch.size === 1 ? 'This one is' : `These ${c.ch.size} are`} pending` : 'I’ve studied them all';
-  el.innerHTML = `<div class="ckp paper"><span class="tape" style="left:42%"></span>
+  el.innerHTML = `<div class="ckp paper"><span class="tape" style="left:42%"></span>${c.i ? '' : '<p class="proto">This is a dummy prototype project</p>'}
     <div class="ckt"><span class="ckd" aria-label="Question ${c.i + 1} of ${N}">${c.steps.map((s, i) => `<i class="${i < c.i ? 'f' : i === c.i ? 'c' : ''}"></i>`).join('')}</span><button class="linkbtn" data-ck="quit">${c.edit ? 'Cancel' : c.did.size ? 'Skip the rest' : c.fresh ? 'Skip to my score' : 'Close'}</button></div>
-    <div class="ckb">${!c.i && !c.edit ? `<p class="ckhi"><b>${c.fresh ? 'Three hours done. Breathe.' : `Mock ${t.mock}, one quick look back.`}</b>${N} quick taps, about a minute. Your clicks show what happened. Only you know why.</p>` : ''}
+    <div class="ckb">${!c.i && !c.edit ? `<p class="ckhi"><b>${c.fresh ? 'Three hours done. Breathe.' : `Mock ${t.mock}, one quick look back.`}</b>${N} quick taps, about a minute. Your clicks show what happened. Only you know why.</p>${c.edit ? '' : '<button class="ckvid" data-ck="video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span>First time here? <u>Watch how to use this analysis</u>&nbsp;<span style="white-space:nowrap">(2 min)</span></span></button>'}` : ''}
     <h2 tabindex="-1" id="ckT">${h}</h2>${sub ? `<p class="cks">${sub}</p>` : ''}${body}</div>
-    <div class="ckf">${c.i ? '<button class="linkbtn" data-ck="back">Back</button>' : '<span class="small">Stays on this device</span>'}<span></span>${tap && c[k] == null ? `<button class="linkbtn" data-ck="skip">${k === 'gut' ? 'No idea' : k === 'feel' ? 'Not sure' : 'Don’t remember'}</button>` : `${tap ? '' : '<button class="linkbtn" data-ck="skip">Not sure</button>'}<button class="ckgo" data-ck="next">${tap ? 'Next' : yes}</button>`}</div></div>`;
+    <div class="ckf">${c.i ? '<button class="linkbtn" data-ck="back">Back</button>' : '<span class="small">Stays on this device</span>'}<span></span>${tap && c[k] == null ? `<button class="linkbtn" data-ck="skip">${k === 'gut' ? 'No idea' : k === 'feel' ? 'Not sure' : 'Don’t remember'}</button>` : `${tap ? '' : '<button class="linkbtn" data-ck="skip">Not sure</button>'}<button class="ckgo" data-ck="next">${tap ? 'Next' : yes}</button>`}</div>${c.i ? '' : '<p class="proto b">This is a dummy prototype project</p>'}</div>`;
   const f = sel && $('#ck ' + sel); if (keep) { $('#ck .ckb').scrollTop = scr; if (f) f.focus({ preventScroll: true }); } else $('#ck h2').focus({ preventScroll: true });
 }
 function ckGo(skip) {
@@ -1571,6 +1571,7 @@ $('#ck').addEventListener('click', e => {
     case 'next': ckGo(); return;
     case 'skip': ckGo(true); return;
     case 'back': clearTimeout(c.tm); if (c.res) { c.res = null; c.edit = true; } else c.i--; renderCk(); return;
+    case 'video': openVid(); return;
     case 'quit': ckQuit(); return;
     case 'done': ckClose(); scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -1803,7 +1804,7 @@ document.addEventListener('click', e => {
     if (!to.classList.contains('sec') && !to.classList.contains('hero')) { to.classList.remove('flash'); void to.offsetWidth; to.classList.add('flash'); } } return; }
   if (on('[data-close]') || on('#scrim')) closeDrawer();
 });
-document.addEventListener('keydown', e => { if (S.rt) { rtKey(e); return; } if (S.ck) { if (e.key === 'Escape') ckQuit(); return; } if (e.key === 'Escape') closeDrawer(); if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.mrow')) { e.preventDefault(); e.target.click(); }
+document.addEventListener('keydown', e => { if ($('#vid').open) return; if (S.rt) { rtKey(e); return; } if (S.ck) { if (e.key === 'Escape') ckQuit(); return; } if (e.key === 'Escape') closeDrawer(); if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.mrow')) { e.preventDefault(); e.target.click(); }
   if (S.dr && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { const b = $(`#drawer [data-step="${e.key === 'ArrowRight' ? 1 : -1}"]`); if (b && !b.disabled) b.click(); } });
 const tip = $('#tip');
 document.addEventListener('mousemove', e => {
@@ -1814,7 +1815,8 @@ document.addEventListener('mousemove', e => {
   tip.style.left = x + 'px'; tip.style.top = y + 'px';
 });
 /* the walkthrough video: nothing loads until it is opened */
-$('#vidOpen').addEventListener('click', () => { $('#vid').showModal(); $('#vid video').play().catch(() => {}); });
+function openVid() { clearTimeout(S.ck && S.ck.tm); $('#vid').showModal(); $('#vid video').play().catch(() => {}); }
+$('#vidOpen').addEventListener('click', openVid);
 $('#vidX').addEventListener('click', () => $('#vid').close()); $('#vid').addEventListener('close', () => $('#vid video').pause()); $('#vid').addEventListener('click', e => { if (e.target.id === 'vid') $('#vid').close(); });
 D.tests.forEach(t => applyGuesses(t));
 render();
