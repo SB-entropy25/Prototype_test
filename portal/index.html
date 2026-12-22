@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canvas · BITSAT Mock Analysis</title>
+<link rel="stylesheet" href="style.css?v=51">
+</head>
+<body>
+
+<!-- ═════ The world behind the page: Pilani in felt and stitches. The clock runs on your scroll: top = 9:00, bottom = 12:00 ═════ -->
+<div class="world" aria-hidden="true">
+  <svg class="sky" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+    <g id="sun"><circle r="58" fill="#e9b468"/><circle r="47" fill="none" stroke="#fbf3e2" stroke-width="2.4" stroke-dasharray="7 6"/>
+      <g stroke="#e9b468" stroke-width="5" stroke-linecap="round" class="rays">
+        <path d="M0 -84 V-100 M0 84 V100 M-84 0 H-100 M84 0 H100 M59 59 L71 71 M-59 -59 L-71 -71 M59 -59 L71 -71 M-59 59 L-71 71"/></g></g>
+    <g class="birds" fill="none" stroke="#fbf3e2" stroke-width="2.4" stroke-linecap="round">
+      <path class="bird b1" d="M0 0 q9 -9 18 0 q9 -9 18 0"/><path class="bird b2" d="M0 0 q7 -7 14 0 q7 -7 14 0"/><path class="bird b3" d="M0 0 q8 -8 16 0 q8 -8 16 0"/></g>
+    <g class="kite k1"><path d="M0 -40 L28 0 L0 46 L-28 0 Z" fill="#c0392b"/><path d="M0 -40 V46 M-28 0 H28" stroke="#fbf3e2" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M0 46 C10 120 -30 200 20 300" fill="none" stroke="#fbf3e2" stroke-width="1.6" stroke-dasharray="4 5" opacity=".8"/><path d="M0 46 l-8 14 l16 0 z M2 70 l-8 12 l14 0 z" fill="#f2c230"/></g>
+    <g class="kite k2"><path d="M0 -30 L21 0 L0 34 L-21 0 Z" fill="#f2c230"/><path d="M0 -30 V34 M-21 0 H21" stroke="#fbf3e2" stroke-width="2" stroke-dasharray="5 4"/>
+      <path d="M0 34 C-14 110 24 180 -10 260" fill="none" stroke="#fbf3e2" stroke-width="1.6" stroke-dasharray="4 5" opacity=".8"/></g>
+  </svg>
+
+  <svg class="tower" viewBox="0 0 600 1000" preserveAspectRatio="xMaxYMax meet">
+    <defs>
+      <filter id="felt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" result="n"/>
+        <feColorMatrix in="n" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .16 0" result="g"/><feComposite in="g" in2="SourceGraphic" operator="in" result="t"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="t"/></feMerge></filter>
+      <filter id="lift"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#2b2016" flood-opacity=".35"/></filter>
+    </defs>
+    <g filter="url(#lift)"><g filter="url(#felt)">
+      <!-- flag -->
+      <path d="M300 34 V122" stroke="#4b4036" stroke-width="4"/>
+      <path class="flag" d="M302 36 C322 30 336 46 360 40 L360 70 C336 76 322 60 302 66 Z" fill="#2a4b97"/>
+      <circle cx="300" cy="124" r="7" fill="#e9b468"/>
+      <!-- dome -->
+      <path d="M244 232 C244 176 268 146 300 128 C332 146 356 176 356 232 Z" fill="#c48a5f"/>
+      <path d="M300 128 C286 160 280 196 282 232 M300 128 C314 160 320 196 318 232" fill="none" stroke="#a9714a" stroke-width="3"/>
+      <rect x="232" y="228" width="136" height="16" rx="3" fill="#efe3c9"/>
+      <!-- belfry -->
+      <rect x="244" y="244" width="112" height="72" fill="#cf9a6e"/>
+      <path d="M256 316 V278 a13 13 0 0 1 26 0 V316 Z M287 316 V278 a13 13 0 0 1 26 0 V316 Z M318 316 V278 a13 13 0 0 1 26 0 V316 Z" fill="#4e443a"/>
+      <rect x="224" y="314" width="152" height="16" rx="3" fill="#efe3c9"/>
+      <!-- clock stage -->
+      <rect x="232" y="330" width="136" height="150" fill="#c48a5f"/>
+      <rect x="232" y="330" width="14" height="150" fill="#a9714a"/><rect x="354" y="330" width="14" height="150" fill="#a9714a"/>
+      <circle cx="300" cy="404" r="58" fill="#f5ecd8"/>
+      <circle cx="300" cy="404" r="49" fill="none" stroke="#a9714a" stroke-width="2" stroke-dasharray="5 5"/>
+      <g stroke="#4e443a" stroke-width="4" stroke-linecap="round" id="ticks"></g>
+      <g id="hourHand"><path d="M300 404 L300 372" stroke="#2b2620" stroke-width="7" stroke-linecap="round"/></g>
+      <g id="minHand"><path d="M300 404 L300 360" stroke="#2b2620" stroke-width="4.5" stroke-linecap="round"/></g>
+      <circle cx="300" cy="404" r="6" fill="#c0392b"/>
+      <rect x="224" y="478" width="152" height="14" rx="3" fill="#efe3c9"/>
+      <!-- shaft -->
+      <rect x="240" y="492" width="120" height="340" fill="#cf9a6e"/>
+      <rect x="240" y="492" width="16" height="340" fill="#b47c53"/><rect x="344" y="492" width="16" height="340" fill="#b47c53"/>
+      <path d="M282 780 V596 a18 18 0 0 1 36 0 V780 Z" fill="#4e443a"/>
+      <rect x="240" y="640" width="120" height="8" fill="#efe3c9"/><rect x="240" y="732" width="120" height="8" fill="#efe3c9"/>
+      <!-- main building -->
+      <rect x="0" y="826" width="600" height="174" fill="#c99a72"/>
+      <rect x="0" y="818" width="600" height="14" fill="#efe3c9"/>
+      <path d="M22 1000 V902 a17 17 0 0 1 34 0 V1000 Z M84 1000 V902 a17 17 0 0 1 34 0 V1000 Z M146 1000 V902 a17 17 0 0 1 34 0 V1000 Z M206 1000 V902 a17 17 0 0 1 34 0 V1000 Z
+               M360 1000 V902 a17 17 0 0 1 34 0 V1000 Z M420 1000 V902 a17 17 0 0 1 34 0 V1000 Z M482 1000 V902 a17 17 0 0 1 34 0 V1000 Z M544 1000 V902 a17 17 0 0 1 34 0 V1000 Z" fill="#4e443a"/>
+      <path d="M262 1000 V890 a38 38 0 0 1 76 0 V1000 Z" fill="#3e352d"/>
+      <!-- chhatris -->
+      <g fill="#c48a5f"><path d="M40 818 V786 H96 V818 Z M494 818 V786 H550 V818 Z" fill="#cf9a6e"/>
+        <path d="M34 788 C34 758 102 758 102 788 Z M488 788 C488 758 556 758 556 788 Z"/></g>
+      <path d="M68 766 V752 M522 766 V752" stroke="#4e443a" stroke-width="3"/>
+    </g></g>
+    <!-- stitches on top of the felt -->
+    <g fill="none" stroke="#fbf3e2" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="7 5" opacity=".95">
+      <path d="M244 232 C244 176 268 146 300 128 C332 146 356 176 356 232"/>
+      <rect x="244" y="244" width="112" height="72"/><rect x="232" y="330" width="136" height="150"/>
+      <circle cx="300" cy="404" r="58"/>
+      <rect x="240" y="492" width="120" height="340"/>
+      <path d="M282 780 V596 a18 18 0 0 1 36 0 V780"/>
+      <path d="M0 846 H600 M262 1000 V890 a38 38 0 0 1 76 0 V1000"/>
+      <path d="M34 788 C34 758 102 758 102 788 M488 788 C488 758 556 758 556 788"/>
+    </g>
+    <g class="clockTag"><path d="M300 470 V500" stroke="#4e443a" stroke-width="1.5"/>
+      <rect x="248" y="498" width="104" height="38" rx="5" fill="#fbf8f1"/><rect x="248" y="498" width="104" height="38" rx="5" fill="none" stroke="#a9714a" stroke-dasharray="4 3"/>
+      <text x="300" y="514" text-anchor="middle" font-family="Segoe UI,sans-serif" font-size="9.5" fill="#6a6d74" letter-spacing=".1em">TEST CLOCK</text>
+      <text id="clockTxt" x="300" y="530" text-anchor="middle" font-family="Bahnschrift,sans-serif" font-size="15" font-weight="600" fill="#23262d">0:00</text></g>
+  </svg>
+
+  <svg class="dunes" viewBox="0 0 1600 200" preserveAspectRatio="none">
+    <path d="M0 90 C220 40 380 120 620 80 S1000 30 1240 86 S1500 70 1600 60 V200 H0 Z" fill="#c3a37b"/>
+    <path d="M0 140 C260 96 460 168 760 126 S1240 100 1600 132 V200 H0 Z" fill="#b08e66"/>
+    <path d="M0 90 C220 40 380 120 620 80 S1000 30 1240 86 S1500 70 1600 60 M0 140 C260 96 460 168 760 126 S1240 100 1600 132" fill="none" stroke="#fbf3e2" stroke-width="2" stroke-dasharray="7 6" vector-effect="non-scaling-stroke"/>
+  </svg>
+  <svg class="camel" viewBox="0 0 120 92"><path fill="#7e6a52" d="M10 60 C10 45 25 40 35 40 C40 22 55 22 60 38 C66 30 74 30 78 40 L92 40 C96 30 100 18 104 14 C108 10 116 12 116 18 L112 20 C108 26 106 36 104 46 C102 54 96 58 90 60 L90 88 L85 88 L84 62 L66 62 L64 88 L59 88 L58 62 L40 62 L38 88 L33 88 L31 62 L22 62 L20 88 L15 88 L14 62 C10 62 10 61 10 60 Z"/></svg>
+</div>
+
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><span class="logo">Canvas<i>.</i></span><span class="tag">BITSAT mock analysis</span></div>
+    <div class="topr"><button class="vidb" id="vidOpen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg>How to read this<small>2 min</small></button><div class="who" id="who"></div></div>
+  </div>
+
+  <nav class="navbar" id="navbar" aria-label="Analysis">
+    <div class="tabs" id="tabs" role="tablist" aria-label="Your mocks"></div>
+    <div class="jump" id="jump"></div>
+  </nav>
+
+  <main>
+  <!-- 1 score, accuracy, predicted campus, dream three -->
+  <aside class="ckstrip paper" id="checkin" aria-label="Your check-in"></aside>
+  <section class="hero" id="overview">
+    <article class="paper sheet" id="sheet"></article>
+    <aside class="paper goals" id="goals"></aside>
+  </section>
+
+  <!-- 1c what the student told us, next to the clicks -->
+  <article class="paper card felt" id="told" hidden></article>
+
+  <!-- 2 the notice board: the few things worth reading first -->
+  <section class="sec" id="must"><div class="board" id="board"></div></section>
+
+  <!-- 3 last 45: rush, bonus, recheck loop -->
+  <section class="sec" id="last45">
+    <header><h2>The last 45 minutes <span class="hand">where tests are won or lost</span></h2></header>
+    <div class="take" hidden></div>
+    <article class="paper card" id="callCard" style="margin-bottom:20px"></article>
+    <div class="paper tl" id="timeline"></div>
+    <div class="grid2" style="margin-top:20px">
+      <article class="paper card" id="simCard"></article>
+      <article class="paper card" id="bonusCard"></article>
+    </div>
+    <article class="paper card" id="loopCard" style="margin-top:20px"></article>
+  </section>
+
+  <!-- 4 the 3 hours -->
+  <section class="sec" id="hours">
+    <header><h2>Your 3 hours, stop by stop <span class="hand">where the marks were made</span></h2></header>
+    <div class="take" hidden></div>
+    <article class="paper card" id="phaseCard"></article>
+    <article class="paper card" id="pickCard" style="margin-top:20px"></article>
+    <article class="paper card" id="roundCard" style="margin-top:20px"></article>
+    <article class="paper card" id="routeCard" style="margin-top:20px"></article>
+  </section>
+
+  <!-- 5 time -->
+  <section class="sec" id="time">
+    <header><h2>How time moved you <span class="hand">BITSAT is a speed game</span></h2></header>
+    <div class="take" hidden></div>
+    <div class="grid6" id="timeCards"></div>
+  </section>
+
+  <!-- 6 mistakes -->
+  <section class="sec" id="mistakes">
+    <header><h2>Why marks fell</h2></header>
+    <div class="take" hidden></div>
+    <div class="grid6" id="mistakeCards"></div>
+  </section>
+
+  <!-- 7 you against others -->
+  <section class="sec" id="compare">
+    <header><h2>You vs the ones ahead <span class="new">New</span></h2></header>
+    <div class="take" hidden></div>
+    <article class="paper card" id="gapCard"></article>
+  </section>
+
+  <!-- 8 subjects -->
+  <section class="sec" id="sections">
+    <header><h2>Where your marks are hiding</h2></header>
+    <div class="take" hidden></div>
+    <div class="grid2">
+      <article class="paper card" id="zones"></article>
+      <article class="paper card" id="types"></article>
+    </div>
+    <article class="paper card" id="heat" style="margin-top:20px"></article>
+  </section>
+
+  <!-- 9 answer sheet -->
+  <section class="sec" id="answers">
+    <header><h2>Your answer sheet <span class="hand">tap any question to see its journey</span></h2></header>
+    <div class="omrWrap">
+      <article class="paper card omr" id="omr"></article>
+      <aside class="paper card journey" id="journey"></aside>
+    </div>
+  </section>
+
+  <!-- 10 the retest: this mock's own mistakes as a test -->
+  <section class="sec" id="retest">
+    <header><h2>Analysed? Try your mistakes as a test <span class="new">New</span></h2></header>
+    <article class="paper card" id="rtCard"></article>
+  </section>
+
+  <!-- 11 progress -->
+  <section class="sec" id="progress">
+    <header><h2>Across your mocks</h2></header>
+    <div class="take" hidden></div>
+    <div class="next">
+      <div class="stack">
+        <article class="paper card trend" id="trend"></article>
+        <article class="paper card" id="againCard" hidden></article>
+        <article class="paper card" id="habits"></article>
+        <article class="paper card" id="subjT"></article>
+      </div>
+      <div class="stack">
+        <aside class="sticky" id="todo"></aside>
+        <aside class="paper card notes" id="notes"></aside>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer>Dummy data for design review · student, rank and class figures are made up · cutoffs are the official BITS closing scores of each paper’s year · Canvas Classes BITSAT analysis</footer>
+</div>
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-label="Questions behind this insight" aria-hidden="true"></aside>
+<div class="ck" id="ck" role="dialog" aria-modal="true" aria-labelledby="ckT" aria-hidden="true"></div>
+<div class="ck" id="rt" role="dialog" aria-modal="true" aria-labelledby="rtH" aria-hidden="true"></div>
+<dialog class="vid" id="vid" aria-label="Walkthrough video"><div class="ckt"><b>How to read this page</b><button class="linkbtn" id="vidX">Close</button></div><video controls playsinline preload="none" src="walkthrough.mp4"></video><p class="small">Recorded on an earlier version, so a few numbers and cards look different here.</p></dialog>
+<div class="tip" id="tip"></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="data.js?v=51"></script>
+<script src="app.js?v=51"></script>
+</body>
+</html>

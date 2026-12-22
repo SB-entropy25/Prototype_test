@@ -1,0 +1,11 @@
+attempt_id,route,blanks_before_rush,random_answers,confirmed_guesses,guess_correct,guess_wrong,guess_marks,guess_marks_expected,minutes_left_at_unlock,bonus_attempted,bonus_correct,bonus_marks,strategy_marks,minutes_used,alt_questions,alt_marks,gain_vs_alt,decision_gain,result_verdict,decision_verdict
+1,no_bonus,13,0,0,0,0,0,,,0,0,0,,,,,,,,
+2,rush_no_bonus,13,9,8,2,7,-1,0.0,,0,0,0,-1,5.8,5,3.5,-4.5,-3.5,backfired,backfired
+3,rush_to_bonus,9,9,9,2,7,-1,0.0,21.2,11,9,25,24,14.4,8,6.8,17.2,18.2,effective,effective
+4,rush_to_bonus,17,17,15,4,13,-1,0.0,11.5,8,3,4,3,14.0,13,14.8,-11.8,-10.8,backfired,backfired
+5,no_bonus,3,0,0,0,0,0,,,0,0,0,,,,,,,,
+6,rush_to_bonus,7,7,6,1,6,-3,0.0,21.5,12,9,24,21,15.1,7,3.9,17.1,20.1,effective,effective
+7,bonus_no_rush,5,5,5,1,4,-1,0.0,18.2,11,6,13,12,11.5,5,4.4,7.6,8.6,effective,effective
+8,rush_to_bonus,14,14,14,3,11,-2,0.0,9.6,9,3,3,1,11.8,11,12.4,-11.4,-9.4,backfired,backfired
+9,rush_to_bonus,6,6,6,1,5,-2,0.0,24.6,12,7,16,14,12.4,6,8.4,5.6,7.6,effective,effective
+10,bonus_no_rush,0,0,0,0,0,0,,27.8,12,8,20,20,,,,,,,

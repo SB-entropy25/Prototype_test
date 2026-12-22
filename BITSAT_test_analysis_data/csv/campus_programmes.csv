@@ -1,0 +1,51 @@
+code,campus,programme,short
+PIL-CS,Pilani,B.E. Computer Science,CS
+PIL-MNC,Pilani,B.E. Mathematics & Computing,MnC
+PIL-ECE,Pilani,B.E. Electronics & Communication,ECE
+PIL-EEE,Pilani,B.E. Electrical & Electronics,EEE
+PIL-ENI,Pilani,B.E. Electronics & Instrumentation,ENI
+PIL-MECH,Pilani,B.E. Mechanical,Mech
+PIL-CHEM,Pilani,B.E. Chemical,Chemical
+PIL-MANU,Pilani,B.E. Manufacturing,Manuf
+PIL-CIVIL,Pilani,B.E. Civil,Civil
+PIL-ENV,Pilani,B.E. Environmental & Sustainability,Env
+PIL-PHE,Pilani,B.E. Pharmaceutical Engg.,Pharm Engg
+PIL-ECO,Pilani,M.Sc. Economics,Eco
+PIL-SEMI,Pilani,M.Sc. Semiconductor & Nanoscience,Semicon
+PIL-MATH,Pilani,M.Sc. Mathematics,M.Sc. Maths
+PIL-PHY,Pilani,M.Sc. Physics,M.Sc. Physics
+PIL-MCH,Pilani,M.Sc. Chemistry,M.Sc. Chem
+PIL-BIO,Pilani,M.Sc. Biological Sciences,M.Sc. Bio
+PIL-PHARM,Pilani,B.Pharm,B.Pharm
+GOA-CS,Goa,B.E. Computer Science,CS
+GOA-MNC,Goa,B.E. Mathematics & Computing,MnC
+GOA-ENC,Goa,B.E. Electronics & Computer,ENC
+GOA-ECE,Goa,B.E. Electronics & Communication,ECE
+GOA-EEE,Goa,B.E. Electrical & Electronics,EEE
+GOA-ENI,Goa,B.E. Electronics & Instrumentation,ENI
+GOA-MECH,Goa,B.E. Mechanical,Mech
+GOA-CHEM,Goa,B.E. Chemical,Chemical
+GOA-ENV,Goa,B.E. Environmental & Sustainability,Env
+GOA-ECO,Goa,M.Sc. Economics,Eco
+GOA-SEMI,Goa,M.Sc. Semiconductor & Nanoscience,Semicon
+GOA-MATH,Goa,M.Sc. Mathematics,M.Sc. Maths
+GOA-PHY,Goa,M.Sc. Physics,M.Sc. Physics
+GOA-MCH,Goa,M.Sc. Chemistry,M.Sc. Chem
+GOA-BIO,Goa,M.Sc. Biological Sciences,M.Sc. Bio
+HYD-CS,Hyderabad,B.E. Computer Science,CS
+HYD-MNC,Hyderabad,B.E. Mathematics & Computing,MnC
+HYD-ECE,Hyderabad,B.E. Electronics & Communication,ECE
+HYD-EEE,Hyderabad,B.E. Electrical & Electronics,EEE
+HYD-ENI,Hyderabad,B.E. Electronics & Instrumentation,ENI
+HYD-MECH,Hyderabad,B.E. Mechanical,Mech
+HYD-CHEM,Hyderabad,B.E. Chemical,Chemical
+HYD-CIVIL,Hyderabad,B.E. Civil,Civil
+HYD-ENV,Hyderabad,B.E. Environmental & Sustainability,Env
+HYD-PHE,Hyderabad,B.E. Pharmaceutical Engg.,Pharm Engg
+HYD-ECO,Hyderabad,M.Sc. Economics,Eco
+HYD-SEMI,Hyderabad,M.Sc. Semiconductor & Nanoscience,Semicon
+HYD-MATH,Hyderabad,M.Sc. Mathematics,M.Sc. Maths
+HYD-PHY,Hyderabad,M.Sc. Physics,M.Sc. Physics
+HYD-MCH,Hyderabad,M.Sc. Chemistry,M.Sc. Chem
+HYD-BIO,Hyderabad,M.Sc. Biological Sciences,M.Sc. Bio
+HYD-PHARM,Hyderabad,B.Pharm,B.Pharm

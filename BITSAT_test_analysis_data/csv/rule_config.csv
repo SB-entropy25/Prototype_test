@@ -1,0 +1,20 @@
+key,value,meaning
+rush_min_random,6.0,Random answers needed to call it a rush
+rush_window_min,10.0,...inside this many minutes
+rush_zone_last_min,45.0,...and only in this many final minutes
+guess_cutoff,0.6,guess_score at or above this = suspected guess
+impact_window,5.0,Questions tracked after each trigger
+last_hour_start_min,120.0,Start of last-hour analysis
+verdict_margin,3.0,Marks needed to call a strategy effective or backfired
+overtime_you,2.0,"Overtime: longer than this x the student's own subject average in this test, and slower than the class on that question"
+overtime_class,1.75,...or longer than this x the class average for that question
+look_you,0.5,No method by this x the student's own subject average: leave it for round 2
+rushed_you,0.75,Rushed: shorter than this x the student's own subject average
+rushed_class,0.5,...and shorter than this x the class average for that question
+panic_you,0.6,Panic move after overtime: easy one wrong in under this x own subject average
+worked_on_class,0.25,"Worked on: at least this x the class average, less is a glance"
+guess_fast_you,0.35,"Guess, very fast: shorter than this x own average (real tries only)"
+guess_fast_class,0.2,...and shorter than this x the class average
+guess_quick_you,0.5,"Guess, fairly fast: shorter than this x own average (real tries only)"
+guess_quick_class,0.35,...and shorter than this x the class average
+guess_blink_you,0.25,"Guess, extra points: shorter than this x own average (real tries only)"

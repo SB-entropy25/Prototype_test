@@ -1,0 +1,67 @@
+user_id,section,chapter,asked,correct,wrong,accuracy,avg_time_vs_class,marks
+A,Chemistry,Alcohols and Ethers,15,11,4,0.733,0.81,29
+A,Chemistry,Amines,19,15,4,0.789,0.82,41
+A,Chemistry,Atomic Structure,16,10,6,0.625,1.0,24
+A,Chemistry,Biomolecules,19,15,4,0.789,0.73,41
+A,Chemistry,Carbonyl Compounds,16,14,2,0.875,0.77,40
+A,Chemistry,Chemical Bonding,17,15,2,0.882,0.72,43
+A,Chemistry,Chemical Kinetics,21,19,2,0.905,0.81,55
+A,Chemistry,Coordination Compounds,18,11,7,0.611,0.76,26
+A,Chemistry,Electrochemistry,18,15,3,0.833,0.64,42
+A,Chemistry,Equilibrium,21,18,3,0.857,0.64,51
+A,Chemistry,GOC,15,12,3,0.8,0.81,33
+A,Chemistry,Hydrocarbons,18,15,3,0.833,0.68,42
+A,Chemistry,Mole Concept,20,17,3,0.85,0.73,48
+A,Chemistry,Periodic Table,17,13,3,0.813,0.89,36
+A,Chemistry,Solutions,18,14,4,0.778,0.99,38
+A,Chemistry,Thermochemistry,16,16,0,1.0,0.74,48
+A,Chemistry,d and f Block,20,13,7,0.65,0.77,32
+A,Chemistry,p Block,17,13,4,0.765,0.94,35
+A,English,Fill in the Blanks,20,16,4,0.8,0.82,44
+A,English,Para Jumbles,20,15,5,0.75,0.81,40
+A,English,Reading Comprehension,20,17,3,0.85,0.64,48
+A,English,Sentence Correction,20,17,3,0.85,0.88,48
+A,English,Synonyms and Antonyms,20,13,7,0.65,0.9,32
+A,Logical Reasoning,Analogy,32,21,8,0.724,0.86,55
+A,Logical Reasoning,Blood Relations,33,26,7,0.788,0.85,71
+A,Logical Reasoning,Coding Decoding,29,20,9,0.69,0.88,51
+A,Logical Reasoning,Figure Pattern,32,24,8,0.75,0.74,64
+A,Logical Reasoning,Number Series,32,22,9,0.71,0.74,57
+A,Logical Reasoning,Syllogism,34,25,9,0.735,0.94,66
+A,Logical Reasoning,Venn Diagrams,29,17,11,0.607,0.83,40
+A,Mathematics,3D Geometry,21,13,7,0.65,0.69,32
+A,Mathematics,Applications of Derivatives,20,14,6,0.7,0.84,36
+A,Mathematics,Binomial Theorem,20,13,7,0.65,0.65,32
+A,Mathematics,Circles,22,12,8,0.6,0.69,28
+A,Mathematics,Complex Numbers,21,11,9,0.55,0.84,24
+A,Mathematics,Conic Sections,21,9,11,0.45,0.89,16
+A,Mathematics,Definite Integration,20,8,11,0.421,0.78,13
+A,Mathematics,Differential Equations,20,10,10,0.5,0.7,20
+A,Mathematics,Differentiation,21,11,8,0.579,0.63,25
+A,Mathematics,Indefinite Integration,21,14,6,0.7,0.71,36
+A,Mathematics,Limits and Continuity,21,14,6,0.7,0.77,36
+A,Mathematics,Matrices and Determinants,20,14,6,0.7,0.85,36
+A,Mathematics,Permutations and Combinations,22,11,10,0.524,0.79,23
+A,Mathematics,Probability,21,11,9,0.55,0.82,24
+A,Mathematics,Quadratic Equations,22,17,4,0.81,0.67,47
+A,Mathematics,Sequences and Series,21,10,10,0.5,0.64,20
+A,Mathematics,Statistics,22,13,9,0.591,0.73,30
+A,Mathematics,Straight Lines,21,16,4,0.8,0.86,44
+A,Mathematics,Trigonometry,22,12,9,0.571,0.69,27
+A,Mathematics,Vectors,22,14,8,0.636,0.91,34
+A,Physics,Current Electricity,19,14,5,0.737,0.8,37
+A,Physics,EMI and AC,17,8,9,0.471,0.64,15
+A,Physics,Electrostatics,21,10,10,0.5,0.75,20
+A,Physics,Fluids,22,15,6,0.714,0.63,39
+A,Physics,Gravitation,21,13,8,0.619,0.76,31
+A,Physics,Kinematics,21,14,7,0.667,0.73,35
+A,Physics,Laws of Motion,19,10,8,0.556,0.87,22
+A,Physics,Magnetism,21,11,9,0.55,0.61,24
+A,Physics,Modern Physics,20,16,3,0.842,0.86,45
+A,Physics,Ray Optics,21,11,10,0.524,0.74,23
+A,Physics,Rotational Motion,20,8,12,0.4,0.74,12
+A,Physics,SHM and Waves,22,10,11,0.476,0.81,19
+A,Physics,Semiconductors,19,13,6,0.684,1.13,33
+A,Physics,Thermodynamics,20,11,8,0.579,0.88,25
+A,Physics,Wave Optics,20,12,8,0.6,0.59,28
+A,Physics,Work Power Energy,18,11,7,0.611,0.85,26

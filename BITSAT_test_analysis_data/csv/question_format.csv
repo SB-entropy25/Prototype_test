@@ -1,0 +1,1421 @@
+question_id,fmt
+T01-Q001,Direct MCQ
+T01-Q002,Direct MCQ
+T01-Q003,Direct MCQ
+T01-Q004,Direct MCQ
+T01-Q005,Direct MCQ
+T01-Q006,Direct MCQ
+T01-Q007,Diagram / graph
+T01-Q008,Direct MCQ
+T01-Q009,Diagram / graph
+T01-Q010,Match the list
+T01-Q011,Direct MCQ
+T01-Q012,Direct MCQ
+T01-Q013,Direct MCQ
+T01-Q014,Direct MCQ
+T01-Q015,Match the list
+T01-Q016,Direct MCQ
+T01-Q017,Direct MCQ
+T01-Q018,Direct MCQ
+T01-Q019,Direct MCQ
+T01-Q020,Direct MCQ
+T01-Q021,Direct MCQ
+T01-Q022,Statement I & II
+T01-Q023,Diagram / graph
+T01-Q024,Statement I & II
+T01-Q025,Match the list
+T01-Q026,Multi-statement
+T01-Q027,Direct MCQ
+T01-Q028,Direct MCQ
+T01-Q029,Diagram / graph
+T01-Q030,Direct MCQ
+T01-Q031,Statement I & II
+T01-Q032,Direct MCQ
+T01-Q033,Direct MCQ
+T01-Q034,Match the list
+T01-Q035,Order / sequence
+T01-Q036,Direct MCQ
+T01-Q037,Statement I & II
+T01-Q038,Statement I & II
+T01-Q039,Multi-statement
+T01-Q040,Direct MCQ
+T01-Q041,Direct MCQ
+T01-Q042,Direct MCQ
+T01-Q043,Match the list
+T01-Q044,Match the list
+T01-Q045,Multi-statement
+T01-Q046,Direct MCQ
+T01-Q047,Statement I & II
+T01-Q048,Order / sequence
+T01-Q049,Direct MCQ
+T01-Q050,Multi-statement
+T01-Q051,Direct MCQ
+T01-Q052,Direct MCQ
+T01-Q053,Direct MCQ
+T01-Q054,Order / sequence
+T01-Q055,Statement I & II
+T01-Q056,Statement I & II
+T01-Q057,Direct MCQ
+T01-Q058,Multi-statement
+T01-Q059,Direct MCQ
+T01-Q060,Direct MCQ
+T01-Q061,Direct MCQ
+T01-Q062,Direct MCQ
+T01-Q063,Direct MCQ
+T01-Q064,Direct MCQ
+T01-Q065,Order / sequence
+T01-Q066,Direct MCQ
+T01-Q067,Direct MCQ
+T01-Q068,Direct MCQ
+T01-Q069,Order / sequence
+T01-Q070,Direct MCQ
+T01-Q071,Diagram / graph
+T01-Q072,Direct MCQ
+T01-Q073,Multi-statement
+T01-Q074,Direct MCQ
+T01-Q075,Direct MCQ
+T01-Q076,Order / sequence
+T01-Q077,Multi-statement
+T01-Q078,Multi-statement
+T01-Q079,Direct MCQ
+T01-Q080,Diagram / graph
+T01-Q081,Multi-statement
+T01-Q082,Order / sequence
+T01-Q083,Order / sequence
+T01-Q084,Multi-statement
+T01-Q085,Diagram / graph
+T01-Q086,Direct MCQ
+T01-Q087,Direct MCQ
+T01-Q088,Direct MCQ
+T01-Q089,Direct MCQ
+T01-Q090,Order / sequence
+T01-Q091,Multi-statement
+T01-Q092,Direct MCQ
+T01-Q093,Direct MCQ
+T01-Q094,Direct MCQ
+T01-Q095,Direct MCQ
+T01-Q096,Direct MCQ
+T01-Q097,Multi-statement
+T01-Q098,Direct MCQ
+T01-Q099,Direct MCQ
+T01-Q100,Direct MCQ
+T01-Q101,Direct MCQ
+T01-Q102,Direct MCQ
+T01-Q103,Statement I & II
+T01-Q104,Multi-statement
+T01-Q105,Direct MCQ
+T01-Q106,Multi-statement
+T01-Q107,Statement I & II
+T01-Q108,Direct MCQ
+T01-Q109,Direct MCQ
+T01-Q110,Direct MCQ
+T01-Q111,Direct MCQ
+T01-Q112,Direct MCQ
+T01-Q113,Direct MCQ
+T01-Q114,Direct MCQ
+T01-Q115,Diagram / graph
+T01-Q116,Diagram / graph
+T01-Q117,Direct MCQ
+T01-Q118,Direct MCQ
+T01-Q119,Direct MCQ
+T01-Q120,Direct MCQ
+T01-Q121,Direct MCQ
+T01-Q122,Statement I & II
+T01-Q123,Direct MCQ
+T01-Q124,Direct MCQ
+T01-Q125,Direct MCQ
+T01-Q126,Direct MCQ
+T01-Q127,Diagram / graph
+T01-Q128,Direct MCQ
+T01-Q129,Direct MCQ
+T01-Q130,Direct MCQ
+T01-B01,Direct MCQ
+T01-B02,Direct MCQ
+T01-B03,Statement I & II
+T01-B04,Direct MCQ
+T01-B05,Order / sequence
+T01-B06,Direct MCQ
+T01-B07,Direct MCQ
+T01-B08,Direct MCQ
+T01-B09,Diagram / graph
+T01-B10,Direct MCQ
+T01-B11,Direct MCQ
+T01-B12,Multi-statement
+T02-Q001,Direct MCQ
+T02-Q002,Statement I & II
+T02-Q003,Diagram / graph
+T02-Q004,Direct MCQ
+T02-Q005,Direct MCQ
+T02-Q006,Statement I & II
+T02-Q007,Statement I & II
+T02-Q008,Match the list
+T02-Q009,Statement I & II
+T02-Q010,Direct MCQ
+T02-Q011,Direct MCQ
+T02-Q012,Direct MCQ
+T02-Q013,Match the list
+T02-Q014,Direct MCQ
+T02-Q015,Direct MCQ
+T02-Q016,Multi-statement
+T02-Q017,Direct MCQ
+T02-Q018,Statement I & II
+T02-Q019,Direct MCQ
+T02-Q020,Diagram / graph
+T02-Q021,Direct MCQ
+T02-Q022,Direct MCQ
+T02-Q023,Match the list
+T02-Q024,Direct MCQ
+T02-Q025,Direct MCQ
+T02-Q026,Direct MCQ
+T02-Q027,Statement I & II
+T02-Q028,Diagram / graph
+T02-Q029,Direct MCQ
+T02-Q030,Direct MCQ
+T02-Q031,Direct MCQ
+T02-Q032,Statement I & II
+T02-Q033,Multi-statement
+T02-Q034,Order / sequence
+T02-Q035,Statement I & II
+T02-Q036,Direct MCQ
+T02-Q037,Statement I & II
+T02-Q038,Match the list
+T02-Q039,Match the list
+T02-Q040,Direct MCQ
+T02-Q041,Statement I & II
+T02-Q042,Direct MCQ
+T02-Q043,Multi-statement
+T02-Q044,Order / sequence
+T02-Q045,Multi-statement
+T02-Q046,Direct MCQ
+T02-Q047,Direct MCQ
+T02-Q048,Match the list
+T02-Q049,Statement I & II
+T02-Q050,Order / sequence
+T02-Q051,Direct MCQ
+T02-Q052,Match the list
+T02-Q053,Direct MCQ
+T02-Q054,Direct MCQ
+T02-Q055,Direct MCQ
+T02-Q056,Statement I & II
+T02-Q057,Direct MCQ
+T02-Q058,Statement I & II
+T02-Q059,Statement I & II
+T02-Q060,Match the list
+T02-Q061,Direct MCQ
+T02-Q062,Direct MCQ
+T02-Q063,Direct MCQ
+T02-Q064,Direct MCQ
+T02-Q065,Order / sequence
+T02-Q066,Direct MCQ
+T02-Q067,Direct MCQ
+T02-Q068,Direct MCQ
+T02-Q069,Direct MCQ
+T02-Q070,Order / sequence
+T02-Q071,Direct MCQ
+T02-Q072,Order / sequence
+T02-Q073,Direct MCQ
+T02-Q074,Diagram / graph
+T02-Q075,Direct MCQ
+T02-Q076,Multi-statement
+T02-Q077,Direct MCQ
+T02-Q078,Order / sequence
+T02-Q079,Direct MCQ
+T02-Q080,Direct MCQ
+T02-Q081,Direct MCQ
+T02-Q082,Multi-statement
+T02-Q083,Diagram / graph
+T02-Q084,Direct MCQ
+T02-Q085,Order / sequence
+T02-Q086,Direct MCQ
+T02-Q087,Direct MCQ
+T02-Q088,Direct MCQ
+T02-Q089,Order / sequence
+T02-Q090,Direct MCQ
+T02-Q091,Direct MCQ
+T02-Q092,Diagram / graph
+T02-Q093,Direct MCQ
+T02-Q094,Direct MCQ
+T02-Q095,Direct MCQ
+T02-Q096,Multi-statement
+T02-Q097,Direct MCQ
+T02-Q098,Direct MCQ
+T02-Q099,Direct MCQ
+T02-Q100,Direct MCQ
+T02-Q101,Diagram / graph
+T02-Q102,Direct MCQ
+T02-Q103,Direct MCQ
+T02-Q104,Direct MCQ
+T02-Q105,Direct MCQ
+T02-Q106,Direct MCQ
+T02-Q107,Multi-statement
+T02-Q108,Direct MCQ
+T02-Q109,Direct MCQ
+T02-Q110,Direct MCQ
+T02-Q111,Direct MCQ
+T02-Q112,Direct MCQ
+T02-Q113,Direct MCQ
+T02-Q114,Direct MCQ
+T02-Q115,Direct MCQ
+T02-Q116,Direct MCQ
+T02-Q117,Direct MCQ
+T02-Q118,Direct MCQ
+T02-Q119,Direct MCQ
+T02-Q120,Direct MCQ
+T02-Q121,Direct MCQ
+T02-Q122,Direct MCQ
+T02-Q123,Direct MCQ
+T02-Q124,Diagram / graph
+T02-Q125,Direct MCQ
+T02-Q126,Direct MCQ
+T02-Q127,Direct MCQ
+T02-Q128,Diagram / graph
+T02-Q129,Direct MCQ
+T02-Q130,Multi-statement
+T02-B01,Direct MCQ
+T02-B02,Direct MCQ
+T02-B03,Diagram / graph
+T02-B04,Statement I & II
+T02-B05,Direct MCQ
+T02-B06,Direct MCQ
+T02-B07,Direct MCQ
+T02-B08,Direct MCQ
+T02-B09,Direct MCQ
+T02-B10,Multi-statement
+T02-B11,Direct MCQ
+T02-B12,Order / sequence
+T03-Q001,Multi-statement
+T03-Q002,Direct MCQ
+T03-Q003,Statement I & II
+T03-Q004,Match the list
+T03-Q005,Diagram / graph
+T03-Q006,Direct MCQ
+T03-Q007,Direct MCQ
+T03-Q008,Direct MCQ
+T03-Q009,Direct MCQ
+T03-Q010,Multi-statement
+T03-Q011,Statement I & II
+T03-Q012,Direct MCQ
+T03-Q013,Direct MCQ
+T03-Q014,Statement I & II
+T03-Q015,Diagram / graph
+T03-Q016,Direct MCQ
+T03-Q017,Multi-statement
+T03-Q018,Match the list
+T03-Q019,Multi-statement
+T03-Q020,Direct MCQ
+T03-Q021,Match the list
+T03-Q022,Direct MCQ
+T03-Q023,Multi-statement
+T03-Q024,Statement I & II
+T03-Q025,Direct MCQ
+T03-Q026,Match the list
+T03-Q027,Direct MCQ
+T03-Q028,Direct MCQ
+T03-Q029,Multi-statement
+T03-Q030,Diagram / graph
+T03-Q031,Match the list
+T03-Q032,Direct MCQ
+T03-Q033,Order / sequence
+T03-Q034,Order / sequence
+T03-Q035,Match the list
+T03-Q036,Direct MCQ
+T03-Q037,Multi-statement
+T03-Q038,Direct MCQ
+T03-Q039,Multi-statement
+T03-Q040,Match the list
+T03-Q041,Direct MCQ
+T03-Q042,Statement I & II
+T03-Q043,Multi-statement
+T03-Q044,Direct MCQ
+T03-Q045,Order / sequence
+T03-Q046,Multi-statement
+T03-Q047,Multi-statement
+T03-Q048,Direct MCQ
+T03-Q049,Statement I & II
+T03-Q050,Direct MCQ
+T03-Q051,Direct MCQ
+T03-Q052,Direct MCQ
+T03-Q053,Direct MCQ
+T03-Q054,Statement I & II
+T03-Q055,Direct MCQ
+T03-Q056,Statement I & II
+T03-Q057,Order / sequence
+T03-Q058,Direct MCQ
+T03-Q059,Match the list
+T03-Q060,Direct MCQ
+T03-Q061,Direct MCQ
+T03-Q062,Direct MCQ
+T03-Q063,Direct MCQ
+T03-Q064,Direct MCQ
+T03-Q065,Direct MCQ
+T03-Q066,Order / sequence
+T03-Q067,Direct MCQ
+T03-Q068,Order / sequence
+T03-Q069,Direct MCQ
+T03-Q070,Direct MCQ
+T03-Q071,Order / sequence
+T03-Q072,Order / sequence
+T03-Q073,Diagram / graph
+T03-Q074,Order / sequence
+T03-Q075,Multi-statement
+T03-Q076,Direct MCQ
+T03-Q077,Order / sequence
+T03-Q078,Multi-statement
+T03-Q079,Direct MCQ
+T03-Q080,Order / sequence
+T03-Q081,Direct MCQ
+T03-Q082,Diagram / graph
+T03-Q083,Multi-statement
+T03-Q084,Order / sequence
+T03-Q085,Direct MCQ
+T03-Q086,Multi-statement
+T03-Q087,Order / sequence
+T03-Q088,Order / sequence
+T03-Q089,Diagram / graph
+T03-Q090,Multi-statement
+T03-Q091,Direct MCQ
+T03-Q092,Direct MCQ
+T03-Q093,Direct MCQ
+T03-Q094,Diagram / graph
+T03-Q095,Direct MCQ
+T03-Q096,Direct MCQ
+T03-Q097,Diagram / graph
+T03-Q098,Direct MCQ
+T03-Q099,Direct MCQ
+T03-Q100,Diagram / graph
+T03-Q101,Direct MCQ
+T03-Q102,Multi-statement
+T03-Q103,Direct MCQ
+T03-Q104,Direct MCQ
+T03-Q105,Multi-statement
+T03-Q106,Direct MCQ
+T03-Q107,Direct MCQ
+T03-Q108,Direct MCQ
+T03-Q109,Direct MCQ
+T03-Q110,Direct MCQ
+T03-Q111,Direct MCQ
+T03-Q112,Direct MCQ
+T03-Q113,Direct MCQ
+T03-Q114,Direct MCQ
+T03-Q115,Direct MCQ
+T03-Q116,Direct MCQ
+T03-Q117,Direct MCQ
+T03-Q118,Direct MCQ
+T03-Q119,Direct MCQ
+T03-Q120,Direct MCQ
+T03-Q121,Direct MCQ
+T03-Q122,Statement I & II
+T03-Q123,Direct MCQ
+T03-Q124,Direct MCQ
+T03-Q125,Multi-statement
+T03-Q126,Direct MCQ
+T03-Q127,Direct MCQ
+T03-Q128,Diagram / graph
+T03-Q129,Direct MCQ
+T03-Q130,Direct MCQ
+T03-B01,Statement I & II
+T03-B02,Diagram / graph
+T03-B03,Match the list
+T03-B04,Multi-statement
+T03-B05,Direct MCQ
+T03-B06,Match the list
+T03-B07,Direct MCQ
+T03-B08,Direct MCQ
+T03-B09,Multi-statement
+T03-B10,Direct MCQ
+T03-B11,Diagram / graph
+T03-B12,Direct MCQ
+T04-Q001,Direct MCQ
+T04-Q002,Diagram / graph
+T04-Q003,Diagram / graph
+T04-Q004,Diagram / graph
+T04-Q005,Direct MCQ
+T04-Q006,Diagram / graph
+T04-Q007,Direct MCQ
+T04-Q008,Direct MCQ
+T04-Q009,Direct MCQ
+T04-Q010,Diagram / graph
+T04-Q011,Statement I & II
+T04-Q012,Direct MCQ
+T04-Q013,Match the list
+T04-Q014,Diagram / graph
+T04-Q015,Statement I & II
+T04-Q016,Multi-statement
+T04-Q017,Direct MCQ
+T04-Q018,Direct MCQ
+T04-Q019,Direct MCQ
+T04-Q020,Multi-statement
+T04-Q021,Direct MCQ
+T04-Q022,Multi-statement
+T04-Q023,Direct MCQ
+T04-Q024,Diagram / graph
+T04-Q025,Direct MCQ
+T04-Q026,Direct MCQ
+T04-Q027,Statement I & II
+T04-Q028,Direct MCQ
+T04-Q029,Direct MCQ
+T04-Q030,Match the list
+T04-Q031,Statement I & II
+T04-Q032,Multi-statement
+T04-Q033,Statement I & II
+T04-Q034,Direct MCQ
+T04-Q035,Direct MCQ
+T04-Q036,Direct MCQ
+T04-Q037,Direct MCQ
+T04-Q038,Direct MCQ
+T04-Q039,Statement I & II
+T04-Q040,Direct MCQ
+T04-Q041,Statement I & II
+T04-Q042,Statement I & II
+T04-Q043,Direct MCQ
+T04-Q044,Statement I & II
+T04-Q045,Direct MCQ
+T04-Q046,Match the list
+T04-Q047,Direct MCQ
+T04-Q048,Match the list
+T04-Q049,Order / sequence
+T04-Q050,Multi-statement
+T04-Q051,Multi-statement
+T04-Q052,Multi-statement
+T04-Q053,Order / sequence
+T04-Q054,Direct MCQ
+T04-Q055,Multi-statement
+T04-Q056,Direct MCQ
+T04-Q057,Statement I & II
+T04-Q058,Direct MCQ
+T04-Q059,Order / sequence
+T04-Q060,Direct MCQ
+T04-Q061,Order / sequence
+T04-Q062,Order / sequence
+T04-Q063,Direct MCQ
+T04-Q064,Direct MCQ
+T04-Q065,Direct MCQ
+T04-Q066,Direct MCQ
+T04-Q067,Direct MCQ
+T04-Q068,Direct MCQ
+T04-Q069,Direct MCQ
+T04-Q070,Direct MCQ
+T04-Q071,Order / sequence
+T04-Q072,Direct MCQ
+T04-Q073,Multi-statement
+T04-Q074,Direct MCQ
+T04-Q075,Diagram / graph
+T04-Q076,Multi-statement
+T04-Q077,Order / sequence
+T04-Q078,Direct MCQ
+T04-Q079,Direct MCQ
+T04-Q080,Multi-statement
+T04-Q081,Multi-statement
+T04-Q082,Direct MCQ
+T04-Q083,Direct MCQ
+T04-Q084,Diagram / graph
+T04-Q085,Multi-statement
+T04-Q086,Direct MCQ
+T04-Q087,Order / sequence
+T04-Q088,Direct MCQ
+T04-Q089,Diagram / graph
+T04-Q090,Direct MCQ
+T04-Q091,Direct MCQ
+T04-Q092,Direct MCQ
+T04-Q093,Statement I & II
+T04-Q094,Direct MCQ
+T04-Q095,Statement I & II
+T04-Q096,Direct MCQ
+T04-Q097,Direct MCQ
+T04-Q098,Statement I & II
+T04-Q099,Direct MCQ
+T04-Q100,Direct MCQ
+T04-Q101,Direct MCQ
+T04-Q102,Direct MCQ
+T04-Q103,Direct MCQ
+T04-Q104,Statement I & II
+T04-Q105,Direct MCQ
+T04-Q106,Direct MCQ
+T04-Q107,Direct MCQ
+T04-Q108,Diagram / graph
+T04-Q109,Direct MCQ
+T04-Q110,Direct MCQ
+T04-Q111,Direct MCQ
+T04-Q112,Direct MCQ
+T04-Q113,Diagram / graph
+T04-Q114,Direct MCQ
+T04-Q115,Direct MCQ
+T04-Q116,Direct MCQ
+T04-Q117,Direct MCQ
+T04-Q118,Direct MCQ
+T04-Q119,Direct MCQ
+T04-Q120,Direct MCQ
+T04-Q121,Direct MCQ
+T04-Q122,Direct MCQ
+T04-Q123,Direct MCQ
+T04-Q124,Direct MCQ
+T04-Q125,Direct MCQ
+T04-Q126,Direct MCQ
+T04-Q127,Diagram / graph
+T04-Q128,Diagram / graph
+T04-Q129,Direct MCQ
+T04-Q130,Direct MCQ
+T04-B01,Direct MCQ
+T04-B02,Direct MCQ
+T04-B03,Direct MCQ
+T04-B04,Direct MCQ
+T04-B05,Match the list
+T04-B06,Statement I & II
+T04-B07,Direct MCQ
+T04-B08,Direct MCQ
+T04-B09,Direct MCQ
+T04-B10,Order / sequence
+T04-B11,Order / sequence
+T04-B12,Direct MCQ
+T05-Q001,Direct MCQ
+T05-Q002,Statement I & II
+T05-Q003,Diagram / graph
+T05-Q004,Direct MCQ
+T05-Q005,Direct MCQ
+T05-Q006,Diagram / graph
+T05-Q007,Diagram / graph
+T05-Q008,Direct MCQ
+T05-Q009,Direct MCQ
+T05-Q010,Diagram / graph
+T05-Q011,Direct MCQ
+T05-Q012,Direct MCQ
+T05-Q013,Direct MCQ
+T05-Q014,Direct MCQ
+T05-Q015,Diagram / graph
+T05-Q016,Direct MCQ
+T05-Q017,Multi-statement
+T05-Q018,Diagram / graph
+T05-Q019,Direct MCQ
+T05-Q020,Diagram / graph
+T05-Q021,Direct MCQ
+T05-Q022,Direct MCQ
+T05-Q023,Match the list
+T05-Q024,Direct MCQ
+T05-Q025,Direct MCQ
+T05-Q026,Diagram / graph
+T05-Q027,Statement I & II
+T05-Q028,Statement I & II
+T05-Q029,Diagram / graph
+T05-Q030,Diagram / graph
+T05-Q031,Match the list
+T05-Q032,Statement I & II
+T05-Q033,Statement I & II
+T05-Q034,Statement I & II
+T05-Q035,Direct MCQ
+T05-Q036,Multi-statement
+T05-Q037,Multi-statement
+T05-Q038,Order / sequence
+T05-Q039,Statement I & II
+T05-Q040,Match the list
+T05-Q041,Multi-statement
+T05-Q042,Direct MCQ
+T05-Q043,Statement I & II
+T05-Q044,Direct MCQ
+T05-Q045,Direct MCQ
+T05-Q046,Direct MCQ
+T05-Q047,Statement I & II
+T05-Q048,Statement I & II
+T05-Q049,Statement I & II
+T05-Q050,Multi-statement
+T05-Q051,Direct MCQ
+T05-Q052,Multi-statement
+T05-Q053,Direct MCQ
+T05-Q054,Order / sequence
+T05-Q055,Multi-statement
+T05-Q056,Direct MCQ
+T05-Q057,Statement I & II
+T05-Q058,Direct MCQ
+T05-Q059,Multi-statement
+T05-Q060,Direct MCQ
+T05-Q061,Direct MCQ
+T05-Q062,Direct MCQ
+T05-Q063,Direct MCQ
+T05-Q064,Order / sequence
+T05-Q065,Direct MCQ
+T05-Q066,Direct MCQ
+T05-Q067,Direct MCQ
+T05-Q068,Direct MCQ
+T05-Q069,Order / sequence
+T05-Q070,Order / sequence
+T05-Q071,Order / sequence
+T05-Q072,Diagram / graph
+T05-Q073,Direct MCQ
+T05-Q074,Direct MCQ
+T05-Q075,Direct MCQ
+T05-Q076,Order / sequence
+T05-Q077,Direct MCQ
+T05-Q078,Direct MCQ
+T05-Q079,Diagram / graph
+T05-Q080,Direct MCQ
+T05-Q081,Multi-statement
+T05-Q082,Order / sequence
+T05-Q083,Direct MCQ
+T05-Q084,Multi-statement
+T05-Q085,Direct MCQ
+T05-Q086,Multi-statement
+T05-Q087,Direct MCQ
+T05-Q088,Diagram / graph
+T05-Q089,Order / sequence
+T05-Q090,Order / sequence
+T05-Q091,Direct MCQ
+T05-Q092,Direct MCQ
+T05-Q093,Direct MCQ
+T05-Q094,Direct MCQ
+T05-Q095,Direct MCQ
+T05-Q096,Direct MCQ
+T05-Q097,Direct MCQ
+T05-Q098,Diagram / graph
+T05-Q099,Diagram / graph
+T05-Q100,Statement I & II
+T05-Q101,Direct MCQ
+T05-Q102,Direct MCQ
+T05-Q103,Direct MCQ
+T05-Q104,Direct MCQ
+T05-Q105,Direct MCQ
+T05-Q106,Direct MCQ
+T05-Q107,Direct MCQ
+T05-Q108,Diagram / graph
+T05-Q109,Direct MCQ
+T05-Q110,Direct MCQ
+T05-Q111,Direct MCQ
+T05-Q112,Direct MCQ
+T05-Q113,Direct MCQ
+T05-Q114,Direct MCQ
+T05-Q115,Diagram / graph
+T05-Q116,Diagram / graph
+T05-Q117,Direct MCQ
+T05-Q118,Direct MCQ
+T05-Q119,Direct MCQ
+T05-Q120,Direct MCQ
+T05-Q121,Direct MCQ
+T05-Q122,Diagram / graph
+T05-Q123,Direct MCQ
+T05-Q124,Multi-statement
+T05-Q125,Multi-statement
+T05-Q126,Diagram / graph
+T05-Q127,Direct MCQ
+T05-Q128,Direct MCQ
+T05-Q129,Direct MCQ
+T05-Q130,Direct MCQ
+T05-B01,Diagram / graph
+T05-B02,Direct MCQ
+T05-B03,Direct MCQ
+T05-B04,Order / sequence
+T05-B05,Order / sequence
+T05-B06,Match the list
+T05-B07,Direct MCQ
+T05-B08,Direct MCQ
+T05-B09,Direct MCQ
+T05-B10,Order / sequence
+T05-B11,Direct MCQ
+T05-B12,Order / sequence
+T06-Q001,Direct MCQ
+T06-Q002,Direct MCQ
+T06-Q003,Direct MCQ
+T06-Q004,Direct MCQ
+T06-Q005,Direct MCQ
+T06-Q006,Statement I & II
+T06-Q007,Diagram / graph
+T06-Q008,Diagram / graph
+T06-Q009,Direct MCQ
+T06-Q010,Direct MCQ
+T06-Q011,Statement I & II
+T06-Q012,Direct MCQ
+T06-Q013,Match the list
+T06-Q014,Diagram / graph
+T06-Q015,Diagram / graph
+T06-Q016,Multi-statement
+T06-Q017,Diagram / graph
+T06-Q018,Match the list
+T06-Q019,Direct MCQ
+T06-Q020,Match the list
+T06-Q021,Direct MCQ
+T06-Q022,Diagram / graph
+T06-Q023,Match the list
+T06-Q024,Statement I & II
+T06-Q025,Statement I & II
+T06-Q026,Diagram / graph
+T06-Q027,Diagram / graph
+T06-Q028,Diagram / graph
+T06-Q029,Direct MCQ
+T06-Q030,Statement I & II
+T06-Q031,Match the list
+T06-Q032,Match the list
+T06-Q033,Direct MCQ
+T06-Q034,Direct MCQ
+T06-Q035,Direct MCQ
+T06-Q036,Statement I & II
+T06-Q037,Direct MCQ
+T06-Q038,Statement I & II
+T06-Q039,Statement I & II
+T06-Q040,Order / sequence
+T06-Q041,Direct MCQ
+T06-Q042,Statement I & II
+T06-Q043,Direct MCQ
+T06-Q044,Direct MCQ
+T06-Q045,Direct MCQ
+T06-Q046,Direct MCQ
+T06-Q047,Multi-statement
+T06-Q048,Direct MCQ
+T06-Q049,Multi-statement
+T06-Q050,Multi-statement
+T06-Q051,Statement I & II
+T06-Q052,Match the list
+T06-Q053,Statement I & II
+T06-Q054,Match the list
+T06-Q055,Direct MCQ
+T06-Q056,Direct MCQ
+T06-Q057,Direct MCQ
+T06-Q058,Direct MCQ
+T06-Q059,Direct MCQ
+T06-Q060,Match the list
+T06-Q061,Direct MCQ
+T06-Q062,Order / sequence
+T06-Q063,Direct MCQ
+T06-Q064,Direct MCQ
+T06-Q065,Order / sequence
+T06-Q066,Direct MCQ
+T06-Q067,Order / sequence
+T06-Q068,Direct MCQ
+T06-Q069,Direct MCQ
+T06-Q070,Direct MCQ
+T06-Q071,Order / sequence
+T06-Q072,Multi-statement
+T06-Q073,Multi-statement
+T06-Q074,Direct MCQ
+T06-Q075,Direct MCQ
+T06-Q076,Multi-statement
+T06-Q077,Diagram / graph
+T06-Q078,Direct MCQ
+T06-Q079,Direct MCQ
+T06-Q080,Direct MCQ
+T06-Q081,Order / sequence
+T06-Q082,Diagram / graph
+T06-Q083,Multi-statement
+T06-Q084,Order / sequence
+T06-Q085,Direct MCQ
+T06-Q086,Diagram / graph
+T06-Q087,Direct MCQ
+T06-Q088,Multi-statement
+T06-Q089,Order / sequence
+T06-Q090,Direct MCQ
+T06-Q091,Direct MCQ
+T06-Q092,Direct MCQ
+T06-Q093,Multi-statement
+T06-Q094,Direct MCQ
+T06-Q095,Direct MCQ
+T06-Q096,Diagram / graph
+T06-Q097,Direct MCQ
+T06-Q098,Direct MCQ
+T06-Q099,Statement I & II
+T06-Q100,Statement I & II
+T06-Q101,Direct MCQ
+T06-Q102,Direct MCQ
+T06-Q103,Direct MCQ
+T06-Q104,Direct MCQ
+T06-Q105,Direct MCQ
+T06-Q106,Direct MCQ
+T06-Q107,Statement I & II
+T06-Q108,Direct MCQ
+T06-Q109,Direct MCQ
+T06-Q110,Statement I & II
+T06-Q111,Multi-statement
+T06-Q112,Direct MCQ
+T06-Q113,Direct MCQ
+T06-Q114,Statement I & II
+T06-Q115,Statement I & II
+T06-Q116,Direct MCQ
+T06-Q117,Direct MCQ
+T06-Q118,Direct MCQ
+T06-Q119,Diagram / graph
+T06-Q120,Diagram / graph
+T06-Q121,Diagram / graph
+T06-Q122,Direct MCQ
+T06-Q123,Direct MCQ
+T06-Q124,Direct MCQ
+T06-Q125,Diagram / graph
+T06-Q126,Direct MCQ
+T06-Q127,Direct MCQ
+T06-Q128,Direct MCQ
+T06-Q129,Statement I & II
+T06-Q130,Direct MCQ
+T06-B01,Statement I & II
+T06-B02,Multi-statement
+T06-B03,Match the list
+T06-B04,Direct MCQ
+T06-B05,Multi-statement
+T06-B06,Direct MCQ
+T06-B07,Direct MCQ
+T06-B08,Direct MCQ
+T06-B09,Direct MCQ
+T06-B10,Multi-statement
+T06-B11,Multi-statement
+T06-B12,Direct MCQ
+T07-Q001,Direct MCQ
+T07-Q002,Direct MCQ
+T07-Q003,Direct MCQ
+T07-Q004,Statement I & II
+T07-Q005,Direct MCQ
+T07-Q006,Direct MCQ
+T07-Q007,Diagram / graph
+T07-Q008,Match the list
+T07-Q009,Direct MCQ
+T07-Q010,Diagram / graph
+T07-Q011,Direct MCQ
+T07-Q012,Direct MCQ
+T07-Q013,Direct MCQ
+T07-Q014,Direct MCQ
+T07-Q015,Diagram / graph
+T07-Q016,Direct MCQ
+T07-Q017,Direct MCQ
+T07-Q018,Direct MCQ
+T07-Q019,Multi-statement
+T07-Q020,Direct MCQ
+T07-Q021,Direct MCQ
+T07-Q022,Match the list
+T07-Q023,Direct MCQ
+T07-Q024,Statement I & II
+T07-Q025,Statement I & II
+T07-Q026,Direct MCQ
+T07-Q027,Multi-statement
+T07-Q028,Match the list
+T07-Q029,Direct MCQ
+T07-Q030,Direct MCQ
+T07-Q031,Match the list
+T07-Q032,Statement I & II
+T07-Q033,Direct MCQ
+T07-Q034,Multi-statement
+T07-Q035,Direct MCQ
+T07-Q036,Direct MCQ
+T07-Q037,Statement I & II
+T07-Q038,Direct MCQ
+T07-Q039,Order / sequence
+T07-Q040,Match the list
+T07-Q041,Match the list
+T07-Q042,Direct MCQ
+T07-Q043,Match the list
+T07-Q044,Match the list
+T07-Q045,Direct MCQ
+T07-Q046,Direct MCQ
+T07-Q047,Direct MCQ
+T07-Q048,Direct MCQ
+T07-Q049,Order / sequence
+T07-Q050,Direct MCQ
+T07-Q051,Multi-statement
+T07-Q052,Order / sequence
+T07-Q053,Multi-statement
+T07-Q054,Direct MCQ
+T07-Q055,Direct MCQ
+T07-Q056,Direct MCQ
+T07-Q057,Direct MCQ
+T07-Q058,Direct MCQ
+T07-Q059,Order / sequence
+T07-Q060,Multi-statement
+T07-Q061,Direct MCQ
+T07-Q062,Direct MCQ
+T07-Q063,Direct MCQ
+T07-Q064,Direct MCQ
+T07-Q065,Direct MCQ
+T07-Q066,Direct MCQ
+T07-Q067,Direct MCQ
+T07-Q068,Direct MCQ
+T07-Q069,Direct MCQ
+T07-Q070,Direct MCQ
+T07-Q071,Order / sequence
+T07-Q072,Diagram / graph
+T07-Q073,Multi-statement
+T07-Q074,Direct MCQ
+T07-Q075,Order / sequence
+T07-Q076,Order / sequence
+T07-Q077,Direct MCQ
+T07-Q078,Direct MCQ
+T07-Q079,Direct MCQ
+T07-Q080,Multi-statement
+T07-Q081,Direct MCQ
+T07-Q082,Direct MCQ
+T07-Q083,Diagram / graph
+T07-Q084,Order / sequence
+T07-Q085,Direct MCQ
+T07-Q086,Order / sequence
+T07-Q087,Multi-statement
+T07-Q088,Diagram / graph
+T07-Q089,Direct MCQ
+T07-Q090,Direct MCQ
+T07-Q091,Statement I & II
+T07-Q092,Statement I & II
+T07-Q093,Diagram / graph
+T07-Q094,Direct MCQ
+T07-Q095,Multi-statement
+T07-Q096,Direct MCQ
+T07-Q097,Direct MCQ
+T07-Q098,Direct MCQ
+T07-Q099,Direct MCQ
+T07-Q100,Statement I & II
+T07-Q101,Multi-statement
+T07-Q102,Direct MCQ
+T07-Q103,Direct MCQ
+T07-Q104,Diagram / graph
+T07-Q105,Multi-statement
+T07-Q106,Direct MCQ
+T07-Q107,Direct MCQ
+T07-Q108,Direct MCQ
+T07-Q109,Multi-statement
+T07-Q110,Multi-statement
+T07-Q111,Diagram / graph
+T07-Q112,Direct MCQ
+T07-Q113,Direct MCQ
+T07-Q114,Direct MCQ
+T07-Q115,Diagram / graph
+T07-Q116,Direct MCQ
+T07-Q117,Statement I & II
+T07-Q118,Direct MCQ
+T07-Q119,Diagram / graph
+T07-Q120,Multi-statement
+T07-Q121,Direct MCQ
+T07-Q122,Direct MCQ
+T07-Q123,Direct MCQ
+T07-Q124,Direct MCQ
+T07-Q125,Direct MCQ
+T07-Q126,Direct MCQ
+T07-Q127,Statement I & II
+T07-Q128,Direct MCQ
+T07-Q129,Direct MCQ
+T07-Q130,Diagram / graph
+T07-B01,Match the list
+T07-B02,Diagram / graph
+T07-B03,Diagram / graph
+T07-B04,Match the list
+T07-B05,Statement I & II
+T07-B06,Direct MCQ
+T07-B07,Diagram / graph
+T07-B08,Direct MCQ
+T07-B09,Direct MCQ
+T07-B10,Direct MCQ
+T07-B11,Diagram / graph
+T07-B12,Direct MCQ
+T08-Q001,Diagram / graph
+T08-Q002,Direct MCQ
+T08-Q003,Direct MCQ
+T08-Q004,Direct MCQ
+T08-Q005,Direct MCQ
+T08-Q006,Direct MCQ
+T08-Q007,Direct MCQ
+T08-Q008,Diagram / graph
+T08-Q009,Direct MCQ
+T08-Q010,Statement I & II
+T08-Q011,Multi-statement
+T08-Q012,Direct MCQ
+T08-Q013,Diagram / graph
+T08-Q014,Direct MCQ
+T08-Q015,Match the list
+T08-Q016,Multi-statement
+T08-Q017,Multi-statement
+T08-Q018,Diagram / graph
+T08-Q019,Statement I & II
+T08-Q020,Direct MCQ
+T08-Q021,Diagram / graph
+T08-Q022,Diagram / graph
+T08-Q023,Direct MCQ
+T08-Q024,Match the list
+T08-Q025,Direct MCQ
+T08-Q026,Diagram / graph
+T08-Q027,Multi-statement
+T08-Q028,Direct MCQ
+T08-Q029,Statement I & II
+T08-Q030,Diagram / graph
+T08-Q031,Statement I & II
+T08-Q032,Order / sequence
+T08-Q033,Statement I & II
+T08-Q034,Direct MCQ
+T08-Q035,Direct MCQ
+T08-Q036,Order / sequence
+T08-Q037,Statement I & II
+T08-Q038,Match the list
+T08-Q039,Order / sequence
+T08-Q040,Statement I & II
+T08-Q041,Direct MCQ
+T08-Q042,Direct MCQ
+T08-Q043,Multi-statement
+T08-Q044,Direct MCQ
+T08-Q045,Order / sequence
+T08-Q046,Statement I & II
+T08-Q047,Direct MCQ
+T08-Q048,Multi-statement
+T08-Q049,Direct MCQ
+T08-Q050,Direct MCQ
+T08-Q051,Order / sequence
+T08-Q052,Direct MCQ
+T08-Q053,Direct MCQ
+T08-Q054,Statement I & II
+T08-Q055,Order / sequence
+T08-Q056,Direct MCQ
+T08-Q057,Order / sequence
+T08-Q058,Multi-statement
+T08-Q059,Match the list
+T08-Q060,Direct MCQ
+T08-Q061,Direct MCQ
+T08-Q062,Direct MCQ
+T08-Q063,Direct MCQ
+T08-Q064,Direct MCQ
+T08-Q065,Order / sequence
+T08-Q066,Direct MCQ
+T08-Q067,Order / sequence
+T08-Q068,Order / sequence
+T08-Q069,Order / sequence
+T08-Q070,Direct MCQ
+T08-Q071,Diagram / graph
+T08-Q072,Direct MCQ
+T08-Q073,Direct MCQ
+T08-Q074,Direct MCQ
+T08-Q075,Direct MCQ
+T08-Q076,Order / sequence
+T08-Q077,Multi-statement
+T08-Q078,Direct MCQ
+T08-Q079,Order / sequence
+T08-Q080,Direct MCQ
+T08-Q081,Order / sequence
+T08-Q082,Order / sequence
+T08-Q083,Diagram / graph
+T08-Q084,Multi-statement
+T08-Q085,Order / sequence
+T08-Q086,Order / sequence
+T08-Q087,Direct MCQ
+T08-Q088,Direct MCQ
+T08-Q089,Diagram / graph
+T08-Q090,Direct MCQ
+T08-Q091,Direct MCQ
+T08-Q092,Direct MCQ
+T08-Q093,Direct MCQ
+T08-Q094,Direct MCQ
+T08-Q095,Diagram / graph
+T08-Q096,Direct MCQ
+T08-Q097,Direct MCQ
+T08-Q098,Multi-statement
+T08-Q099,Diagram / graph
+T08-Q100,Statement I & II
+T08-Q101,Direct MCQ
+T08-Q102,Direct MCQ
+T08-Q103,Direct MCQ
+T08-Q104,Diagram / graph
+T08-Q105,Direct MCQ
+T08-Q106,Direct MCQ
+T08-Q107,Direct MCQ
+T08-Q108,Direct MCQ
+T08-Q109,Multi-statement
+T08-Q110,Direct MCQ
+T08-Q111,Direct MCQ
+T08-Q112,Direct MCQ
+T08-Q113,Direct MCQ
+T08-Q114,Multi-statement
+T08-Q115,Direct MCQ
+T08-Q116,Diagram / graph
+T08-Q117,Direct MCQ
+T08-Q118,Direct MCQ
+T08-Q119,Direct MCQ
+T08-Q120,Direct MCQ
+T08-Q121,Direct MCQ
+T08-Q122,Direct MCQ
+T08-Q123,Multi-statement
+T08-Q124,Direct MCQ
+T08-Q125,Multi-statement
+T08-Q126,Multi-statement
+T08-Q127,Direct MCQ
+T08-Q128,Diagram / graph
+T08-Q129,Direct MCQ
+T08-Q130,Statement I & II
+T08-B01,Direct MCQ
+T08-B02,Direct MCQ
+T08-B03,Direct MCQ
+T08-B04,Direct MCQ
+T08-B05,Multi-statement
+T08-B06,Match the list
+T08-B07,Direct MCQ
+T08-B08,Statement I & II
+T08-B09,Direct MCQ
+T08-B10,Order / sequence
+T08-B11,Diagram / graph
+T08-B12,Order / sequence
+T09-Q001,Direct MCQ
+T09-Q002,Diagram / graph
+T09-Q003,Diagram / graph
+T09-Q004,Multi-statement
+T09-Q005,Match the list
+T09-Q006,Direct MCQ
+T09-Q007,Direct MCQ
+T09-Q008,Direct MCQ
+T09-Q009,Diagram / graph
+T09-Q010,Direct MCQ
+T09-Q011,Direct MCQ
+T09-Q012,Diagram / graph
+T09-Q013,Direct MCQ
+T09-Q014,Diagram / graph
+T09-Q015,Direct MCQ
+T09-Q016,Direct MCQ
+T09-Q017,Direct MCQ
+T09-Q018,Diagram / graph
+T09-Q019,Direct MCQ
+T09-Q020,Multi-statement
+T09-Q021,Direct MCQ
+T09-Q022,Direct MCQ
+T09-Q023,Direct MCQ
+T09-Q024,Direct MCQ
+T09-Q025,Statement I & II
+T09-Q026,Direct MCQ
+T09-Q027,Direct MCQ
+T09-Q028,Multi-statement
+T09-Q029,Direct MCQ
+T09-Q030,Multi-statement
+T09-Q031,Direct MCQ
+T09-Q032,Match the list
+T09-Q033,Direct MCQ
+T09-Q034,Statement I & II
+T09-Q035,Direct MCQ
+T09-Q036,Match the list
+T09-Q037,Direct MCQ
+T09-Q038,Statement I & II
+T09-Q039,Direct MCQ
+T09-Q040,Order / sequence
+T09-Q041,Direct MCQ
+T09-Q042,Direct MCQ
+T09-Q043,Match the list
+T09-Q044,Match the list
+T09-Q045,Order / sequence
+T09-Q046,Match the list
+T09-Q047,Multi-statement
+T09-Q048,Direct MCQ
+T09-Q049,Match the list
+T09-Q050,Match the list
+T09-Q051,Direct MCQ
+T09-Q052,Multi-statement
+T09-Q053,Statement I & II
+T09-Q054,Statement I & II
+T09-Q055,Direct MCQ
+T09-Q056,Multi-statement
+T09-Q057,Direct MCQ
+T09-Q058,Order / sequence
+T09-Q059,Multi-statement
+T09-Q060,Direct MCQ
+T09-Q061,Direct MCQ
+T09-Q062,Direct MCQ
+T09-Q063,Order / sequence
+T09-Q064,Direct MCQ
+T09-Q065,Direct MCQ
+T09-Q066,Direct MCQ
+T09-Q067,Direct MCQ
+T09-Q068,Direct MCQ
+T09-Q069,Direct MCQ
+T09-Q070,Order / sequence
+T09-Q071,Direct MCQ
+T09-Q072,Order / sequence
+T09-Q073,Multi-statement
+T09-Q074,Direct MCQ
+T09-Q075,Diagram / graph
+T09-Q076,Order / sequence
+T09-Q077,Direct MCQ
+T09-Q078,Diagram / graph
+T09-Q079,Direct MCQ
+T09-Q080,Order / sequence
+T09-Q081,Multi-statement
+T09-Q082,Direct MCQ
+T09-Q083,Order / sequence
+T09-Q084,Direct MCQ
+T09-Q085,Diagram / graph
+T09-Q086,Direct MCQ
+T09-Q087,Multi-statement
+T09-Q088,Direct MCQ
+T09-Q089,Direct MCQ
+T09-Q090,Order / sequence
+T09-Q091,Direct MCQ
+T09-Q092,Diagram / graph
+T09-Q093,Direct MCQ
+T09-Q094,Diagram / graph
+T09-Q095,Multi-statement
+T09-Q096,Direct MCQ
+T09-Q097,Direct MCQ
+T09-Q098,Direct MCQ
+T09-Q099,Diagram / graph
+T09-Q100,Direct MCQ
+T09-Q101,Direct MCQ
+T09-Q102,Statement I & II
+T09-Q103,Direct MCQ
+T09-Q104,Direct MCQ
+T09-Q105,Direct MCQ
+T09-Q106,Direct MCQ
+T09-Q107,Direct MCQ
+T09-Q108,Direct MCQ
+T09-Q109,Direct MCQ
+T09-Q110,Direct MCQ
+T09-Q111,Diagram / graph
+T09-Q112,Direct MCQ
+T09-Q113,Direct MCQ
+T09-Q114,Diagram / graph
+T09-Q115,Diagram / graph
+T09-Q116,Diagram / graph
+T09-Q117,Diagram / graph
+T09-Q118,Direct MCQ
+T09-Q119,Direct MCQ
+T09-Q120,Direct MCQ
+T09-Q121,Direct MCQ
+T09-Q122,Direct MCQ
+T09-Q123,Direct MCQ
+T09-Q124,Direct MCQ
+T09-Q125,Diagram / graph
+T09-Q126,Direct MCQ
+T09-Q127,Direct MCQ
+T09-Q128,Direct MCQ
+T09-Q129,Direct MCQ
+T09-Q130,Direct MCQ
+T09-B01,Diagram / graph
+T09-B02,Diagram / graph
+T09-B03,Statement I & II
+T09-B04,Direct MCQ
+T09-B05,Match the list
+T09-B06,Match the list
+T09-B07,Direct MCQ
+T09-B08,Direct MCQ
+T09-B09,Direct MCQ
+T09-B10,Direct MCQ
+T09-B11,Direct MCQ
+T09-B12,Order / sequence
+T10-Q001,Direct MCQ
+T10-Q002,Multi-statement
+T10-Q003,Statement I & II
+T10-Q004,Direct MCQ
+T10-Q005,Direct MCQ
+T10-Q006,Diagram / graph
+T10-Q007,Multi-statement
+T10-Q008,Statement I & II
+T10-Q009,Direct MCQ
+T10-Q010,Direct MCQ
+T10-Q011,Multi-statement
+T10-Q012,Statement I & II
+T10-Q013,Statement I & II
+T10-Q014,Direct MCQ
+T10-Q015,Diagram / graph
+T10-Q016,Match the list
+T10-Q017,Direct MCQ
+T10-Q018,Direct MCQ
+T10-Q019,Direct MCQ
+T10-Q020,Statement I & II
+T10-Q021,Direct MCQ
+T10-Q022,Direct MCQ
+T10-Q023,Multi-statement
+T10-Q024,Multi-statement
+T10-Q025,Statement I & II
+T10-Q026,Diagram / graph
+T10-Q027,Multi-statement
+T10-Q028,Direct MCQ
+T10-Q029,Direct MCQ
+T10-Q030,Direct MCQ
+T10-Q031,Direct MCQ
+T10-Q032,Multi-statement
+T10-Q033,Direct MCQ
+T10-Q034,Statement I & II
+T10-Q035,Match the list
+T10-Q036,Statement I & II
+T10-Q037,Direct MCQ
+T10-Q038,Order / sequence
+T10-Q039,Statement I & II
+T10-Q040,Direct MCQ
+T10-Q041,Direct MCQ
+T10-Q042,Order / sequence
+T10-Q043,Multi-statement
+T10-Q044,Order / sequence
+T10-Q045,Multi-statement
+T10-Q046,Match the list
+T10-Q047,Multi-statement
+T10-Q048,Direct MCQ
+T10-Q049,Statement I & II
+T10-Q050,Direct MCQ
+T10-Q051,Direct MCQ
+T10-Q052,Direct MCQ
+T10-Q053,Order / sequence
+T10-Q054,Multi-statement
+T10-Q055,Order / sequence
+T10-Q056,Direct MCQ
+T10-Q057,Direct MCQ
+T10-Q058,Multi-statement
+T10-Q059,Direct MCQ
+T10-Q060,Direct MCQ
+T10-Q061,Order / sequence
+T10-Q062,Direct MCQ
+T10-Q063,Order / sequence
+T10-Q064,Direct MCQ
+T10-Q065,Order / sequence
+T10-Q066,Direct MCQ
+T10-Q067,Direct MCQ
+T10-Q068,Direct MCQ
+T10-Q069,Direct MCQ
+T10-Q070,Order / sequence
+T10-Q071,Order / sequence
+T10-Q072,Multi-statement
+T10-Q073,Order / sequence
+T10-Q074,Multi-statement
+T10-Q075,Diagram / graph
+T10-Q076,Direct MCQ
+T10-Q077,Direct MCQ
+T10-Q078,Order / sequence
+T10-Q079,Order / sequence
+T10-Q080,Order / sequence
+T10-Q081,Direct MCQ
+T10-Q082,Direct MCQ
+T10-Q083,Multi-statement
+T10-Q084,Diagram / graph
+T10-Q085,Direct MCQ
+T10-Q086,Multi-statement
+T10-Q087,Order / sequence
+T10-Q088,Multi-statement
+T10-Q089,Order / sequence
+T10-Q090,Diagram / graph
+T10-Q091,Direct MCQ
+T10-Q092,Direct MCQ
+T10-Q093,Diagram / graph
+T10-Q094,Direct MCQ
+T10-Q095,Direct MCQ
+T10-Q096,Direct MCQ
+T10-Q097,Direct MCQ
+T10-Q098,Diagram / graph
+T10-Q099,Direct MCQ
+T10-Q100,Statement I & II
+T10-Q101,Direct MCQ
+T10-Q102,Direct MCQ
+T10-Q103,Direct MCQ
+T10-Q104,Multi-statement
+T10-Q105,Direct MCQ
+T10-Q106,Direct MCQ
+T10-Q107,Direct MCQ
+T10-Q108,Statement I & II
+T10-Q109,Diagram / graph
+T10-Q110,Diagram / graph
+T10-Q111,Statement I & II
+T10-Q112,Diagram / graph
+T10-Q113,Direct MCQ
+T10-Q114,Multi-statement
+T10-Q115,Direct MCQ
+T10-Q116,Direct MCQ
+T10-Q117,Multi-statement
+T10-Q118,Direct MCQ
+T10-Q119,Direct MCQ
+T10-Q120,Direct MCQ
+T10-Q121,Direct MCQ
+T10-Q122,Statement I & II
+T10-Q123,Direct MCQ
+T10-Q124,Direct MCQ
+T10-Q125,Direct MCQ
+T10-Q126,Direct MCQ
+T10-Q127,Statement I & II
+T10-Q128,Direct MCQ
+T10-Q129,Direct MCQ
+T10-Q130,Direct MCQ
+T10-B01,Statement I & II
+T10-B02,Statement I & II
+T10-B03,Multi-statement
+T10-B04,Statement I & II
+T10-B05,Statement I & II
+T10-B06,Direct MCQ
+T10-B07,Direct MCQ
+T10-B08,Statement I & II
+T10-B09,Direct MCQ
+T10-B10,Direct MCQ
+T10-B11,Direct MCQ
+T10-B12,Order / sequence

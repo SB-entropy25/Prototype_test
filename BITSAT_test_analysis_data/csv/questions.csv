@@ -1,0 +1,1421 @@
+question_id,test_id,q_no,is_bonus,section,chapter,difficulty,correct_option,ideal_sec,topper_avg_sec,cohort_accuracy
+T01-Q001,1,1,0,Physics,Laws of Motion,Hard,A,138,93,0.269
+T01-Q002,1,2,0,Physics,Work Power Energy,Hard,C,134,90,0.434
+T01-Q003,1,3,0,Physics,Electrostatics,Easy,A,42,31,0.759
+T01-Q004,1,4,0,Physics,SHM and Waves,Easy,C,45,30,0.657
+T01-Q005,1,5,0,Physics,Fluids,Easy,B,43,27,0.757
+T01-Q006,1,6,0,Physics,Modern Physics,Easy,B,39,26,0.643
+T01-Q007,1,7,0,Physics,Ray Optics,Medium,D,73,46,0.529
+T01-Q008,1,8,0,Physics,Wave Optics,Medium,D,74,46,0.401
+T01-Q009,1,9,0,Physics,Semiconductors,Medium,A,70,62,0.397
+T01-Q010,1,10,0,Physics,Rotational Motion,Easy,B,46,38,0.785
+T01-Q011,1,11,0,Physics,Kinematics,Easy,C,44,27,0.791
+T01-Q012,1,12,0,Physics,Thermodynamics,Medium,A,81,59,0.468
+T01-Q013,1,13,0,Physics,Gravitation,Hard,B,133,100,0.289
+T01-Q014,1,14,0,Physics,EMI and AC,Easy,B,48,37,0.698
+T01-Q015,1,15,0,Physics,Current Electricity,Hard,B,128,86,0.285
+T01-Q016,1,16,0,Physics,Magnetism,Hard,C,126,79,0.594
+T01-Q017,1,17,0,Physics,Laws of Motion,Easy,C,40,33,0.805
+T01-Q018,1,18,0,Physics,Rotational Motion,Easy,B,48,41,0.788
+T01-Q019,1,19,0,Physics,Kinematics,Medium,C,71,53,0.524
+T01-Q020,1,20,0,Physics,Electrostatics,Hard,A,138,107,0.231
+T01-Q021,1,21,0,Physics,Current Electricity,Easy,B,49,34,0.816
+T01-Q022,1,22,0,Physics,Wave Optics,Hard,B,135,94,0.254
+T01-Q023,1,23,0,Physics,Gravitation,Medium,B,84,59,0.564
+T01-Q024,1,24,0,Physics,Magnetism,Hard,B,138,98,0.174
+T01-Q025,1,25,0,Physics,Thermodynamics,Medium,D,82,61,0.349
+T01-Q026,1,26,0,Physics,Fluids,Hard,B,122,96,0.169
+T01-Q027,1,27,0,Physics,Ray Optics,Easy,B,47,35,0.748
+T01-Q028,1,28,0,Physics,Semiconductors,Easy,C,41,34,0.683
+T01-Q029,1,29,0,Physics,Modern Physics,Medium,C,71,49,0.46
+T01-Q030,1,30,0,Physics,SHM and Waves,Hard,A,123,93,0.288
+T01-Q031,1,31,0,Chemistry,Solutions,Medium,B,49,40,0.465
+T01-Q032,1,32,0,Chemistry,Periodic Table,Medium,C,46,39,0.532
+T01-Q033,1,33,0,Chemistry,Biomolecules,Medium,A,43,36,0.607
+T01-Q034,1,34,0,Chemistry,Carbonyl Compounds,Easy,C,27,22,0.85
+T01-Q035,1,35,0,Chemistry,Chemical Bonding,Easy,B,23,19,0.686
+T01-Q036,1,36,0,Chemistry,GOC,Medium,B,43,28,0.482
+T01-Q037,1,37,0,Chemistry,Chemical Kinetics,Easy,C,25,21,0.708
+T01-Q038,1,38,0,Chemistry,Atomic Structure,Medium,B,49,37,0.528
+T01-Q039,1,39,0,Chemistry,p Block,Easy,D,26,19,0.743
+T01-Q040,1,40,0,Chemistry,Coordination Compounds,Easy,D,22,17,0.729
+T01-Q041,1,41,0,Chemistry,Alcohols and Ethers,Easy,C,23,16,0.709
+T01-Q042,1,42,0,Chemistry,Equilibrium,Medium,C,46,31,0.509
+T01-Q043,1,43,0,Chemistry,d and f Block,Hard,A,75,51,0.279
+T01-Q044,1,44,0,Chemistry,Thermochemistry,Easy,D,24,15,0.758
+T01-Q045,1,45,0,Chemistry,Hydrocarbons,Easy,B,22,14,0.78
+T01-Q046,1,46,0,Chemistry,Mole Concept,Hard,D,83,70,0.423
+T01-Q047,1,47,0,Chemistry,Amines,Medium,A,41,29,0.459
+T01-Q048,1,48,0,Chemistry,Electrochemistry,Easy,A,25,21,0.809
+T01-Q049,1,49,0,Chemistry,Electrochemistry,Medium,B,47,30,0.473
+T01-Q050,1,50,0,Chemistry,Chemical Kinetics,Easy,B,25,18,0.879
+T01-Q051,1,51,0,Chemistry,Equilibrium,Medium,C,40,24,0.403
+T01-Q052,1,52,0,Chemistry,Atomic Structure,Hard,A,77,64,0.234
+T01-Q053,1,53,0,Chemistry,Carbonyl Compounds,Medium,A,43,31,0.498
+T01-Q054,1,54,0,Chemistry,Mole Concept,Easy,D,22,18,0.743
+T01-Q055,1,55,0,Chemistry,Coordination Compounds,Medium,C,47,33,0.551
+T01-Q056,1,56,0,Chemistry,Amines,Easy,B,27,18,0.726
+T01-Q057,1,57,0,Chemistry,p Block,Easy,B,27,21,0.707
+T01-Q058,1,58,0,Chemistry,d and f Block,Easy,B,24,18,0.612
+T01-Q059,1,59,0,Chemistry,Thermochemistry,Medium,A,47,35,0.42
+T01-Q060,1,60,0,Chemistry,Biomolecules,Medium,D,50,42,0.375
+T01-Q061,1,61,0,English,Fill in the Blanks,Medium,A,25,18,0.664
+T01-Q062,1,62,0,English,Reading Comprehension,Medium,C,30,20,0.441
+T01-Q063,1,63,0,English,Sentence Correction,Medium,D,29,23,0.436
+T01-Q064,1,64,0,English,Synonyms and Antonyms,Hard,B,43,30,0.193
+T01-Q065,1,65,0,English,Para Jumbles,Medium,C,25,17,0.416
+T01-Q066,1,66,0,English,Sentence Correction,Hard,A,44,29,0.272
+T01-Q067,1,67,0,English,Fill in the Blanks,Medium,A,25,20,0.387
+T01-Q068,1,68,0,English,Reading Comprehension,Medium,A,30,20,0.606
+T01-Q069,1,69,0,English,Synonyms and Antonyms,Hard,D,45,37,0.385
+T01-Q070,1,70,0,English,Para Jumbles,Easy,C,18,14,0.619
+T01-Q071,1,71,0,Logical Reasoning,Figure Pattern,Easy,C,35,30,0.63
+T01-Q072,1,72,0,Logical Reasoning,Analogy,Medium,D,67,43,0.467
+T01-Q073,1,73,0,Logical Reasoning,Number Series,Hard,C,88,61,0.346
+T01-Q074,1,74,0,Logical Reasoning,Syllogism,Medium,A,69,54,0.42
+T01-Q075,1,75,0,Logical Reasoning,Blood Relations,Easy,B,39,33,0.623
+T01-Q076,1,76,0,Logical Reasoning,Venn Diagrams,Medium,A,63,42,0.441
+T01-Q077,1,77,0,Logical Reasoning,Coding Decoding,Easy,D,35,28,0.8
+T01-Q078,1,78,0,Logical Reasoning,Syllogism,Easy,B,35,23,0.681
+T01-Q079,1,79,0,Logical Reasoning,Venn Diagrams,Medium,D,66,58,0.4
+T01-Q080,1,80,0,Logical Reasoning,Figure Pattern,Medium,A,65,56,0.569
+T01-Q081,1,81,0,Logical Reasoning,Coding Decoding,Hard,A,89,79,0.181
+T01-Q082,1,82,0,Logical Reasoning,Analogy,Hard,C,89,61,0.394
+T01-Q083,1,83,0,Logical Reasoning,Blood Relations,Easy,D,38,28,0.771
+T01-Q084,1,84,0,Logical Reasoning,Number Series,Hard,A,104,73,0.263
+T01-Q085,1,85,0,Logical Reasoning,Figure Pattern,Medium,C,68,43,0.467
+T01-Q086,1,86,0,Logical Reasoning,Syllogism,Medium,C,57,41,0.635
+T01-Q087,1,87,0,Logical Reasoning,Blood Relations,Easy,A,34,27,0.8
+T01-Q088,1,88,0,Logical Reasoning,Venn Diagrams,Hard,A,95,62,0.311
+T01-Q089,1,89,0,Logical Reasoning,Coding Decoding,Medium,D,57,39,0.447
+T01-Q090,1,90,0,Logical Reasoning,Number Series,Hard,A,94,67,0.315
+T01-Q091,1,91,0,Mathematics,Circles,Hard,A,134,95,0.263
+T01-Q092,1,92,0,Mathematics,Permutations and Combinations,Easy,C,58,49,0.768
+T01-Q093,1,93,0,Mathematics,Sequences and Series,Medium,B,107,79,0.566
+T01-Q094,1,94,0,Mathematics,Complex Numbers,Medium,C,99,79,0.523
+T01-Q095,1,95,0,Mathematics,Conic Sections,Medium,D,105,80,0.545
+T01-Q096,1,96,0,Mathematics,Quadratic Equations,Medium,C,101,74,0.541
+T01-Q097,1,97,0,Mathematics,Straight Lines,Easy,D,55,44,0.729
+T01-Q098,1,98,0,Mathematics,Probability,Hard,B,140,96,0.334
+T01-Q099,1,99,0,Mathematics,Matrices and Determinants,Hard,B,140,105,0.346
+T01-Q100,1,100,0,Mathematics,Applications of Derivatives,Medium,B,99,77,0.495
+T01-Q101,1,101,0,Mathematics,Differentiation,Medium,C,90,56,0.509
+T01-Q102,1,102,0,Mathematics,Definite Integration,Medium,D,90,80,0.517
+T01-Q103,1,103,0,Mathematics,Binomial Theorem,Easy,C,66,57,0.735
+T01-Q104,1,104,0,Mathematics,Vectors,Easy,A,64,54,0.649
+T01-Q105,1,105,0,Mathematics,Differential Equations,Easy,D,58,40,0.685
+T01-Q106,1,106,0,Mathematics,Limits and Continuity,Easy,A,53,46,0.719
+T01-Q107,1,107,0,Mathematics,Indefinite Integration,Medium,D,99,86,0.294
+T01-Q108,1,108,0,Mathematics,Trigonometry,Easy,B,66,57,0.822
+T01-Q109,1,109,0,Mathematics,Statistics,Easy,B,65,46,0.812
+T01-Q110,1,110,0,Mathematics,3D Geometry,Hard,A,149,122,0.242
+T01-Q111,1,111,0,Mathematics,Definite Integration,Hard,C,151,127,0.246
+T01-Q112,1,112,0,Mathematics,Complex Numbers,Easy,C,54,39,0.707
+T01-Q113,1,113,0,Mathematics,Trigonometry,Medium,C,110,90,0.542
+T01-Q114,1,114,0,Mathematics,Indefinite Integration,Medium,B,99,80,0.477
+T01-Q115,1,115,0,Mathematics,Vectors,Easy,D,60,39,0.768
+T01-Q116,1,116,0,Mathematics,Permutations and Combinations,Medium,B,107,72,0.476
+T01-Q117,1,117,0,Mathematics,Probability,Medium,A,109,83,0.525
+T01-Q118,1,118,0,Mathematics,Conic Sections,Medium,A,96,69,0.409
+T01-Q119,1,119,0,Mathematics,Quadratic Equations,Hard,D,152,114,0.405
+T01-Q120,1,120,0,Mathematics,Sequences and Series,Hard,C,155,102,0.257
+T01-Q121,1,121,0,Mathematics,Differential Equations,Hard,A,167,137,0.352
+T01-Q122,1,122,0,Mathematics,Straight Lines,Medium,D,102,70,0.487
+T01-Q123,1,123,0,Mathematics,Statistics,Medium,B,106,85,0.446
+T01-Q124,1,124,0,Mathematics,Applications of Derivatives,Medium,A,104,86,0.607
+T01-Q125,1,125,0,Mathematics,Limits and Continuity,Medium,B,91,57,0.251
+T01-Q126,1,126,0,Mathematics,Differentiation,Medium,B,90,71,0.516
+T01-Q127,1,127,0,Mathematics,Circles,Easy,B,54,37,0.79
+T01-Q128,1,128,0,Mathematics,Matrices and Determinants,Medium,D,98,76,0.409
+T01-Q129,1,129,0,Mathematics,Binomial Theorem,Medium,A,103,74,0.55
+T01-Q130,1,130,0,Mathematics,3D Geometry,Easy,A,64,55,0.8
+T01-B01,1,131,1,Physics,Wave Optics,Hard,B,112,86,0.194
+T01-B02,1,132,1,Physics,Laws of Motion,Medium,B,76,47,0.636
+T01-B03,1,133,1,Physics,EMI and AC,Hard,A,136,89,0.226
+T01-B04,1,134,1,Chemistry,Solutions,Medium,A,39,29,0.335
+T01-B05,1,135,1,Chemistry,Atomic Structure,Medium,B,40,32,0.453
+T01-B06,1,136,1,Chemistry,Chemical Kinetics,Medium,A,39,31,0.378
+T01-B07,1,137,1,Mathematics,3D Geometry,Easy,A,65,41,0.68
+T01-B08,1,138,1,Mathematics,Conic Sections,Medium,D,93,66,0.689
+T01-B09,1,139,1,Mathematics,Straight Lines,Medium,A,91,63,0.392
+T01-B10,1,140,1,Logical Reasoning,Coding Decoding,Easy,D,35,29,0.544
+T01-B11,1,141,1,Logical Reasoning,Number Series,Medium,C,54,35,0.597
+T01-B12,1,142,1,Logical Reasoning,Venn Diagrams,Medium,D,65,54,0.505
+T02-Q001,2,1,0,Physics,EMI and AC,Hard,B,134,107,0.236
+T02-Q002,2,2,0,Physics,Fluids,Medium,C,84,70,0.573
+T02-Q003,2,3,0,Physics,Work Power Energy,Easy,A,50,37,0.702
+T02-Q004,2,4,0,Physics,Ray Optics,Medium,C,81,50,0.585
+T02-Q005,2,5,0,Physics,Kinematics,Hard,B,134,83,0.34
+T02-Q006,2,6,0,Physics,Electrostatics,Hard,A,111,71,0.313
+T02-Q007,2,7,0,Physics,Current Electricity,Hard,A,128,80,0.266
+T02-Q008,2,8,0,Physics,Magnetism,Medium,C,71,46,0.652
+T02-Q009,2,9,0,Physics,Thermodynamics,Hard,A,114,92,0.268
+T02-Q010,2,10,0,Physics,Gravitation,Easy,D,48,40,0.72
+T02-Q011,2,11,0,Physics,Wave Optics,Medium,B,72,56,0.441
+T02-Q012,2,12,0,Physics,SHM and Waves,Hard,B,118,105,0.283
+T02-Q013,2,13,0,Physics,Modern Physics,Medium,C,71,55,0.393
+T02-Q014,2,14,0,Physics,Laws of Motion,Hard,C,119,87,0.259
+T02-Q015,2,15,0,Physics,Semiconductors,Hard,D,127,106,0.274
+T02-Q016,2,16,0,Physics,Rotational Motion,Easy,D,42,27,0.802
+T02-Q017,2,17,0,Physics,Semiconductors,Easy,B,42,35,0.515
+T02-Q018,2,18,0,Physics,Electrostatics,Easy,B,44,31,0.72
+T02-Q019,2,19,0,Physics,Fluids,Medium,A,85,62,0.437
+T02-Q020,2,20,0,Physics,Kinematics,Medium,B,73,49,0.348
+T02-Q021,2,21,0,Physics,Work Power Energy,Medium,B,80,59,0.633
+T02-Q022,2,22,0,Physics,Gravitation,Easy,A,46,37,0.843
+T02-Q023,2,23,0,Physics,Thermodynamics,Hard,B,111,79,0.252
+T02-Q024,2,24,0,Physics,Modern Physics,Medium,A,88,64,0.467
+T02-Q025,2,25,0,Physics,Magnetism,Medium,A,77,50,0.533
+T02-Q026,2,26,0,Physics,Current Electricity,Easy,C,48,34,0.758
+T02-Q027,2,27,0,Physics,SHM and Waves,Medium,C,76,56,0.517
+T02-Q028,2,28,0,Physics,Ray Optics,Easy,A,46,39,0.603
+T02-Q029,2,29,0,Physics,Wave Optics,Easy,C,48,32,0.769
+T02-Q030,2,30,0,Physics,EMI and AC,Medium,B,73,63,0.311
+T02-Q031,2,31,0,Chemistry,Mole Concept,Medium,B,42,34,0.46
+T02-Q032,2,32,0,Chemistry,Alcohols and Ethers,Easy,A,24,20,0.857
+T02-Q033,2,33,0,Chemistry,Atomic Structure,Easy,B,26,18,0.767
+T02-Q034,2,34,0,Chemistry,d and f Block,Easy,B,26,17,0.751
+T02-Q035,2,35,0,Chemistry,Chemical Kinetics,Medium,C,41,26,0.57
+T02-Q036,2,36,0,Chemistry,Chemical Bonding,Medium,A,43,33,0.528
+T02-Q037,2,37,0,Chemistry,Hydrocarbons,Medium,C,41,31,0.479
+T02-Q038,2,38,0,Chemistry,Thermochemistry,Medium,D,49,41,0.553
+T02-Q039,2,39,0,Chemistry,p Block,Easy,D,22,16,0.719
+T02-Q040,2,40,0,Chemistry,GOC,Hard,C,81,56,0.297
+T02-Q041,2,41,0,Chemistry,Biomolecules,Medium,A,47,34,0.543
+T02-Q042,2,42,0,Chemistry,Periodic Table,Medium,C,49,42,0.482
+T02-Q043,2,43,0,Chemistry,Solutions,Medium,C,49,31,0.559
+T02-Q044,2,44,0,Chemistry,Electrochemistry,Hard,C,82,65,0.198
+T02-Q045,2,45,0,Chemistry,Coordination Compounds,Easy,C,23,16,0.776
+T02-Q046,2,46,0,Chemistry,Amines,Easy,D,27,24,0.696
+T02-Q047,2,47,0,Chemistry,Carbonyl Compounds,Easy,B,23,19,0.745
+T02-Q048,2,48,0,Chemistry,Equilibrium,Medium,B,40,33,0.528
+T02-Q049,2,49,0,Chemistry,Biomolecules,Hard,B,81,52,0.372
+T02-Q050,2,50,0,Chemistry,p Block,Medium,D,46,29,0.603
+T02-Q051,2,51,0,Chemistry,Equilibrium,Easy,C,22,18,0.897
+T02-Q052,2,52,0,Chemistry,Amines,Easy,A,27,17,0.679
+T02-Q053,2,53,0,Chemistry,Carbonyl Compounds,Hard,B,78,56,0.279
+T02-Q054,2,54,0,Chemistry,Periodic Table,Easy,A,24,20,0.572
+T02-Q055,2,55,0,Chemistry,Coordination Compounds,Easy,B,24,18,0.688
+T02-Q056,2,56,0,Chemistry,Atomic Structure,Easy,C,22,18,0.707
+T02-Q057,2,57,0,Chemistry,Chemical Kinetics,Hard,D,83,74,0.237
+T02-Q058,2,58,0,Chemistry,GOC,Easy,A,25,17,0.808
+T02-Q059,2,59,0,Chemistry,Solutions,Hard,C,83,66,0.389
+T02-Q060,2,60,0,Chemistry,d and f Block,Medium,B,43,30,0.52
+T02-Q061,2,61,0,English,Para Jumbles,Easy,C,19,15,0.801
+T02-Q062,2,62,0,English,Sentence Correction,Hard,A,39,31,0.229
+T02-Q063,2,63,0,English,Fill in the Blanks,Medium,D,28,23,0.535
+T02-Q064,2,64,0,English,Reading Comprehension,Medium,A,30,21,0.63
+T02-Q065,2,65,0,English,Synonyms and Antonyms,Medium,C,31,26,0.602
+T02-Q066,2,66,0,English,Reading Comprehension,Hard,A,38,25,0.187
+T02-Q067,2,67,0,English,Synonyms and Antonyms,Hard,C,37,31,0.185
+T02-Q068,2,68,0,English,Fill in the Blanks,Medium,D,30,20,0.456
+T02-Q069,2,69,0,English,Sentence Correction,Medium,B,29,18,0.392
+T02-Q070,2,70,0,English,Para Jumbles,Medium,B,28,18,0.547
+T02-Q071,2,71,0,Logical Reasoning,Syllogism,Easy,A,36,30,0.844
+T02-Q072,2,72,0,Logical Reasoning,Number Series,Easy,C,34,25,0.591
+T02-Q073,2,73,0,Logical Reasoning,Analogy,Medium,D,67,49,0.559
+T02-Q074,2,74,0,Logical Reasoning,Figure Pattern,Easy,A,41,26,0.932
+T02-Q075,2,75,0,Logical Reasoning,Coding Decoding,Hard,B,88,66,0.28
+T02-Q076,2,76,0,Logical Reasoning,Blood Relations,Easy,C,39,25,0.771
+T02-Q077,2,77,0,Logical Reasoning,Venn Diagrams,Easy,D,34,24,0.667
+T02-Q078,2,78,0,Logical Reasoning,Number Series,Medium,C,59,51,0.436
+T02-Q079,2,79,0,Logical Reasoning,Coding Decoding,Medium,C,58,39,0.498
+T02-Q080,2,80,0,Logical Reasoning,Syllogism,Easy,B,38,29,0.758
+T02-Q081,2,81,0,Logical Reasoning,Analogy,Easy,D,33,20,0.54
+T02-Q082,2,82,0,Logical Reasoning,Venn Diagrams,Medium,C,57,35,0.325
+T02-Q083,2,83,0,Logical Reasoning,Figure Pattern,Medium,B,55,45,0.502
+T02-Q084,2,84,0,Logical Reasoning,Blood Relations,Hard,D,93,81,0.24
+T02-Q085,2,85,0,Logical Reasoning,Blood Relations,Hard,B,93,82,0.376
+T02-Q086,2,86,0,Logical Reasoning,Number Series,Hard,D,92,58,0.246
+T02-Q087,2,87,0,Logical Reasoning,Venn Diagrams,Medium,A,66,46,0.482
+T02-Q088,2,88,0,Logical Reasoning,Coding Decoding,Easy,A,38,24,0.729
+T02-Q089,2,89,0,Logical Reasoning,Syllogism,Medium,B,56,48,0.533
+T02-Q090,2,90,0,Logical Reasoning,Analogy,Hard,D,89,71,0.307
+T02-Q091,2,91,0,Mathematics,Sequences and Series,Hard,C,158,132,0.239
+T02-Q092,2,92,0,Mathematics,Permutations and Combinations,Medium,D,111,72,0.541
+T02-Q093,2,93,0,Mathematics,Matrices and Determinants,Medium,C,102,72,0.428
+T02-Q094,2,94,0,Mathematics,Binomial Theorem,Medium,C,93,76,0.437
+T02-Q095,2,95,0,Mathematics,Vectors,Medium,A,100,66,0.491
+T02-Q096,2,96,0,Mathematics,Straight Lines,Medium,C,105,78,0.585
+T02-Q097,2,97,0,Mathematics,Limits and Continuity,Medium,C,93,77,0.567
+T02-Q098,2,98,0,Mathematics,Differential Equations,Easy,B,65,52,0.714
+T02-Q099,2,99,0,Mathematics,Indefinite Integration,Easy,C,53,41,0.613
+T02-Q100,2,100,0,Mathematics,Complex Numbers,Easy,D,64,44,0.76
+T02-Q101,2,101,0,Mathematics,Definite Integration,Medium,A,100,76,0.465
+T02-Q102,2,102,0,Mathematics,Conic Sections,Medium,B,96,82,0.633
+T02-Q103,2,103,0,Mathematics,3D Geometry,Easy,D,64,57,0.762
+T02-Q104,2,104,0,Mathematics,Circles,Medium,D,102,70,0.441
+T02-Q105,2,105,0,Mathematics,Differentiation,Easy,D,65,53,0.757
+T02-Q106,2,106,0,Mathematics,Quadratic Equations,Easy,D,62,46,0.879
+T02-Q107,2,107,0,Mathematics,Probability,Medium,D,96,75,0.507
+T02-Q108,2,108,0,Mathematics,Trigonometry,Hard,D,155,134,0.344
+T02-Q109,2,109,0,Mathematics,Statistics,Easy,A,64,52,0.728
+T02-Q110,2,110,0,Mathematics,Applications of Derivatives,Medium,D,98,62,0.536
+T02-Q111,2,111,0,Mathematics,Quadratic Equations,Medium,C,99,61,0.534
+T02-Q112,2,112,0,Mathematics,Differential Equations,Hard,C,151,99,0.374
+T02-Q113,2,113,0,Mathematics,Matrices and Determinants,Easy,C,59,44,0.613
+T02-Q114,2,114,0,Mathematics,Indefinite Integration,Hard,C,134,114,0.306
+T02-Q115,2,115,0,Mathematics,Applications of Derivatives,Easy,C,53,44,0.62
+T02-Q116,2,116,0,Mathematics,Vectors,Medium,B,99,87,0.611
+T02-Q117,2,117,0,Mathematics,Circles,Easy,A,62,53,0.815
+T02-Q118,2,118,0,Mathematics,Limits and Continuity,Medium,B,102,90,0.406
+T02-Q119,2,119,0,Mathematics,Trigonometry,Easy,B,66,56,0.747
+T02-Q120,2,120,0,Mathematics,Statistics,Hard,D,148,95,0.391
+T02-Q121,2,121,0,Mathematics,Permutations and Combinations,Hard,B,147,117,0.176
+T02-Q122,2,122,0,Mathematics,Differentiation,Medium,C,103,89,0.392
+T02-Q123,2,123,0,Mathematics,Sequences and Series,Medium,B,106,78,0.58
+T02-Q124,2,124,0,Mathematics,Definite Integration,Hard,A,133,93,0.283
+T02-Q125,2,125,0,Mathematics,Binomial Theorem,Medium,A,107,94,0.607
+T02-Q126,2,126,0,Mathematics,Probability,Medium,A,90,60,0.465
+T02-Q127,2,127,0,Mathematics,Conic Sections,Medium,D,95,64,0.546
+T02-Q128,2,128,0,Mathematics,3D Geometry,Easy,D,53,37,0.761
+T02-Q129,2,129,0,Mathematics,Straight Lines,Medium,B,111,86,0.476
+T02-Q130,2,130,0,Mathematics,Complex Numbers,Hard,C,140,89,0.366
+T02-B01,2,131,1,Physics,Electrostatics,Hard,D,124,93,0.254
+T02-B02,2,132,1,Physics,Modern Physics,Medium,A,76,57,0.653
+T02-B03,2,133,1,Physics,Fluids,Easy,C,42,37,0.78
+T02-B04,2,134,1,Chemistry,Carbonyl Compounds,Hard,C,77,63,0.133
+T02-B05,2,135,1,Chemistry,Amines,Medium,D,47,32,0.433
+T02-B06,2,136,1,Chemistry,Biomolecules,Medium,A,42,34,0.657
+T02-B07,2,137,1,Mathematics,Statistics,Hard,A,148,121,0.418
+T02-B08,2,138,1,Mathematics,Sequences and Series,Easy,C,55,46,0.763
+T02-B09,2,139,1,Mathematics,Matrices and Determinants,Medium,D,111,82,0.568
+T02-B10,2,140,1,Logical Reasoning,Analogy,Hard,C,88,64,0.282
+T02-B11,2,141,1,Logical Reasoning,Venn Diagrams,Medium,D,67,57,0.388
+T02-B12,2,142,1,Logical Reasoning,Blood Relations,Medium,B,69,60,0.478
+T03-Q001,3,1,0,Physics,Wave Optics,Medium,D,79,53,0.481
+T03-Q002,3,2,0,Physics,Current Electricity,Hard,D,118,89,0.311
+T03-Q003,3,3,0,Physics,Laws of Motion,Easy,D,45,31,0.754
+T03-Q004,3,4,0,Physics,SHM and Waves,Medium,A,81,59,0.534
+T03-Q005,3,5,0,Physics,Work Power Energy,Medium,B,72,57,0.514
+T03-Q006,3,6,0,Physics,Rotational Motion,Easy,A,48,37,0.733
+T03-Q007,3,7,0,Physics,EMI and AC,Medium,B,74,60,0.537
+T03-Q008,3,8,0,Physics,Ray Optics,Easy,C,47,35,0.615
+T03-Q009,3,9,0,Physics,Magnetism,Hard,D,130,91,0.332
+T03-Q010,3,10,0,Physics,Modern Physics,Hard,D,128,107,0.292
+T03-Q011,3,11,0,Physics,Thermodynamics,Medium,B,79,62,0.694
+T03-Q012,3,12,0,Physics,Semiconductors,Easy,C,49,34,0.828
+T03-Q013,3,13,0,Physics,Electrostatics,Easy,D,41,32,0.768
+T03-Q014,3,14,0,Physics,Gravitation,Hard,C,123,96,0.317
+T03-Q015,3,15,0,Physics,Kinematics,Hard,D,122,102,0.374
+T03-Q016,3,16,0,Physics,Fluids,Medium,B,70,51,0.595
+T03-Q017,3,17,0,Physics,Modern Physics,Medium,A,85,53,0.433
+T03-Q018,3,18,0,Physics,Laws of Motion,Medium,C,77,67,0.433
+T03-Q019,3,19,0,Physics,SHM and Waves,Hard,B,117,90,0.307
+T03-Q020,3,20,0,Physics,Current Electricity,Medium,C,73,47,0.492
+T03-Q021,3,21,0,Physics,Gravitation,Medium,C,87,77,0.419
+T03-Q022,3,22,0,Physics,Wave Optics,Medium,B,80,57,0.657
+T03-Q023,3,23,0,Physics,Kinematics,Hard,A,111,75,0.209
+T03-Q024,3,24,0,Physics,Rotational Motion,Medium,C,84,68,0.524
+T03-Q025,3,25,0,Physics,Magnetism,Medium,B,80,65,0.412
+T03-Q026,3,26,0,Physics,Work Power Energy,Medium,C,71,53,0.549
+T03-Q027,3,27,0,Physics,Electrostatics,Medium,D,83,70,0.546
+T03-Q028,3,28,0,Physics,Fluids,Easy,A,45,29,0.725
+T03-Q029,3,29,0,Physics,EMI and AC,Easy,D,45,36,0.695
+T03-Q030,3,30,0,Physics,Ray Optics,Medium,C,72,47,0.51
+T03-Q031,3,31,0,Chemistry,p Block,Medium,D,44,34,0.482
+T03-Q032,3,32,0,Chemistry,Hydrocarbons,Medium,A,43,33,0.436
+T03-Q033,3,33,0,Chemistry,Alcohols and Ethers,Medium,D,50,34,0.453
+T03-Q034,3,34,0,Chemistry,Mole Concept,Medium,C,41,31,0.475
+T03-Q035,3,35,0,Chemistry,Biomolecules,Hard,B,69,49,0.285
+T03-Q036,3,36,0,Chemistry,Periodic Table,Medium,C,45,28,0.512
+T03-Q037,3,37,0,Chemistry,Carbonyl Compounds,Easy,A,27,22,0.816
+T03-Q038,3,38,0,Chemistry,Amines,Hard,C,68,42,0.377
+T03-Q039,3,39,0,Chemistry,Chemical Bonding,Hard,B,66,53,0.253
+T03-Q040,3,40,0,Chemistry,Equilibrium,Easy,D,26,23,0.619
+T03-Q041,3,41,0,Chemistry,GOC,Medium,A,48,40,0.358
+T03-Q042,3,42,0,Chemistry,Electrochemistry,Hard,C,80,71,0.3
+T03-Q043,3,43,0,Chemistry,d and f Block,Easy,C,27,20,0.722
+T03-Q044,3,44,0,Chemistry,Coordination Compounds,Easy,C,24,19,0.565
+T03-Q045,3,45,0,Chemistry,Atomic Structure,Hard,C,83,56,0.268
+T03-Q046,3,46,0,Chemistry,Chemical Kinetics,Medium,C,47,40,0.601
+T03-Q047,3,47,0,Chemistry,Solutions,Medium,A,46,36,0.524
+T03-Q048,3,48,0,Chemistry,Thermochemistry,Medium,D,39,26,0.474
+T03-Q049,3,49,0,Chemistry,Hydrocarbons,Hard,B,69,57,0.112
+T03-Q050,3,50,0,Chemistry,Chemical Bonding,Medium,A,45,31,0.449
+T03-Q051,3,51,0,Chemistry,Chemical Kinetics,Hard,D,80,69,0.291
+T03-Q052,3,52,0,Chemistry,Biomolecules,Medium,B,48,39,0.489
+T03-Q053,3,53,0,Chemistry,d and f Block,Medium,B,39,30,0.291
+T03-Q054,3,54,0,Chemistry,GOC,Medium,D,49,34,0.41
+T03-Q055,3,55,0,Chemistry,Alcohols and Ethers,Medium,B,47,34,0.55
+T03-Q056,3,56,0,Chemistry,Electrochemistry,Medium,C,50,38,0.577
+T03-Q057,3,57,0,Chemistry,Coordination Compounds,Medium,A,43,37,0.602
+T03-Q058,3,58,0,Chemistry,Mole Concept,Easy,B,27,24,0.729
+T03-Q059,3,59,0,Chemistry,p Block,Hard,D,66,43,0.291
+T03-Q060,3,60,0,Chemistry,Atomic Structure,Easy,B,26,18,0.726
+T03-Q061,3,61,0,English,Sentence Correction,Medium,D,27,18,0.543
+T03-Q062,3,62,0,English,Synonyms and Antonyms,Hard,B,37,24,0.267
+T03-Q063,3,63,0,English,Fill in the Blanks,Medium,A,25,21,0.464
+T03-Q064,3,64,0,English,Reading Comprehension,Medium,C,29,25,0.528
+T03-Q065,3,65,0,English,Para Jumbles,Medium,A,24,16,0.537
+T03-Q066,3,66,0,English,Fill in the Blanks,Medium,B,27,22,0.446
+T03-Q067,3,67,0,English,Para Jumbles,Medium,B,29,20,0.533
+T03-Q068,3,68,0,English,Synonyms and Antonyms,Hard,B,41,25,0.282
+T03-Q069,3,69,0,English,Sentence Correction,Medium,B,28,23,0.592
+T03-Q070,3,70,0,English,Reading Comprehension,Hard,B,46,39,0.3
+T03-Q071,3,71,0,Logical Reasoning,Coding Decoding,Easy,A,38,33,0.784
+T03-Q072,3,72,0,Logical Reasoning,Venn Diagrams,Hard,A,89,62,0.327
+T03-Q073,3,73,0,Logical Reasoning,Figure Pattern,Easy,D,42,34,0.628
+T03-Q074,3,74,0,Logical Reasoning,Number Series,Medium,D,63,51,0.517
+T03-Q075,3,75,0,Logical Reasoning,Analogy,Easy,C,42,27,0.609
+T03-Q076,3,76,0,Logical Reasoning,Blood Relations,Medium,D,57,44,0.462
+T03-Q077,3,77,0,Logical Reasoning,Syllogism,Medium,A,67,59,0.559
+T03-Q078,3,78,0,Logical Reasoning,Coding Decoding,Medium,A,64,49,0.646
+T03-Q079,3,79,0,Logical Reasoning,Number Series,Medium,B,68,56,0.489
+T03-Q080,3,80,0,Logical Reasoning,Analogy,Easy,D,35,25,0.756
+T03-Q081,3,81,0,Logical Reasoning,Venn Diagrams,Easy,B,38,32,0.798
+T03-Q082,3,82,0,Logical Reasoning,Figure Pattern,Hard,A,93,70,0.399
+T03-Q083,3,83,0,Logical Reasoning,Syllogism,Hard,C,99,77,0.435
+T03-Q084,3,84,0,Logical Reasoning,Blood Relations,Medium,A,62,39,0.424
+T03-Q085,3,85,0,Logical Reasoning,Number Series,Medium,C,65,52,0.404
+T03-Q086,3,86,0,Logical Reasoning,Syllogism,Medium,D,62,42,0.527
+T03-Q087,3,87,0,Logical Reasoning,Venn Diagrams,Hard,A,95,84,0.225
+T03-Q088,3,88,0,Logical Reasoning,Analogy,Hard,C,95,59,0.369
+T03-Q089,3,89,0,Logical Reasoning,Figure Pattern,Easy,B,35,25,0.677
+T03-Q090,3,90,0,Logical Reasoning,Blood Relations,Easy,B,34,24,0.677
+T03-Q091,3,91,0,Mathematics,Differentiation,Easy,C,56,40,0.637
+T03-Q092,3,92,0,Mathematics,Conic Sections,Hard,D,133,93,0.224
+T03-Q093,3,93,0,Mathematics,Circles,Easy,A,53,38,0.78
+T03-Q094,3,94,0,Mathematics,Probability,Medium,A,96,60,0.384
+T03-Q095,3,95,0,Mathematics,Trigonometry,Hard,B,163,133,0.268
+T03-Q096,3,96,0,Mathematics,Limits and Continuity,Medium,A,91,58,0.555
+T03-Q097,3,97,0,Mathematics,Sequences and Series,Hard,D,163,124,0.382
+T03-Q098,3,98,0,Mathematics,Binomial Theorem,Medium,C,97,77,0.527
+T03-Q099,3,99,0,Mathematics,3D Geometry,Medium,B,88,77,0.391
+T03-Q100,3,100,0,Mathematics,Vectors,Medium,C,97,62,0.734
+T03-Q101,3,101,0,Mathematics,Statistics,Hard,A,148,106,0.343
+T03-Q102,3,102,0,Mathematics,Quadratic Equations,Medium,B,98,66,0.514
+T03-Q103,3,103,0,Mathematics,Indefinite Integration,Hard,B,151,117,0.1
+T03-Q104,3,104,0,Mathematics,Permutations and Combinations,Easy,A,57,51,0.614
+T03-Q105,3,105,0,Mathematics,Differential Equations,Easy,A,54,42,0.896
+T03-Q106,3,106,0,Mathematics,Definite Integration,Hard,B,147,107,0.33
+T03-Q107,3,107,0,Mathematics,Matrices and Determinants,Medium,C,110,74,0.633
+T03-Q108,3,108,0,Mathematics,Straight Lines,Easy,C,58,46,0.58
+T03-Q109,3,109,0,Mathematics,Complex Numbers,Easy,C,58,47,0.713
+T03-Q110,3,110,0,Mathematics,Applications of Derivatives,Easy,B,63,52,0.767
+T03-Q111,3,111,0,Mathematics,Sequences and Series,Easy,A,66,45,0.667
+T03-Q112,3,112,0,Mathematics,Statistics,Easy,D,61,54,0.838
+T03-Q113,3,113,0,Mathematics,Differentiation,Medium,B,102,86,0.543
+T03-Q114,3,114,0,Mathematics,Quadratic Equations,Easy,D,63,41,0.528
+T03-Q115,3,115,0,Mathematics,Indefinite Integration,Medium,B,93,63,0.442
+T03-Q116,3,116,0,Mathematics,Complex Numbers,Medium,C,102,82,0.438
+T03-Q117,3,117,0,Mathematics,Straight Lines,Hard,A,160,140,0.283
+T03-Q118,3,118,0,Mathematics,Probability,Easy,B,65,47,0.769
+T03-Q119,3,119,0,Mathematics,Applications of Derivatives,Easy,C,62,47,0.924
+T03-Q120,3,120,0,Mathematics,Differential Equations,Hard,B,141,88,0.219
+T03-Q121,3,121,0,Mathematics,Conic Sections,Easy,B,65,55,0.724
+T03-Q122,3,122,0,Mathematics,3D Geometry,Medium,C,89,79,0.453
+T03-Q123,3,123,0,Mathematics,Circles,Easy,B,60,47,0.822
+T03-Q124,3,124,0,Mathematics,Permutations and Combinations,Hard,B,152,108,0.229
+T03-Q125,3,125,0,Mathematics,Binomial Theorem,Easy,B,53,43,0.619
+T03-Q126,3,126,0,Mathematics,Definite Integration,Easy,B,64,47,0.678
+T03-Q127,3,127,0,Mathematics,Vectors,Easy,D,60,44,0.698
+T03-Q128,3,128,0,Mathematics,Limits and Continuity,Easy,A,64,48,0.653
+T03-Q129,3,129,0,Mathematics,Trigonometry,Medium,B,95,67,0.498
+T03-Q130,3,130,0,Mathematics,Matrices and Determinants,Easy,B,54,45,0.746
+T03-B01,3,131,1,Physics,Semiconductors,Hard,D,117,74,0.38
+T03-B02,3,132,1,Physics,SHM and Waves,Easy,B,47,33,0.672
+T03-B03,3,133,1,Physics,Fluids,Medium,D,71,61,0.387
+T03-B04,3,134,1,Chemistry,Hydrocarbons,Hard,C,72,59,0.258
+T03-B05,3,135,1,Chemistry,d and f Block,Medium,B,47,34,0.443
+T03-B06,3,136,1,Chemistry,Mole Concept,Medium,C,49,36,0.482
+T03-B07,3,137,1,Mathematics,Permutations and Combinations,Hard,B,164,122,0.243
+T03-B08,3,138,1,Mathematics,Trigonometry,Medium,C,92,66,0.549
+T03-B09,3,139,1,Mathematics,Limits and Continuity,Hard,B,155,104,0.216
+T03-B10,3,140,1,Logical Reasoning,Syllogism,Medium,D,63,55,0.498
+T03-B11,3,141,1,Logical Reasoning,Figure Pattern,Medium,B,56,48,0.36
+T03-B12,3,142,1,Logical Reasoning,Coding Decoding,Medium,C,55,42,0.317
+T04-Q001,4,1,0,Physics,EMI and AC,Hard,D,139,88,0.302
+T04-Q002,4,2,0,Physics,Modern Physics,Medium,A,80,60,0.396
+T04-Q003,4,3,0,Physics,Work Power Energy,Medium,C,84,63,0.467
+T04-Q004,4,4,0,Physics,Electrostatics,Medium,C,84,71,0.465
+T04-Q005,4,5,0,Physics,Fluids,Medium,B,74,57,0.445
+T04-Q006,4,6,0,Physics,Current Electricity,Medium,D,72,50,0.485
+T04-Q007,4,7,0,Physics,Magnetism,Medium,D,72,56,0.388
+T04-Q008,4,8,0,Physics,Laws of Motion,Medium,C,84,66,0.523
+T04-Q009,4,9,0,Physics,Ray Optics,Hard,C,126,98,0.369
+T04-Q010,4,10,0,Physics,Semiconductors,Easy,A,41,27,0.634
+T04-Q011,4,11,0,Physics,Gravitation,Hard,A,117,87,0.263
+T04-Q012,4,12,0,Physics,Rotational Motion,Medium,A,88,69,0.472
+T04-Q013,4,13,0,Physics,SHM and Waves,Hard,B,133,85,0.345
+T04-Q014,4,14,0,Physics,Thermodynamics,Medium,A,77,53,0.557
+T04-Q015,4,15,0,Physics,Kinematics,Hard,B,127,85,0.381
+T04-Q016,4,16,0,Physics,Wave Optics,Medium,A,76,53,0.55
+T04-Q017,4,17,0,Physics,Magnetism,Hard,D,138,117,0.253
+T04-Q018,4,18,0,Physics,Kinematics,Medium,B,73,55,0.396
+T04-Q019,4,19,0,Physics,Ray Optics,Easy,D,49,40,0.701
+T04-Q020,4,20,0,Physics,Thermodynamics,Hard,B,129,101,0.3
+T04-Q021,4,21,0,Physics,Gravitation,Easy,D,41,32,0.758
+T04-Q022,4,22,0,Physics,Work Power Energy,Medium,C,73,55,0.566
+T04-Q023,4,23,0,Physics,Fluids,Medium,D,89,74,0.568
+T04-Q024,4,24,0,Physics,Electrostatics,Medium,A,88,55,0.52
+T04-Q025,4,25,0,Physics,Semiconductors,Medium,A,74,62,0.581
+T04-Q026,4,26,0,Physics,SHM and Waves,Medium,B,88,77,0.414
+T04-Q027,4,27,0,Physics,Current Electricity,Medium,B,86,54,0.428
+T04-Q028,4,28,0,Physics,Rotational Motion,Medium,B,85,69,0.329
+T04-Q029,4,29,0,Physics,Wave Optics,Hard,B,130,87,0.389
+T04-Q030,4,30,0,Physics,Laws of Motion,Hard,C,117,88,0.139
+T04-Q031,4,31,0,Chemistry,Equilibrium,Easy,D,22,18,0.565
+T04-Q032,4,32,0,Chemistry,Atomic Structure,Medium,C,42,31,0.699
+T04-Q033,4,33,0,Chemistry,GOC,Medium,C,40,26,0.366
+T04-Q034,4,34,0,Chemistry,Chemical Kinetics,Easy,A,24,15,0.657
+T04-Q035,4,35,0,Chemistry,Alcohols and Ethers,Easy,C,22,17,0.647
+T04-Q036,4,36,0,Chemistry,Biomolecules,Medium,D,40,29,0.561
+T04-Q037,4,37,0,Chemistry,Electrochemistry,Medium,D,43,34,0.37
+T04-Q038,4,38,0,Chemistry,Amines,Hard,B,81,62,0.334
+T04-Q039,4,39,0,Chemistry,Periodic Table,Medium,A,46,33,0.51
+T04-Q040,4,40,0,Chemistry,Mole Concept,Medium,C,48,41,0.512
+T04-Q041,4,41,0,Chemistry,Carbonyl Compounds,Medium,A,47,40,0.535
+T04-Q042,4,42,0,Chemistry,Thermochemistry,Medium,B,50,34,0.454
+T04-Q043,4,43,0,Chemistry,Coordination Compounds,Hard,C,71,53,0.267
+T04-Q044,4,44,0,Chemistry,Chemical Bonding,Hard,C,71,44,0.216
+T04-Q045,4,45,0,Chemistry,Hydrocarbons,Medium,A,40,28,0.477
+T04-Q046,4,46,0,Chemistry,d and f Block,Medium,C,44,27,0.456
+T04-Q047,4,47,0,Chemistry,Solutions,Hard,A,72,48,0.264
+T04-Q048,4,48,0,Chemistry,p Block,Hard,D,66,58,0.239
+T04-Q049,4,49,0,Chemistry,Equilibrium,Hard,C,71,54,0.352
+T04-Q050,4,50,0,Chemistry,Alcohols and Ethers,Easy,B,27,23,0.698
+T04-Q051,4,51,0,Chemistry,d and f Block,Medium,C,49,41,0.615
+T04-Q052,4,52,0,Chemistry,Coordination Compounds,Hard,B,72,49,0.263
+T04-Q053,4,53,0,Chemistry,Amines,Hard,A,80,71,0.317
+T04-Q054,4,54,0,Chemistry,Chemical Kinetics,Easy,C,23,14,0.676
+T04-Q055,4,55,0,Chemistry,Solutions,Medium,D,41,27,0.434
+T04-Q056,4,56,0,Chemistry,Periodic Table,Medium,B,48,30,0.499
+T04-Q057,4,57,0,Chemistry,p Block,Medium,A,45,40,0.613
+T04-Q058,4,58,0,Chemistry,Mole Concept,Medium,B,39,33,0.489
+T04-Q059,4,59,0,Chemistry,Biomolecules,Medium,D,49,41,0.418
+T04-Q060,4,60,0,Chemistry,Hydrocarbons,Medium,A,44,37,0.554
+T04-Q061,4,61,0,English,Fill in the Blanks,Medium,B,29,22,0.474
+T04-Q062,4,62,0,English,Synonyms and Antonyms,Hard,B,40,35,0.245
+T04-Q063,4,63,0,English,Sentence Correction,Hard,C,40,28,0.196
+T04-Q064,4,64,0,English,Reading Comprehension,Medium,D,25,18,0.559
+T04-Q065,4,65,0,English,Para Jumbles,Medium,B,26,23,0.523
+T04-Q066,4,66,0,English,Fill in the Blanks,Hard,D,42,36,0.198
+T04-Q067,4,67,0,English,Para Jumbles,Easy,D,15,11,0.812
+T04-Q068,4,68,0,English,Sentence Correction,Medium,C,31,26,0.607
+T04-Q069,4,69,0,English,Reading Comprehension,Medium,C,31,24,0.359
+T04-Q070,4,70,0,English,Synonyms and Antonyms,Medium,D,28,23,0.315
+T04-Q071,4,71,0,Logical Reasoning,Venn Diagrams,Hard,A,96,78,0.294
+T04-Q072,4,72,0,Logical Reasoning,Number Series,Hard,B,92,78,0.345
+T04-Q073,4,73,0,Logical Reasoning,Syllogism,Medium,A,61,46,0.621
+T04-Q074,4,74,0,Logical Reasoning,Blood Relations,Medium,B,62,55,0.49
+T04-Q075,4,75,0,Logical Reasoning,Figure Pattern,Hard,D,103,68,0.18
+T04-Q076,4,76,0,Logical Reasoning,Coding Decoding,Medium,C,56,37,0.578
+T04-Q077,4,77,0,Logical Reasoning,Analogy,Medium,A,63,42,0.566
+T04-Q078,4,78,0,Logical Reasoning,Blood Relations,Easy,C,34,24,0.655
+T04-Q079,4,79,0,Logical Reasoning,Syllogism,Medium,B,69,59,0.45
+T04-Q080,4,80,0,Logical Reasoning,Venn Diagrams,Hard,D,97,76,0.264
+T04-Q081,4,81,0,Logical Reasoning,Coding Decoding,Medium,B,57,39,0.505
+T04-Q082,4,82,0,Logical Reasoning,Analogy,Easy,A,34,26,0.636
+T04-Q083,4,83,0,Logical Reasoning,Number Series,Hard,A,95,70,0.283
+T04-Q084,4,84,0,Logical Reasoning,Figure Pattern,Medium,A,63,55,0.482
+T04-Q085,4,85,0,Logical Reasoning,Analogy,Medium,D,57,39,0.439
+T04-Q086,4,86,0,Logical Reasoning,Coding Decoding,Medium,D,60,47,0.477
+T04-Q087,4,87,0,Logical Reasoning,Blood Relations,Hard,C,104,89,0.182
+T04-Q088,4,88,0,Logical Reasoning,Venn Diagrams,Hard,D,85,57,0.343
+T04-Q089,4,89,0,Logical Reasoning,Figure Pattern,Medium,D,60,50,0.533
+T04-Q090,4,90,0,Logical Reasoning,Syllogism,Medium,B,58,48,0.379
+T04-Q091,4,91,0,Mathematics,Straight Lines,Medium,A,106,88,0.564
+T04-Q092,4,92,0,Mathematics,Differentiation,Hard,B,136,87,0.287
+T04-Q093,4,93,0,Mathematics,Trigonometry,Hard,C,140,125,0.49
+T04-Q094,4,94,0,Mathematics,Indefinite Integration,Easy,B,62,44,0.778
+T04-Q095,4,95,0,Mathematics,Definite Integration,Hard,C,165,146,0.412
+T04-Q096,4,96,0,Mathematics,Applications of Derivatives,Medium,B,111,93,0.45
+T04-Q097,4,97,0,Mathematics,Probability,Easy,B,53,35,0.751
+T04-Q098,4,98,0,Mathematics,Statistics,Medium,C,89,58,0.362
+T04-Q099,4,99,0,Mathematics,Circles,Easy,B,60,46,0.706
+T04-Q100,4,100,0,Mathematics,Quadratic Equations,Hard,D,158,112,0.444
+T04-Q101,4,101,0,Mathematics,Differential Equations,Easy,C,65,44,0.626
+T04-Q102,4,102,0,Mathematics,Vectors,Medium,A,111,95,0.528
+T04-Q103,4,103,0,Mathematics,Conic Sections,Medium,A,107,93,0.486
+T04-Q104,4,104,0,Mathematics,Complex Numbers,Easy,C,62,43,0.783
+T04-Q105,4,105,0,Mathematics,3D Geometry,Easy,B,55,36,0.728
+T04-Q106,4,106,0,Mathematics,Permutations and Combinations,Hard,D,150,115,0.186
+T04-Q107,4,107,0,Mathematics,Binomial Theorem,Hard,B,143,106,0.366
+T04-Q108,4,108,0,Mathematics,Matrices and Determinants,Medium,D,107,76,0.447
+T04-Q109,4,109,0,Mathematics,Sequences and Series,Hard,C,149,120,0.255
+T04-Q110,4,110,0,Mathematics,Limits and Continuity,Easy,A,66,58,0.754
+T04-Q111,4,111,0,Mathematics,Limits and Continuity,Hard,C,153,111,0.29
+T04-Q112,4,112,0,Mathematics,3D Geometry,Medium,D,106,91,0.386
+T04-Q113,4,113,0,Mathematics,Complex Numbers,Medium,A,96,71,0.499
+T04-Q114,4,114,0,Mathematics,Circles,Hard,D,144,96,0.138
+T04-Q115,4,115,0,Mathematics,Definite Integration,Medium,A,99,62,0.466
+T04-Q116,4,116,0,Mathematics,Vectors,Medium,B,105,78,0.408
+T04-Q117,4,117,0,Mathematics,Binomial Theorem,Hard,D,154,104,0.08
+T04-Q118,4,118,0,Mathematics,Trigonometry,Hard,B,134,113,0.288
+T04-Q119,4,119,0,Mathematics,Indefinite Integration,Easy,C,56,45,0.809
+T04-Q120,4,120,0,Mathematics,Sequences and Series,Medium,A,100,64,0.636
+T04-Q121,4,121,0,Mathematics,Matrices and Determinants,Medium,C,98,66,0.51
+T04-Q122,4,122,0,Mathematics,Straight Lines,Medium,A,110,96,0.503
+T04-Q123,4,123,0,Mathematics,Differential Equations,Easy,D,61,43,0.868
+T04-Q124,4,124,0,Mathematics,Permutations and Combinations,Hard,A,133,117,0.324
+T04-Q125,4,125,0,Mathematics,Differentiation,Hard,A,156,114,0.301
+T04-Q126,4,126,0,Mathematics,Conic Sections,Medium,B,96,77,0.406
+T04-Q127,4,127,0,Mathematics,Quadratic Equations,Medium,C,104,80,0.488
+T04-Q128,4,128,0,Mathematics,Probability,Medium,D,110,74,0.608
+T04-Q129,4,129,0,Mathematics,Statistics,Medium,A,88,61,0.465
+T04-Q130,4,130,0,Mathematics,Applications of Derivatives,Medium,A,101,90,0.611
+T04-B01,4,131,1,Physics,Modern Physics,Hard,C,131,117,0.314
+T04-B02,4,132,1,Physics,Rotational Motion,Medium,B,81,70,0.344
+T04-B03,4,133,1,Physics,Kinematics,Medium,D,85,58,0.588
+T04-B04,4,134,1,Chemistry,Alcohols and Ethers,Hard,B,76,60,0.134
+T04-B05,4,135,1,Chemistry,Equilibrium,Easy,A,26,22,0.681
+T04-B06,4,136,1,Chemistry,Solutions,Medium,A,40,28,0.389
+T04-B07,4,137,1,Mathematics,Straight Lines,Medium,A,94,67,0.537
+T04-B08,4,138,1,Mathematics,Conic Sections,Hard,A,143,109,0.223
+T04-B09,4,139,1,Mathematics,Quadratic Equations,Medium,A,107,81,0.541
+T04-B10,4,140,1,Logical Reasoning,Venn Diagrams,Hard,A,102,79,0.416
+T04-B11,4,141,1,Logical Reasoning,Analogy,Hard,D,97,80,0.533
+T04-B12,4,142,1,Logical Reasoning,Number Series,Hard,A,101,78,0.341
+T05-Q001,5,1,0,Physics,Ray Optics,Medium,A,76,59,0.532
+T05-Q002,5,2,0,Physics,Magnetism,Medium,A,72,60,0.644
+T05-Q003,5,3,0,Physics,SHM and Waves,Hard,A,121,105,0.198
+T05-Q004,5,4,0,Physics,Gravitation,Easy,A,40,25,0.77
+T05-Q005,5,5,0,Physics,EMI and AC,Medium,A,87,75,0.54
+T05-Q006,5,6,0,Physics,Thermodynamics,Easy,A,47,36,0.809
+T05-Q007,5,7,0,Physics,Wave Optics,Easy,B,46,35,0.767
+T05-Q008,5,8,0,Physics,Current Electricity,Hard,A,113,75,0.365
+T05-Q009,5,9,0,Physics,Kinematics,Medium,C,71,44,0.455
+T05-Q010,5,10,0,Physics,Rotational Motion,Easy,B,48,30,0.822
+T05-Q011,5,11,0,Physics,Fluids,Hard,D,131,107,0.198
+T05-Q012,5,12,0,Physics,Modern Physics,Easy,D,44,38,0.725
+T05-Q013,5,13,0,Physics,Semiconductors,Medium,C,76,52,0.546
+T05-Q014,5,14,0,Physics,Work Power Energy,Easy,C,42,28,0.687
+T05-Q015,5,15,0,Physics,Laws of Motion,Medium,C,80,68,0.451
+T05-Q016,5,16,0,Physics,Electrostatics,Medium,B,84,64,0.479
+T05-Q017,5,17,0,Physics,Fluids,Easy,A,42,31,0.939
+T05-Q018,5,18,0,Physics,Magnetism,Hard,D,118,85,0.245
+T05-Q019,5,19,0,Physics,Semiconductors,Medium,B,78,68,0.548
+T05-Q020,5,20,0,Physics,Wave Optics,Medium,D,83,69,0.423
+T05-Q021,5,21,0,Physics,Laws of Motion,Easy,D,49,38,0.725
+T05-Q022,5,22,0,Physics,Gravitation,Medium,C,82,57,0.545
+T05-Q023,5,23,0,Physics,Current Electricity,Medium,D,72,57,0.48
+T05-Q024,5,24,0,Physics,SHM and Waves,Easy,D,49,41,0.696
+T05-Q025,5,25,0,Physics,Kinematics,Medium,A,87,64,0.411
+T05-Q026,5,26,0,Physics,Modern Physics,Hard,A,139,101,0.176
+T05-Q027,5,27,0,Physics,Thermodynamics,Hard,C,129,98,0.203
+T05-Q028,5,28,0,Physics,Rotational Motion,Hard,A,114,80,0.246
+T05-Q029,5,29,0,Physics,Ray Optics,Easy,A,47,32,0.74
+T05-Q030,5,30,0,Physics,Electrostatics,Medium,D,72,48,0.514
+T05-Q031,5,31,0,Chemistry,Mole Concept,Medium,B,49,37,0.49
+T05-Q032,5,32,0,Chemistry,Chemical Bonding,Medium,B,47,33,0.586
+T05-Q033,5,33,0,Chemistry,Amines,Medium,C,46,34,0.416
+T05-Q034,5,34,0,Chemistry,Carbonyl Compounds,Medium,B,47,32,0.628
+T05-Q035,5,35,0,Chemistry,Electrochemistry,Easy,A,23,20,0.802
+T05-Q036,5,36,0,Chemistry,Alcohols and Ethers,Easy,C,26,17,0.756
+T05-Q037,5,37,0,Chemistry,Chemical Kinetics,Medium,C,45,31,0.364
+T05-Q038,5,38,0,Chemistry,Hydrocarbons,Medium,A,47,37,0.528
+T05-Q039,5,39,0,Chemistry,Atomic Structure,Medium,C,41,35,0.461
+T05-Q040,5,40,0,Chemistry,Biomolecules,Hard,A,74,60,0.217
+T05-Q041,5,41,0,Chemistry,d and f Block,Easy,B,25,16,0.623
+T05-Q042,5,42,0,Chemistry,Coordination Compounds,Medium,D,41,26,0.486
+T05-Q043,5,43,0,Chemistry,Periodic Table,Medium,B,48,33,0.542
+T05-Q044,5,44,0,Chemistry,Thermochemistry,Medium,A,48,40,0.408
+T05-Q045,5,45,0,Chemistry,Solutions,Medium,D,44,33,0.608
+T05-Q046,5,46,0,Chemistry,p Block,Medium,B,42,27,0.628
+T05-Q047,5,47,0,Chemistry,GOC,Medium,A,43,37,0.515
+T05-Q048,5,48,0,Chemistry,Equilibrium,Medium,B,43,30,0.669
+T05-Q049,5,49,0,Chemistry,Equilibrium,Medium,D,39,26,0.543
+T05-Q050,5,50,0,Chemistry,Periodic Table,Medium,C,45,39,0.549
+T05-Q051,5,51,0,Chemistry,Solutions,Medium,A,47,39,0.445
+T05-Q052,5,52,0,Chemistry,Atomic Structure,Medium,A,41,36,0.508
+T05-Q053,5,53,0,Chemistry,Hydrocarbons,Medium,A,47,30,0.568
+T05-Q054,5,54,0,Chemistry,Thermochemistry,Medium,A,44,32,0.382
+T05-Q055,5,55,0,Chemistry,Electrochemistry,Medium,A,42,30,0.479
+T05-Q056,5,56,0,Chemistry,Carbonyl Compounds,Hard,C,75,60,0.209
+T05-Q057,5,57,0,Chemistry,Biomolecules,Easy,A,25,20,0.721
+T05-Q058,5,58,0,Chemistry,Chemical Kinetics,Medium,D,43,29,0.597
+T05-Q059,5,59,0,Chemistry,GOC,Medium,B,49,40,0.391
+T05-Q060,5,60,0,Chemistry,p Block,Easy,D,24,16,0.778
+T05-Q061,5,61,0,English,Synonyms and Antonyms,Medium,C,28,20,0.396
+T05-Q062,5,62,0,English,Reading Comprehension,Easy,C,16,11,0.834
+T05-Q063,5,63,0,English,Sentence Correction,Easy,B,17,11,0.675
+T05-Q064,5,64,0,English,Fill in the Blanks,Hard,A,38,28,0.386
+T05-Q065,5,65,0,English,Para Jumbles,Easy,A,19,16,0.619
+T05-Q066,5,66,0,English,Fill in the Blanks,Easy,C,19,13,0.519
+T05-Q067,5,67,0,English,Synonyms and Antonyms,Hard,C,44,27,0.28
+T05-Q068,5,68,0,English,Reading Comprehension,Medium,A,30,25,0.291
+T05-Q069,5,69,0,English,Para Jumbles,Medium,D,26,21,0.613
+T05-Q070,5,70,0,English,Sentence Correction,Hard,A,45,37,0.226
+T05-Q071,5,71,0,Logical Reasoning,Analogy,Easy,A,38,31,0.655
+T05-Q072,5,72,0,Logical Reasoning,Figure Pattern,Hard,B,97,75,0.235
+T05-Q073,5,73,0,Logical Reasoning,Venn Diagrams,Medium,B,64,47,0.468
+T05-Q074,5,74,0,Logical Reasoning,Coding Decoding,Easy,B,35,31,0.759
+T05-Q075,5,75,0,Logical Reasoning,Blood Relations,Medium,D,59,39,0.452
+T05-Q076,5,76,0,Logical Reasoning,Number Series,Hard,B,99,80,0.218
+T05-Q077,5,77,0,Logical Reasoning,Syllogism,Medium,A,65,46,0.54
+T05-Q078,5,78,0,Logical Reasoning,Coding Decoding,Medium,A,65,56,0.512
+T05-Q079,5,79,0,Logical Reasoning,Figure Pattern,Easy,B,42,26,0.706
+T05-Q080,5,80,0,Logical Reasoning,Syllogism,Medium,B,68,59,0.467
+T05-Q081,5,81,0,Logical Reasoning,Number Series,Medium,C,58,39,0.574
+T05-Q082,5,82,0,Logical Reasoning,Analogy,Hard,A,95,62,0.099
+T05-Q083,5,83,0,Logical Reasoning,Venn Diagrams,Medium,A,61,48,0.468
+T05-Q084,5,84,0,Logical Reasoning,Blood Relations,Medium,A,55,42,0.461
+T05-Q085,5,85,0,Logical Reasoning,Coding Decoding,Hard,A,85,61,0.448
+T05-Q086,5,86,0,Logical Reasoning,Analogy,Easy,D,37,26,0.712
+T05-Q087,5,87,0,Logical Reasoning,Number Series,Easy,B,36,30,0.919
+T05-Q088,5,88,0,Logical Reasoning,Figure Pattern,Medium,B,59,49,0.499
+T05-Q089,5,89,0,Logical Reasoning,Syllogism,Medium,B,58,47,0.436
+T05-Q090,5,90,0,Logical Reasoning,Blood Relations,Medium,B,59,39,0.437
+T05-Q091,5,91,0,Mathematics,Matrices and Determinants,Medium,D,90,69,0.616
+T05-Q092,5,92,0,Mathematics,Quadratic Equations,Easy,D,55,35,0.589
+T05-Q093,5,93,0,Mathematics,Statistics,Medium,B,97,86,0.388
+T05-Q094,5,94,0,Mathematics,Circles,Medium,D,94,84,0.629
+T05-Q095,5,95,0,Mathematics,Definite Integration,Medium,A,107,68,0.515
+T05-Q096,5,96,0,Mathematics,Conic Sections,Easy,C,61,53,0.752
+T05-Q097,5,97,0,Mathematics,Differentiation,Hard,C,151,117,0.279
+T05-Q098,5,98,0,Mathematics,Indefinite Integration,Medium,D,94,79,0.378
+T05-Q099,5,99,0,Mathematics,Complex Numbers,Medium,B,108,70,0.457
+T05-Q100,5,100,0,Mathematics,Limits and Continuity,Medium,A,95,65,0.563
+T05-Q101,5,101,0,Mathematics,Trigonometry,Easy,C,67,58,0.812
+T05-Q102,5,102,0,Mathematics,Differential Equations,Hard,B,165,120,0.258
+T05-Q103,5,103,0,Mathematics,Vectors,Medium,B,94,63,0.508
+T05-Q104,5,104,0,Mathematics,Sequences and Series,Medium,B,103,67,0.615
+T05-Q105,5,105,0,Mathematics,3D Geometry,Medium,D,97,82,0.564
+T05-Q106,5,106,0,Mathematics,Permutations and Combinations,Easy,A,55,47,0.664
+T05-Q107,5,107,0,Mathematics,Probability,Medium,B,107,93,0.482
+T05-Q108,5,108,0,Mathematics,Applications of Derivatives,Easy,A,64,48,0.695
+T05-Q109,5,109,0,Mathematics,Binomial Theorem,Medium,A,91,59,0.337
+T05-Q110,5,110,0,Mathematics,Straight Lines,Easy,C,58,48,0.792
+T05-Q111,5,111,0,Mathematics,Probability,Hard,A,136,95,0.221
+T05-Q112,5,112,0,Mathematics,Matrices and Determinants,Hard,A,155,138,0.213
+T05-Q113,5,113,0,Mathematics,Differential Equations,Hard,D,154,98,0.08
+T05-Q114,5,114,0,Mathematics,Circles,Medium,C,98,62,0.475
+T05-Q115,5,115,0,Mathematics,Differentiation,Medium,B,107,83,0.543
+T05-Q116,5,116,0,Mathematics,Statistics,Medium,D,106,82,0.49
+T05-Q117,5,117,0,Mathematics,Vectors,Easy,A,55,46,0.783
+T05-Q118,5,118,0,Mathematics,Straight Lines,Medium,C,104,69,0.664
+T05-Q119,5,119,0,Mathematics,Definite Integration,Medium,D,94,72,0.514
+T05-Q120,5,120,0,Mathematics,Sequences and Series,Medium,D,99,80,0.512
+T05-Q121,5,121,0,Mathematics,Complex Numbers,Hard,A,132,111,0.412
+T05-Q122,5,122,0,Mathematics,Applications of Derivatives,Medium,D,91,70,0.433
+T05-Q123,5,123,0,Mathematics,Quadratic Equations,Hard,A,147,96,0.357
+T05-Q124,5,124,0,Mathematics,Permutations and Combinations,Medium,B,109,91,0.51
+T05-Q125,5,125,0,Mathematics,Indefinite Integration,Medium,A,94,71,0.596
+T05-Q126,5,126,0,Mathematics,3D Geometry,Hard,D,162,127,0.373
+T05-Q127,5,127,0,Mathematics,Limits and Continuity,Medium,D,105,86,0.495
+T05-Q128,5,128,0,Mathematics,Conic Sections,Easy,D,61,41,0.763
+T05-Q129,5,129,0,Mathematics,Trigonometry,Easy,A,67,55,0.744
+T05-Q130,5,130,0,Mathematics,Binomial Theorem,Medium,A,108,82,0.463
+T05-B01,5,131,1,Physics,Current Electricity,Medium,D,79,65,0.461
+T05-B02,5,132,1,Physics,Laws of Motion,Medium,C,88,54,0.462
+T05-B03,5,133,1,Physics,Semiconductors,Medium,C,88,57,0.389
+T05-B04,5,134,1,Chemistry,Periodic Table,Medium,D,47,30,0.558
+T05-B05,5,135,1,Chemistry,GOC,Easy,D,24,16,0.715
+T05-B06,5,136,1,Chemistry,Solutions,Medium,D,47,30,0.419
+T05-B07,5,137,1,Mathematics,Vectors,Easy,A,56,49,0.732
+T05-B08,5,138,1,Mathematics,Matrices and Determinants,Medium,A,97,62,0.545
+T05-B09,5,139,1,Mathematics,Limits and Continuity,Medium,B,97,73,0.604
+T05-B10,5,140,1,Logical Reasoning,Coding Decoding,Medium,B,56,41,0.649
+T05-B11,5,141,1,Logical Reasoning,Number Series,Hard,A,87,77,0.126
+T05-B12,5,142,1,Logical Reasoning,Syllogism,Medium,B,65,49,0.432
+T06-Q001,6,1,0,Physics,Fluids,Medium,C,87,72,0.489
+T06-Q002,6,2,0,Physics,EMI and AC,Hard,D,110,76,0.343
+T06-Q003,6,3,0,Physics,Work Power Energy,Medium,A,81,58,0.411
+T06-Q004,6,4,0,Physics,Semiconductors,Medium,C,85,58,0.454
+T06-Q005,6,5,0,Physics,Kinematics,Medium,D,81,55,0.57
+T06-Q006,6,6,0,Physics,Laws of Motion,Hard,D,134,109,0.496
+T06-Q007,6,7,0,Physics,Rotational Motion,Easy,D,45,34,0.701
+T06-Q008,6,8,0,Physics,Ray Optics,Medium,A,75,53,0.426
+T06-Q009,6,9,0,Physics,Electrostatics,Easy,D,40,35,0.82
+T06-Q010,6,10,0,Physics,Gravitation,Hard,B,130,91,0.301
+T06-Q011,6,11,0,Physics,Magnetism,Medium,A,74,57,0.57
+T06-Q012,6,12,0,Physics,Wave Optics,Hard,A,125,104,0.315
+T06-Q013,6,13,0,Physics,Modern Physics,Medium,D,86,74,0.551
+T06-Q014,6,14,0,Physics,SHM and Waves,Easy,D,45,39,0.643
+T06-Q015,6,15,0,Physics,Thermodynamics,Medium,A,89,60,0.464
+T06-Q016,6,16,0,Physics,Current Electricity,Hard,B,134,104,0.228
+T06-Q017,6,17,0,Physics,Work Power Energy,Medium,D,72,56,0.478
+T06-Q018,6,18,0,Physics,Ray Optics,Easy,A,41,31,0.762
+T06-Q019,6,19,0,Physics,Electrostatics,Easy,C,44,33,0.706
+T06-Q020,6,20,0,Physics,Magnetism,Medium,B,73,60,0.393
+T06-Q021,6,21,0,Physics,Semiconductors,Hard,B,113,100,0.265
+T06-Q022,6,22,0,Physics,Thermodynamics,Easy,C,42,27,0.756
+T06-Q023,6,23,0,Physics,Wave Optics,Medium,D,74,63,0.509
+T06-Q024,6,24,0,Physics,Kinematics,Medium,B,88,67,0.683
+T06-Q025,6,25,0,Physics,Fluids,Easy,B,43,26,0.734
+T06-Q026,6,26,0,Physics,Laws of Motion,Medium,C,80,66,0.397
+T06-Q027,6,27,0,Physics,SHM and Waves,Medium,A,84,52,0.416
+T06-Q028,6,28,0,Physics,Gravitation,Medium,C,83,53,0.373
+T06-Q029,6,29,0,Physics,EMI and AC,Medium,D,82,70,0.36
+T06-Q030,6,30,0,Physics,Current Electricity,Medium,B,70,52,0.589
+T06-Q031,6,31,0,Chemistry,d and f Block,Medium,C,46,39,0.522
+T06-Q032,6,32,0,Chemistry,Coordination Compounds,Medium,A,45,28,0.602
+T06-Q033,6,33,0,Chemistry,p Block,Medium,C,42,36,0.463
+T06-Q034,6,34,0,Chemistry,Hydrocarbons,Hard,B,82,56,0.421
+T06-Q035,6,35,0,Chemistry,Periodic Table,Medium,B,41,25,0.483
+T06-Q036,6,36,0,Chemistry,Atomic Structure,Hard,C,77,60,0.317
+T06-Q037,6,37,0,Chemistry,Electrochemistry,Easy,D,22,15,0.662
+T06-Q038,6,38,0,Chemistry,Mole Concept,Medium,A,41,25,0.435
+T06-Q039,6,39,0,Chemistry,GOC,Easy,B,27,22,0.763
+T06-Q040,6,40,0,Chemistry,Solutions,Medium,C,46,38,0.488
+T06-Q041,6,41,0,Chemistry,Chemical Kinetics,Medium,C,40,29,0.393
+T06-Q042,6,42,0,Chemistry,Equilibrium,Medium,D,40,25,0.648
+T06-Q043,6,43,0,Chemistry,Alcohols and Ethers,Medium,B,43,37,0.489
+T06-Q044,6,44,0,Chemistry,Chemical Bonding,Medium,C,49,41,0.472
+T06-Q045,6,45,0,Chemistry,Carbonyl Compounds,Medium,C,40,34,0.523
+T06-Q046,6,46,0,Chemistry,Thermochemistry,Medium,D,41,27,0.458
+T06-Q047,6,47,0,Chemistry,Biomolecules,Hard,B,70,60,0.227
+T06-Q048,6,48,0,Chemistry,Amines,Easy,B,27,20,0.741
+T06-Q049,6,49,0,Chemistry,Carbonyl Compounds,Hard,B,66,53,0.352
+T06-Q050,6,50,0,Chemistry,Periodic Table,Hard,D,66,42,0.336
+T06-Q051,6,51,0,Chemistry,GOC,Easy,B,27,17,0.829
+T06-Q052,6,52,0,Chemistry,Solutions,Easy,C,22,14,0.6
+T06-Q053,6,53,0,Chemistry,Mole Concept,Medium,C,48,36,0.568
+T06-Q054,6,54,0,Chemistry,Hydrocarbons,Hard,A,67,52,0.284
+T06-Q055,6,55,0,Chemistry,Chemical Bonding,Easy,A,27,18,0.845
+T06-Q056,6,56,0,Chemistry,Thermochemistry,Medium,D,43,31,0.478
+T06-Q057,6,57,0,Chemistry,Biomolecules,Easy,C,25,18,0.776
+T06-Q058,6,58,0,Chemistry,p Block,Medium,B,44,36,0.563
+T06-Q059,6,59,0,Chemistry,Chemical Kinetics,Medium,C,48,41,0.645
+T06-Q060,6,60,0,Chemistry,d and f Block,Easy,B,26,22,0.69
+T06-Q061,6,61,0,English,Para Jumbles,Easy,B,17,14,0.597
+T06-Q062,6,62,0,English,Fill in the Blanks,Hard,C,43,32,0.192
+T06-Q063,6,63,0,English,Synonyms and Antonyms,Hard,B,39,28,0.314
+T06-Q064,6,64,0,English,Reading Comprehension,Medium,D,26,20,0.603
+T06-Q065,6,65,0,English,Sentence Correction,Medium,B,31,19,0.388
+T06-Q066,6,66,0,English,Sentence Correction,Easy,C,20,13,0.805
+T06-Q067,6,67,0,English,Reading Comprehension,Medium,D,25,19,0.693
+T06-Q068,6,68,0,English,Fill in the Blanks,Easy,B,19,16,0.722
+T06-Q069,6,69,0,English,Synonyms and Antonyms,Medium,C,30,24,0.61
+T06-Q070,6,70,0,English,Para Jumbles,Easy,D,16,12,0.837
+T06-Q071,6,71,0,Logical Reasoning,Syllogism,Easy,B,41,26,0.555
+T06-Q072,6,72,0,Logical Reasoning,Number Series,Hard,B,84,55,0.301
+T06-Q073,6,73,0,Logical Reasoning,Venn Diagrams,Medium,A,64,50,0.58
+T06-Q074,6,74,0,Logical Reasoning,Coding Decoding,Medium,D,61,52,0.463
+T06-Q075,6,75,0,Logical Reasoning,Blood Relations,Medium,C,57,48,0.527
+T06-Q076,6,76,0,Logical Reasoning,Analogy,Medium,C,56,47,0.498
+T06-Q077,6,77,0,Logical Reasoning,Figure Pattern,Medium,C,59,40,0.432
+T06-Q078,6,78,0,Logical Reasoning,Blood Relations,Medium,A,57,50,0.421
+T06-Q079,6,79,0,Logical Reasoning,Venn Diagrams,Medium,A,57,48,0.531
+T06-Q080,6,80,0,Logical Reasoning,Syllogism,Medium,B,59,52,0.528
+T06-Q081,6,81,0,Logical Reasoning,Number Series,Easy,C,36,30,0.696
+T06-Q082,6,82,0,Logical Reasoning,Figure Pattern,Hard,D,88,67,0.44
+T06-Q083,6,83,0,Logical Reasoning,Coding Decoding,Hard,A,94,79,0.278
+T06-Q084,6,84,0,Logical Reasoning,Analogy,Medium,B,68,43,0.494
+T06-Q085,6,85,0,Logical Reasoning,Venn Diagrams,Easy,C,41,29,0.777
+T06-Q086,6,86,0,Logical Reasoning,Figure Pattern,Medium,C,59,48,0.641
+T06-Q087,6,87,0,Logical Reasoning,Syllogism,Easy,C,36,31,0.597
+T06-Q088,6,88,0,Logical Reasoning,Number Series,Hard,D,90,61,0.215
+T06-Q089,6,89,0,Logical Reasoning,Analogy,Medium,B,65,50,0.485
+T06-Q090,6,90,0,Logical Reasoning,Blood Relations,Medium,B,64,54,0.518
+T06-Q091,6,91,0,Mathematics,Conic Sections,Easy,B,64,56,0.836
+T06-Q092,6,92,0,Mathematics,Matrices and Determinants,Medium,D,96,65,0.593
+T06-Q093,6,93,0,Mathematics,Limits and Continuity,Medium,D,99,70,0.599
+T06-Q094,6,94,0,Mathematics,Permutations and Combinations,Medium,B,89,77,0.577
+T06-Q095,6,95,0,Mathematics,Applications of Derivatives,Easy,B,62,50,0.705
+T06-Q096,6,96,0,Mathematics,Trigonometry,Easy,A,62,54,0.838
+T06-Q097,6,97,0,Mathematics,Indefinite Integration,Hard,B,148,93,0.305
+T06-Q098,6,98,0,Mathematics,Quadratic Equations,Easy,B,59,38,0.725
+T06-Q099,6,99,0,Mathematics,Vectors,Hard,B,149,94,0.342
+T06-Q100,6,100,0,Mathematics,Binomial Theorem,Medium,C,97,71,0.553
+T06-Q101,6,101,0,Mathematics,Statistics,Medium,C,107,70,0.444
+T06-Q102,6,102,0,Mathematics,Complex Numbers,Medium,D,109,84,0.481
+T06-Q103,6,103,0,Mathematics,Differential Equations,Medium,B,94,75,0.53
+T06-Q104,6,104,0,Mathematics,Differentiation,Easy,A,53,37,0.698
+T06-Q105,6,105,0,Mathematics,Straight Lines,Hard,A,161,121,0.123
+T06-Q106,6,106,0,Mathematics,3D Geometry,Hard,A,158,133,0.162
+T06-Q107,6,107,0,Mathematics,Sequences and Series,Medium,D,97,63,0.471
+T06-Q108,6,108,0,Mathematics,Probability,Easy,C,55,46,0.757
+T06-Q109,6,109,0,Mathematics,Circles,Medium,B,102,76,0.409
+T06-Q110,6,110,0,Mathematics,Definite Integration,Easy,A,54,47,0.772
+T06-Q111,6,111,0,Mathematics,Applications of Derivatives,Medium,D,103,64,0.555
+T06-Q112,6,112,0,Mathematics,Matrices and Determinants,Hard,D,152,104,0.386
+T06-Q113,6,113,0,Mathematics,Complex Numbers,Medium,B,90,75,0.565
+T06-Q114,6,114,0,Mathematics,Vectors,Medium,C,98,66,0.462
+T06-Q115,6,115,0,Mathematics,Binomial Theorem,Easy,C,57,36,0.738
+T06-Q116,6,116,0,Mathematics,Indefinite Integration,Medium,A,93,78,0.533
+T06-Q117,6,117,0,Mathematics,Trigonometry,Hard,D,152,111,0.222
+T06-Q118,6,118,0,Mathematics,Differential Equations,Hard,D,145,94,0.138
+T06-Q119,6,119,0,Mathematics,3D Geometry,Medium,C,92,71,0.584
+T06-Q120,6,120,0,Mathematics,Straight Lines,Medium,B,108,69,0.573
+T06-Q121,6,121,0,Mathematics,Statistics,Easy,C,62,54,0.704
+T06-Q122,6,122,0,Mathematics,Permutations and Combinations,Hard,B,144,120,0.306
+T06-Q123,6,123,0,Mathematics,Quadratic Equations,Easy,B,53,33,0.783
+T06-Q124,6,124,0,Mathematics,Circles,Medium,A,110,96,0.476
+T06-Q125,6,125,0,Mathematics,Limits and Continuity,Medium,D,109,84,0.641
+T06-Q126,6,126,0,Mathematics,Definite Integration,Medium,B,91,66,0.475
+T06-Q127,6,127,0,Mathematics,Sequences and Series,Hard,B,144,118,0.309
+T06-Q128,6,128,0,Mathematics,Conic Sections,Medium,B,97,73,0.69
+T06-Q129,6,129,0,Mathematics,Differentiation,Medium,C,92,75,0.546
+T06-Q130,6,130,0,Mathematics,Probability,Medium,C,103,88,0.456
+T06-B01,6,131,1,Physics,Magnetism,Hard,A,132,101,0.241
+T06-B02,6,132,1,Physics,Ray Optics,Medium,B,83,67,0.456
+T06-B03,6,133,1,Physics,Thermodynamics,Easy,C,46,38,0.829
+T06-B04,6,134,1,Chemistry,Chemical Kinetics,Easy,A,25,21,0.736
+T06-B05,6,135,1,Chemistry,Amines,Medium,D,46,36,0.472
+T06-B06,6,136,1,Chemistry,Mole Concept,Medium,B,44,29,0.484
+T06-B07,6,137,1,Mathematics,Quadratic Equations,Hard,D,138,114,0.3
+T06-B08,6,138,1,Mathematics,Permutations and Combinations,Easy,B,59,45,0.712
+T06-B09,6,139,1,Mathematics,Statistics,Medium,D,94,69,0.666
+T06-B10,6,140,1,Logical Reasoning,Blood Relations,Medium,D,67,43,0.418
+T06-B11,6,141,1,Logical Reasoning,Syllogism,Medium,A,63,40,0.411
+T06-B12,6,142,1,Logical Reasoning,Number Series,Medium,C,57,47,0.574
+T07-Q001,7,1,0,Physics,Thermodynamics,Hard,B,110,82,0.218
+T07-Q002,7,2,0,Physics,Magnetism,Easy,B,48,35,0.705
+T07-Q003,7,3,0,Physics,Laws of Motion,Easy,C,42,34,0.749
+T07-Q004,7,4,0,Physics,Semiconductors,Hard,C,122,77,0.201
+T07-Q005,7,5,0,Physics,Modern Physics,Easy,A,41,26,0.708
+T07-Q006,7,6,0,Physics,Ray Optics,Medium,B,87,72,0.563
+T07-Q007,7,7,0,Physics,Fluids,Medium,A,76,67,0.535
+T07-Q008,7,8,0,Physics,Current Electricity,Hard,D,132,117,0.22
+T07-Q009,7,9,0,Physics,Kinematics,Easy,B,50,34,0.746
+T07-Q010,7,10,0,Physics,Gravitation,Medium,D,75,56,0.496
+T07-Q011,7,11,0,Physics,Electrostatics,Medium,C,82,66,0.536
+T07-Q012,7,12,0,Physics,EMI and AC,Medium,D,82,67,0.361
+T07-Q013,7,13,0,Physics,SHM and Waves,Hard,C,123,86,0.29
+T07-Q014,7,14,0,Physics,Wave Optics,Hard,D,116,78,0.345
+T07-Q015,7,15,0,Physics,Rotational Motion,Medium,A,76,62,0.376
+T07-Q016,7,16,0,Physics,Work Power Energy,Hard,A,118,88,0.371
+T07-Q017,7,17,0,Physics,Kinematics,Easy,C,45,36,0.553
+T07-Q018,7,18,0,Physics,Modern Physics,Medium,D,86,71,0.535
+T07-Q019,7,19,0,Physics,Magnetism,Medium,C,77,55,0.468
+T07-Q020,7,20,0,Physics,Fluids,Medium,B,75,52,0.567
+T07-Q021,7,21,0,Physics,Semiconductors,Easy,A,47,33,0.63
+T07-Q022,7,22,0,Physics,SHM and Waves,Medium,B,84,59,0.557
+T07-Q023,7,23,0,Physics,EMI and AC,Easy,B,46,37,0.831
+T07-Q024,7,24,0,Physics,Gravitation,Easy,A,40,26,0.733
+T07-Q025,7,25,0,Physics,Ray Optics,Easy,C,45,31,0.75
+T07-Q026,7,26,0,Physics,Rotational Motion,Medium,C,74,53,0.557
+T07-Q027,7,27,0,Physics,Thermodynamics,Easy,C,43,34,0.739
+T07-Q028,7,28,0,Physics,Laws of Motion,Hard,D,136,92,0.26
+T07-Q029,7,29,0,Physics,Wave Optics,Medium,C,73,47,0.548
+T07-Q030,7,30,0,Physics,Electrostatics,Medium,A,88,60,0.521
+T07-Q031,7,31,0,Chemistry,Biomolecules,Easy,D,27,19,0.785
+T07-Q032,7,32,0,Chemistry,Alcohols and Ethers,Medium,B,44,31,0.548
+T07-Q033,7,33,0,Chemistry,Thermochemistry,Medium,A,43,28,0.515
+T07-Q034,7,34,0,Chemistry,Amines,Hard,D,73,65,0.422
+T07-Q035,7,35,0,Chemistry,Electrochemistry,Hard,D,75,57,0.324
+T07-Q036,7,36,0,Chemistry,GOC,Easy,C,24,16,0.852
+T07-Q037,7,37,0,Chemistry,Chemical Bonding,Hard,B,83,58,0.292
+T07-Q038,7,38,0,Chemistry,d and f Block,Hard,D,80,57,0.24
+T07-Q039,7,39,0,Chemistry,p Block,Medium,B,48,42,0.487
+T07-Q040,7,40,0,Chemistry,Hydrocarbons,Easy,C,27,23,0.654
+T07-Q041,7,41,0,Chemistry,Mole Concept,Hard,B,73,59,0.17
+T07-Q042,7,42,0,Chemistry,Carbonyl Compounds,Easy,A,25,22,0.793
+T07-Q043,7,43,0,Chemistry,Coordination Compounds,Medium,D,40,30,0.437
+T07-Q044,7,44,0,Chemistry,Atomic Structure,Medium,A,46,30,0.499
+T07-Q045,7,45,0,Chemistry,Chemical Kinetics,Easy,B,26,17,0.753
+T07-Q046,7,46,0,Chemistry,Equilibrium,Easy,B,27,19,0.8
+T07-Q047,7,47,0,Chemistry,Periodic Table,Hard,D,72,56,0.153
+T07-Q048,7,48,0,Chemistry,Solutions,Easy,D,26,19,0.738
+T07-Q049,7,49,0,Chemistry,Alcohols and Ethers,Easy,D,26,19,0.653
+T07-Q050,7,50,0,Chemistry,Chemical Bonding,Medium,C,40,29,0.622
+T07-Q051,7,51,0,Chemistry,Electrochemistry,Medium,D,44,33,0.568
+T07-Q052,7,52,0,Chemistry,Hydrocarbons,Medium,B,49,42,0.575
+T07-Q053,7,53,0,Chemistry,Equilibrium,Easy,D,25,19,0.653
+T07-Q054,7,54,0,Chemistry,Amines,Easy,C,24,17,0.718
+T07-Q055,7,55,0,Chemistry,Atomic Structure,Medium,D,44,37,0.432
+T07-Q056,7,56,0,Chemistry,Chemical Kinetics,Medium,A,41,36,0.49
+T07-Q057,7,57,0,Chemistry,Solutions,Hard,A,67,46,0.252
+T07-Q058,7,58,0,Chemistry,Coordination Compounds,Medium,A,41,34,0.545
+T07-Q059,7,59,0,Chemistry,Periodic Table,Easy,C,23,14,0.698
+T07-Q060,7,60,0,Chemistry,Biomolecules,Hard,A,75,46,0.191
+T07-Q061,7,61,0,English,Sentence Correction,Medium,D,29,23,0.497
+T07-Q062,7,62,0,English,Fill in the Blanks,Medium,D,28,18,0.392
+T07-Q063,7,63,0,English,Synonyms and Antonyms,Easy,D,16,11,0.644
+T07-Q064,7,64,0,English,Reading Comprehension,Medium,B,29,20,0.479
+T07-Q065,7,65,0,English,Para Jumbles,Medium,C,29,20,0.36
+T07-Q066,7,66,0,English,Para Jumbles,Hard,B,43,27,0.374
+T07-Q067,7,67,0,English,Synonyms and Antonyms,Easy,A,16,12,0.696
+T07-Q068,7,68,0,English,Sentence Correction,Medium,B,25,17,0.433
+T07-Q069,7,69,0,English,Fill in the Blanks,Easy,D,17,10,0.641
+T07-Q070,7,70,0,English,Reading Comprehension,Medium,B,27,19,0.48
+T07-Q071,7,71,0,Logical Reasoning,Coding Decoding,Easy,D,40,25,0.823
+T07-Q072,7,72,0,Logical Reasoning,Figure Pattern,Easy,C,38,23,0.837
+T07-Q073,7,73,0,Logical Reasoning,Number Series,Easy,D,38,32,0.619
+T07-Q074,7,74,0,Logical Reasoning,Blood Relations,Easy,B,34,27,0.735
+T07-Q075,7,75,0,Logical Reasoning,Syllogism,Medium,C,64,53,0.577
+T07-Q076,7,76,0,Logical Reasoning,Venn Diagrams,Medium,C,64,51,0.558
+T07-Q077,7,77,0,Logical Reasoning,Analogy,Easy,C,41,34,0.688
+T07-Q078,7,78,0,Logical Reasoning,Number Series,Medium,D,67,57,0.387
+T07-Q079,7,79,0,Logical Reasoning,Analogy,Easy,C,35,31,0.876
+T07-Q080,7,80,0,Logical Reasoning,Venn Diagrams,Medium,B,63,39,0.513
+T07-Q081,7,81,0,Logical Reasoning,Coding Decoding,Easy,C,33,23,0.769
+T07-Q082,7,82,0,Logical Reasoning,Syllogism,Easy,D,35,21,0.588
+T07-Q083,7,83,0,Logical Reasoning,Figure Pattern,Easy,C,41,25,0.733
+T07-Q084,7,84,0,Logical Reasoning,Blood Relations,Medium,B,68,57,0.379
+T07-Q085,7,85,0,Logical Reasoning,Coding Decoding,Hard,D,83,72,0.265
+T07-Q086,7,86,0,Logical Reasoning,Analogy,Medium,D,60,38,0.571
+T07-Q087,7,87,0,Logical Reasoning,Syllogism,Easy,A,35,27,0.617
+T07-Q088,7,88,0,Logical Reasoning,Figure Pattern,Hard,C,97,68,0.488
+T07-Q089,7,89,0,Logical Reasoning,Blood Relations,Hard,C,91,70,0.406
+T07-Q090,7,90,0,Logical Reasoning,Number Series,Easy,D,41,29,0.678
+T07-Q091,7,91,0,Mathematics,Statistics,Hard,D,152,127,0.416
+T07-Q092,7,92,0,Mathematics,Complex Numbers,Medium,D,109,88,0.408
+T07-Q093,7,93,0,Mathematics,Applications of Derivatives,Medium,A,108,91,0.534
+T07-Q094,7,94,0,Mathematics,Differentiation,Medium,B,105,69,0.538
+T07-Q095,7,95,0,Mathematics,Limits and Continuity,Medium,B,99,69,0.595
+T07-Q096,7,96,0,Mathematics,Straight Lines,Easy,C,54,36,0.682
+T07-Q097,7,97,0,Mathematics,Indefinite Integration,Medium,D,93,80,0.382
+T07-Q098,7,98,0,Mathematics,Permutations and Combinations,Hard,B,145,124,0.262
+T07-Q099,7,99,0,Mathematics,Conic Sections,Easy,C,65,54,0.749
+T07-Q100,7,100,0,Mathematics,Circles,Medium,D,101,71,0.562
+T07-Q101,7,101,0,Mathematics,Matrices and Determinants,Medium,B,101,67,0.523
+T07-Q102,7,102,0,Mathematics,Probability,Medium,D,107,87,0.323
+T07-Q103,7,103,0,Mathematics,3D Geometry,Easy,A,65,50,0.787
+T07-Q104,7,104,0,Mathematics,Binomial Theorem,Easy,C,66,43,0.722
+T07-Q105,7,105,0,Mathematics,Differential Equations,Hard,C,147,103,0.234
+T07-Q106,7,106,0,Mathematics,Vectors,Medium,B,99,79,0.453
+T07-Q107,7,107,0,Mathematics,Definite Integration,Hard,D,136,114,0.292
+T07-Q108,7,108,0,Mathematics,Quadratic Equations,Hard,D,157,130,0.294
+T07-Q109,7,109,0,Mathematics,Sequences and Series,Hard,B,160,143,0.377
+T07-Q110,7,110,0,Mathematics,Trigonometry,Hard,C,167,117,0.126
+T07-Q111,7,111,0,Mathematics,Complex Numbers,Hard,D,132,85,0.329
+T07-Q112,7,112,0,Mathematics,Indefinite Integration,Easy,A,57,39,0.683
+T07-Q113,7,113,0,Mathematics,Statistics,Hard,A,167,147,0.211
+T07-Q114,7,114,0,Mathematics,Probability,Easy,B,59,51,0.696
+T07-Q115,7,115,0,Mathematics,Straight Lines,Hard,C,166,117,0.334
+T07-Q116,7,116,0,Mathematics,Conic Sections,Easy,D,56,37,0.638
+T07-Q117,7,117,0,Mathematics,Applications of Derivatives,Easy,A,53,37,0.725
+T07-Q118,7,118,0,Mathematics,Permutations and Combinations,Medium,D,100,68,0.457
+T07-Q119,7,119,0,Mathematics,Circles,Medium,B,106,78,0.513
+T07-Q120,7,120,0,Mathematics,Differential Equations,Medium,C,92,70,0.57
+T07-Q121,7,121,0,Mathematics,Quadratic Equations,Easy,D,53,38,0.821
+T07-Q122,7,122,0,Mathematics,Matrices and Determinants,Easy,D,62,53,0.691
+T07-Q123,7,123,0,Mathematics,3D Geometry,Medium,B,109,89,0.527
+T07-Q124,7,124,0,Mathematics,Definite Integration,Hard,A,165,148,0.227
+T07-Q125,7,125,0,Mathematics,Sequences and Series,Hard,C,159,139,0.304
+T07-Q126,7,126,0,Mathematics,Vectors,Medium,B,97,72,0.508
+T07-Q127,7,127,0,Mathematics,Limits and Continuity,Medium,D,96,86,0.552
+T07-Q128,7,128,0,Mathematics,Binomial Theorem,Medium,A,108,72,0.497
+T07-Q129,7,129,0,Mathematics,Differentiation,Hard,C,136,87,0.341
+T07-Q130,7,130,0,Mathematics,Trigonometry,Medium,C,100,74,0.422
+T07-B01,7,131,1,Physics,Fluids,Medium,B,79,52,0.568
+T07-B02,7,132,1,Physics,SHM and Waves,Hard,D,135,89,0.08
+T07-B03,7,133,1,Physics,Ray Optics,Medium,C,70,51,0.39
+T07-B04,7,134,1,Chemistry,Chemical Kinetics,Medium,C,40,33,0.408
+T07-B05,7,135,1,Chemistry,Amines,Medium,D,47,33,0.425
+T07-B06,7,136,1,Chemistry,d and f Block,Medium,C,48,40,0.545
+T07-B07,7,137,1,Mathematics,Vectors,Medium,D,102,84,0.632
+T07-B08,7,138,1,Mathematics,Differentiation,Easy,D,66,48,0.755
+T07-B09,7,139,1,Mathematics,Probability,Medium,D,107,75,0.516
+T07-B10,7,140,1,Logical Reasoning,Syllogism,Medium,C,55,38,0.369
+T07-B11,7,141,1,Logical Reasoning,Figure Pattern,Medium,B,55,45,0.612
+T07-B12,7,142,1,Logical Reasoning,Analogy,Medium,D,56,38,0.536
+T08-Q001,8,1,0,Physics,Current Electricity,Medium,A,88,56,0.549
+T08-Q002,8,2,0,Physics,Thermodynamics,Medium,D,78,59,0.479
+T08-Q003,8,3,0,Physics,Gravitation,Medium,A,88,71,0.537
+T08-Q004,8,4,0,Physics,Laws of Motion,Easy,B,45,27,0.797
+T08-Q005,8,5,0,Physics,Kinematics,Medium,C,85,71,0.538
+T08-Q006,8,6,0,Physics,Modern Physics,Medium,A,77,68,0.472
+T08-Q007,8,7,0,Physics,Semiconductors,Hard,A,138,104,0.243
+T08-Q008,8,8,0,Physics,Ray Optics,Hard,B,132,114,0.292
+T08-Q009,8,9,0,Physics,Magnetism,Hard,A,128,80,0.3
+T08-Q010,8,10,0,Physics,Wave Optics,Easy,D,41,35,0.731
+T08-Q011,8,11,0,Physics,SHM and Waves,Hard,D,119,101,0.287
+T08-Q012,8,12,0,Physics,Electrostatics,Medium,C,72,44,0.486
+T08-Q013,8,13,0,Physics,Rotational Motion,Hard,B,119,104,0.333
+T08-Q014,8,14,0,Physics,Work Power Energy,Hard,B,126,83,0.326
+T08-Q015,8,15,0,Physics,EMI and AC,Easy,A,43,37,0.732
+T08-Q016,8,16,0,Physics,Fluids,Easy,A,40,33,0.553
+T08-Q017,8,17,0,Physics,Modern Physics,Medium,B,81,68,0.48
+T08-Q018,8,18,0,Physics,Work Power Energy,Medium,B,85,54,0.37
+T08-Q019,8,19,0,Physics,Fluids,Medium,A,76,55,0.387
+T08-Q020,8,20,0,Physics,Kinematics,Medium,D,78,65,0.404
+T08-Q021,8,21,0,Physics,Magnetism,Medium,D,76,66,0.462
+T08-Q022,8,22,0,Physics,Current Electricity,Hard,A,128,85,0.28
+T08-Q023,8,23,0,Physics,SHM and Waves,Hard,B,117,99,0.352
+T08-Q024,8,24,0,Physics,Electrostatics,Hard,A,115,71,0.389
+T08-Q025,8,25,0,Physics,EMI and AC,Medium,C,84,61,0.398
+T08-Q026,8,26,0,Physics,Gravitation,Hard,D,123,88,0.169
+T08-Q027,8,27,0,Physics,Rotational Motion,Hard,A,137,86,0.204
+T08-Q028,8,28,0,Physics,Wave Optics,Medium,C,80,68,0.485
+T08-Q029,8,29,0,Physics,Thermodynamics,Easy,B,50,36,0.769
+T08-Q030,8,30,0,Physics,Laws of Motion,Medium,C,75,51,0.463
+T08-Q031,8,31,0,Chemistry,Alcohols and Ethers,Medium,C,45,34,0.406
+T08-Q032,8,32,0,Chemistry,Thermochemistry,Medium,D,46,35,0.641
+T08-Q033,8,33,0,Chemistry,Solutions,Hard,B,66,49,0.259
+T08-Q034,8,34,0,Chemistry,Periodic Table,Medium,A,42,30,0.378
+T08-Q035,8,35,0,Chemistry,Electrochemistry,Easy,B,24,20,0.738
+T08-Q036,8,36,0,Chemistry,Carbonyl Compounds,Hard,D,79,64,0.185
+T08-Q037,8,37,0,Chemistry,p Block,Easy,B,23,15,0.66
+T08-Q038,8,38,0,Chemistry,Coordination Compounds,Easy,D,27,19,0.755
+T08-Q039,8,39,0,Chemistry,GOC,Medium,C,45,37,0.535
+T08-Q040,8,40,0,Chemistry,Atomic Structure,Easy,A,24,19,0.622
+T08-Q041,8,41,0,Chemistry,Chemical Kinetics,Easy,C,26,17,0.874
+T08-Q042,8,42,0,Chemistry,Mole Concept,Hard,A,77,61,0.219
+T08-Q043,8,43,0,Chemistry,Amines,Hard,B,66,53,0.344
+T08-Q044,8,44,0,Chemistry,Equilibrium,Medium,D,48,35,0.495
+T08-Q045,8,45,0,Chemistry,Biomolecules,Easy,A,27,18,0.813
+T08-Q046,8,46,0,Chemistry,Chemical Bonding,Easy,D,27,17,0.79
+T08-Q047,8,47,0,Chemistry,Hydrocarbons,Easy,B,26,19,0.586
+T08-Q048,8,48,0,Chemistry,d and f Block,Medium,C,50,36,0.481
+T08-Q049,8,49,0,Chemistry,d and f Block,Hard,D,83,71,0.299
+T08-Q050,8,50,0,Chemistry,Biomolecules,Hard,D,82,64,0.26
+T08-Q051,8,51,0,Chemistry,Periodic Table,Medium,C,46,33,0.458
+T08-Q052,8,52,0,Chemistry,Coordination Compounds,Easy,D,23,14,0.715
+T08-Q053,8,53,0,Chemistry,Electrochemistry,Medium,C,40,28,0.472
+T08-Q054,8,54,0,Chemistry,Equilibrium,Hard,C,83,56,0.344
+T08-Q055,8,55,0,Chemistry,Thermochemistry,Medium,A,46,29,0.501
+T08-Q056,8,56,0,Chemistry,GOC,Medium,B,42,37,0.598
+T08-Q057,8,57,0,Chemistry,Amines,Easy,D,23,19,0.701
+T08-Q058,8,58,0,Chemistry,Atomic Structure,Medium,C,40,27,0.302
+T08-Q059,8,59,0,Chemistry,Mole Concept,Medium,A,45,30,0.513
+T08-Q060,8,60,0,Chemistry,Chemical Bonding,Medium,C,41,32,0.57
+T08-Q061,8,61,0,English,Para Jumbles,Medium,C,28,17,0.487
+T08-Q062,8,62,0,English,Fill in the Blanks,Easy,C,17,14,0.592
+T08-Q063,8,63,0,English,Sentence Correction,Medium,D,25,19,0.593
+T08-Q064,8,64,0,English,Reading Comprehension,Easy,C,16,12,0.823
+T08-Q065,8,65,0,English,Synonyms and Antonyms,Medium,B,24,18,0.609
+T08-Q066,8,66,0,English,Sentence Correction,Easy,C,18,11,0.877
+T08-Q067,8,67,0,English,Reading Comprehension,Medium,B,27,20,0.553
+T08-Q068,8,68,0,English,Para Jumbles,Medium,D,25,17,0.521
+T08-Q069,8,69,0,English,Synonyms and Antonyms,Medium,B,27,18,0.479
+T08-Q070,8,70,0,English,Fill in the Blanks,Hard,A,41,27,0.291
+T08-Q071,8,71,0,Logical Reasoning,Figure Pattern,Hard,C,85,68,0.329
+T08-Q072,8,72,0,Logical Reasoning,Number Series,Medium,C,61,50,0.48
+T08-Q073,8,73,0,Logical Reasoning,Analogy,Easy,D,39,30,0.879
+T08-Q074,8,74,0,Logical Reasoning,Venn Diagrams,Hard,C,96,83,0.297
+T08-Q075,8,75,0,Logical Reasoning,Blood Relations,Medium,B,62,41,0.56
+T08-Q076,8,76,0,Logical Reasoning,Syllogism,Hard,C,101,81,0.398
+T08-Q077,8,77,0,Logical Reasoning,Coding Decoding,Medium,B,55,37,0.327
+T08-Q078,8,78,0,Logical Reasoning,Venn Diagrams,Medium,A,68,50,0.372
+T08-Q079,8,79,0,Logical Reasoning,Coding Decoding,Medium,C,63,45,0.455
+T08-Q080,8,80,0,Logical Reasoning,Syllogism,Medium,D,60,46,0.563
+T08-Q081,8,81,0,Logical Reasoning,Number Series,Medium,A,65,50,0.59
+T08-Q082,8,82,0,Logical Reasoning,Analogy,Easy,B,37,28,0.8
+T08-Q083,8,83,0,Logical Reasoning,Figure Pattern,Hard,D,98,62,0.29
+T08-Q084,8,84,0,Logical Reasoning,Blood Relations,Hard,B,90,80,0.389
+T08-Q085,8,85,0,Logical Reasoning,Blood Relations,Medium,B,56,39,0.29
+T08-Q086,8,86,0,Logical Reasoning,Analogy,Medium,D,67,46,0.581
+T08-Q087,8,87,0,Logical Reasoning,Venn Diagrams,Medium,B,67,43,0.477
+T08-Q088,8,88,0,Logical Reasoning,Syllogism,Medium,B,68,43,0.48
+T08-Q089,8,89,0,Logical Reasoning,Figure Pattern,Easy,C,33,27,0.664
+T08-Q090,8,90,0,Logical Reasoning,Number Series,Medium,D,54,36,0.569
+T08-Q091,8,91,0,Mathematics,Quadratic Equations,Hard,A,153,120,0.275
+T08-Q092,8,92,0,Mathematics,Trigonometry,Easy,C,55,35,0.673
+T08-Q093,8,93,0,Mathematics,Limits and Continuity,Easy,A,66,54,0.658
+T08-Q094,8,94,0,Mathematics,Statistics,Medium,C,100,75,0.461
+T08-Q095,8,95,0,Mathematics,Indefinite Integration,Hard,C,135,95,0.27
+T08-Q096,8,96,0,Mathematics,Matrices and Determinants,Medium,C,96,80,0.662
+T08-Q097,8,97,0,Mathematics,Differentiation,Medium,B,110,86,0.533
+T08-Q098,8,98,0,Mathematics,Complex Numbers,Hard,D,142,97,0.308
+T08-Q099,8,99,0,Mathematics,Sequences and Series,Easy,A,53,36,0.811
+T08-Q100,8,100,0,Mathematics,Definite Integration,Hard,A,167,123,0.291
+T08-Q101,8,101,0,Mathematics,Straight Lines,Medium,B,91,69,0.612
+T08-Q102,8,102,0,Mathematics,Conic Sections,Hard,B,140,104,0.233
+T08-Q103,8,103,0,Mathematics,3D Geometry,Medium,A,107,89,0.543
+T08-Q104,8,104,0,Mathematics,Differential Equations,Hard,C,150,109,0.352
+T08-Q105,8,105,0,Mathematics,Probability,Easy,B,57,35,0.709
+T08-Q106,8,106,0,Mathematics,Permutations and Combinations,Medium,C,92,68,0.537
+T08-Q107,8,107,0,Mathematics,Circles,Medium,C,94,66,0.558
+T08-Q108,8,108,0,Mathematics,Applications of Derivatives,Hard,A,167,116,0.376
+T08-Q109,8,109,0,Mathematics,Vectors,Medium,B,92,76,0.56
+T08-Q110,8,110,0,Mathematics,Binomial Theorem,Medium,D,98,67,0.467
+T08-Q111,8,111,0,Mathematics,3D Geometry,Medium,C,91,62,0.593
+T08-Q112,8,112,0,Mathematics,Differentiation,Hard,A,159,104,0.436
+T08-Q113,8,113,0,Mathematics,Definite Integration,Medium,A,95,84,0.501
+T08-Q114,8,114,0,Mathematics,Probability,Hard,B,155,116,0.233
+T08-Q115,8,115,0,Mathematics,Sequences and Series,Medium,B,92,59,0.506
+T08-Q116,8,116,0,Mathematics,Statistics,Medium,C,96,82,0.441
+T08-Q117,8,117,0,Mathematics,Limits and Continuity,Medium,D,103,90,0.433
+T08-Q118,8,118,0,Mathematics,Trigonometry,Medium,B,99,79,0.441
+T08-Q119,8,119,0,Mathematics,Straight Lines,Medium,B,102,87,0.577
+T08-Q120,8,120,0,Mathematics,Quadratic Equations,Easy,A,61,54,0.728
+T08-Q121,8,121,0,Mathematics,Binomial Theorem,Medium,C,103,76,0.485
+T08-Q122,8,122,0,Mathematics,Applications of Derivatives,Hard,B,162,127,0.183
+T08-Q123,8,123,0,Mathematics,Indefinite Integration,Easy,A,56,46,0.665
+T08-Q124,8,124,0,Mathematics,Differential Equations,Easy,A,64,50,0.716
+T08-Q125,8,125,0,Mathematics,Complex Numbers,Medium,B,108,69,0.52
+T08-Q126,8,126,0,Mathematics,Permutations and Combinations,Medium,C,107,68,0.479
+T08-Q127,8,127,0,Mathematics,Conic Sections,Medium,B,95,68,0.47
+T08-Q128,8,128,0,Mathematics,Matrices and Determinants,Medium,B,109,83,0.434
+T08-Q129,8,129,0,Mathematics,Circles,Medium,D,103,68,0.572
+T08-Q130,8,130,0,Mathematics,Vectors,Hard,C,137,99,0.239
+T08-B01,8,131,1,Physics,SHM and Waves,Medium,D,79,61,0.403
+T08-B02,8,132,1,Physics,Gravitation,Easy,B,46,29,0.696
+T08-B03,8,133,1,Physics,Electrostatics,Medium,B,70,46,0.41
+T08-B04,8,134,1,Chemistry,Equilibrium,Medium,C,40,28,0.491
+T08-B05,8,135,1,Chemistry,Hydrocarbons,Medium,C,46,37,0.501
+T08-B06,8,136,1,Chemistry,Electrochemistry,Easy,D,24,16,0.649
+T08-B07,8,137,1,Mathematics,Sequences and Series,Medium,D,100,83,0.579
+T08-B08,8,138,1,Mathematics,Circles,Medium,D,89,62,0.588
+T08-B09,8,139,1,Mathematics,Indefinite Integration,Medium,C,92,78,0.485
+T08-B10,8,140,1,Logical Reasoning,Coding Decoding,Medium,D,63,48,0.575
+T08-B11,8,141,1,Logical Reasoning,Figure Pattern,Hard,C,96,60,0.171
+T08-B12,8,142,1,Logical Reasoning,Analogy,Medium,A,64,49,0.445
+T09-Q001,9,1,0,Physics,EMI and AC,Medium,C,87,71,0.575
+T09-Q002,9,2,0,Physics,Semiconductors,Medium,A,87,62,0.478
+T09-Q003,9,3,0,Physics,Laws of Motion,Hard,B,117,101,0.19
+T09-Q004,9,4,0,Physics,Work Power Energy,Medium,A,74,52,0.648
+T09-Q005,9,5,0,Physics,Kinematics,Medium,A,73,47,0.533
+T09-Q006,9,6,0,Physics,SHM and Waves,Hard,B,132,104,0.178
+T09-Q007,9,7,0,Physics,Fluids,Medium,C,75,61,0.459
+T09-Q008,9,8,0,Physics,Modern Physics,Medium,C,82,60,0.43
+T09-Q009,9,9,0,Physics,Ray Optics,Hard,D,112,78,0.137
+T09-Q010,9,10,0,Physics,Rotational Motion,Medium,D,76,66,0.511
+T09-Q011,9,11,0,Physics,Electrostatics,Easy,C,40,31,0.818
+T09-Q012,9,12,0,Physics,Wave Optics,Hard,B,113,91,0.258
+T09-Q013,9,13,0,Physics,Thermodynamics,Medium,C,84,65,0.421
+T09-Q014,9,14,0,Physics,Magnetism,Medium,D,84,71,0.511
+T09-Q015,9,15,0,Physics,Gravitation,Easy,A,47,33,0.77
+T09-Q016,9,16,0,Physics,Current Electricity,Easy,C,43,27,0.66
+T09-Q017,9,17,0,Physics,Fluids,Medium,D,83,57,0.507
+T09-Q018,9,18,0,Physics,Wave Optics,Medium,B,75,58,0.706
+T09-Q019,9,19,0,Physics,Rotational Motion,Medium,D,80,62,0.494
+T09-Q020,9,20,0,Physics,Modern Physics,Medium,A,74,58,0.507
+T09-Q021,9,21,0,Physics,EMI and AC,Hard,B,126,78,0.282
+T09-Q022,9,22,0,Physics,Current Electricity,Easy,A,43,29,0.812
+T09-Q023,9,23,0,Physics,Kinematics,Medium,B,84,56,0.4
+T09-Q024,9,24,0,Physics,Gravitation,Hard,A,134,90,0.376
+T09-Q025,9,25,0,Physics,Semiconductors,Medium,D,87,72,0.541
+T09-Q026,9,26,0,Physics,Work Power Energy,Medium,A,79,50,0.522
+T09-Q027,9,27,0,Physics,Laws of Motion,Easy,B,40,25,0.48
+T09-Q028,9,28,0,Physics,Ray Optics,Easy,B,45,37,0.684
+T09-Q029,9,29,0,Physics,SHM and Waves,Medium,B,87,61,0.51
+T09-Q030,9,30,0,Physics,Electrostatics,Medium,B,85,59,0.387
+T09-Q031,9,31,0,Chemistry,Periodic Table,Hard,B,79,60,0.395
+T09-Q032,9,32,0,Chemistry,d and f Block,Hard,C,76,63,0.226
+T09-Q033,9,33,0,Chemistry,Chemical Bonding,Hard,C,76,56,0.235
+T09-Q034,9,34,0,Chemistry,Carbonyl Compounds,Medium,D,42,28,0.612
+T09-Q035,9,35,0,Chemistry,Thermochemistry,Easy,A,25,21,0.609
+T09-Q036,9,36,0,Chemistry,Atomic Structure,Medium,A,40,28,0.651
+T09-Q037,9,37,0,Chemistry,Electrochemistry,Medium,B,42,32,0.552
+T09-Q038,9,38,0,Chemistry,Chemical Kinetics,Hard,B,68,48,0.219
+T09-Q039,9,39,0,Chemistry,Hydrocarbons,Easy,D,24,18,0.567
+T09-Q040,9,40,0,Chemistry,GOC,Medium,D,42,35,0.427
+T09-Q041,9,41,0,Chemistry,Solutions,Medium,D,47,38,0.503
+T09-Q042,9,42,0,Chemistry,p Block,Medium,A,49,40,0.486
+T09-Q043,9,43,0,Chemistry,Mole Concept,Easy,C,25,15,0.74
+T09-Q044,9,44,0,Chemistry,Biomolecules,Medium,B,41,30,0.522
+T09-Q045,9,45,0,Chemistry,Amines,Easy,A,24,18,0.81
+T09-Q046,9,46,0,Chemistry,Equilibrium,Medium,A,46,28,0.434
+T09-Q047,9,47,0,Chemistry,Alcohols and Ethers,Hard,C,73,45,0.286
+T09-Q048,9,48,0,Chemistry,Coordination Compounds,Easy,C,26,18,0.602
+T09-Q049,9,49,0,Chemistry,p Block,Hard,B,73,62,0.319
+T09-Q050,9,50,0,Chemistry,Alcohols and Ethers,Hard,D,77,59,0.347
+T09-Q051,9,51,0,Chemistry,Carbonyl Compounds,Hard,B,68,60,0.248
+T09-Q052,9,52,0,Chemistry,Mole Concept,Hard,C,68,59,0.283
+T09-Q053,9,53,0,Chemistry,Chemical Kinetics,Medium,A,49,32,0.614
+T09-Q054,9,54,0,Chemistry,Electrochemistry,Hard,A,78,51,0.269
+T09-Q055,9,55,0,Chemistry,Chemical Bonding,Medium,B,46,32,0.56
+T09-Q056,9,56,0,Chemistry,Equilibrium,Medium,C,42,37,0.599
+T09-Q057,9,57,0,Chemistry,Solutions,Easy,C,24,19,0.626
+T09-Q058,9,58,0,Chemistry,Thermochemistry,Easy,C,25,18,0.743
+T09-Q059,9,59,0,Chemistry,Amines,Medium,A,45,34,0.496
+T09-Q060,9,60,0,Chemistry,Periodic Table,Easy,B,23,15,0.621
+T09-Q061,9,61,0,English,Para Jumbles,Easy,A,17,12,0.804
+T09-Q062,9,62,0,English,Sentence Correction,Easy,D,17,12,0.755
+T09-Q063,9,63,0,English,Reading Comprehension,Easy,A,19,14,0.59
+T09-Q064,9,64,0,English,Synonyms and Antonyms,Medium,D,28,22,0.406
+T09-Q065,9,65,0,English,Fill in the Blanks,Easy,A,18,13,0.626
+T09-Q066,9,66,0,English,Synonyms and Antonyms,Medium,C,26,21,0.393
+T09-Q067,9,67,0,English,Fill in the Blanks,Medium,D,24,16,0.36
+T09-Q068,9,68,0,English,Reading Comprehension,Medium,B,28,25,0.595
+T09-Q069,9,69,0,English,Sentence Correction,Easy,C,17,12,0.779
+T09-Q070,9,70,0,English,Para Jumbles,Medium,B,25,17,0.503
+T09-Q071,9,71,0,Logical Reasoning,Syllogism,Easy,D,38,27,0.68
+T09-Q072,9,72,0,Logical Reasoning,Analogy,Medium,B,57,43,0.421
+T09-Q073,9,73,0,Logical Reasoning,Coding Decoding,Easy,D,33,27,0.812
+T09-Q074,9,74,0,Logical Reasoning,Venn Diagrams,Medium,B,59,47,0.626
+T09-Q075,9,75,0,Logical Reasoning,Figure Pattern,Easy,B,36,24,0.662
+T09-Q076,9,76,0,Logical Reasoning,Blood Relations,Medium,A,65,43,0.515
+T09-Q077,9,77,0,Logical Reasoning,Number Series,Medium,C,69,61,0.582
+T09-Q078,9,78,0,Logical Reasoning,Figure Pattern,Medium,A,56,35,0.397
+T09-Q079,9,79,0,Logical Reasoning,Syllogism,Medium,B,63,52,0.488
+T09-Q080,9,80,0,Logical Reasoning,Coding Decoding,Medium,C,61,49,0.453
+T09-Q081,9,81,0,Logical Reasoning,Number Series,Medium,B,63,44,0.403
+T09-Q082,9,82,0,Logical Reasoning,Venn Diagrams,Hard,C,97,67,0.257
+T09-Q083,9,83,0,Logical Reasoning,Blood Relations,Easy,D,35,30,0.648
+T09-Q084,9,84,0,Logical Reasoning,Analogy,Easy,A,40,28,0.803
+T09-Q085,9,85,0,Logical Reasoning,Figure Pattern,Medium,C,69,46,0.598
+T09-Q086,9,86,0,Logical Reasoning,Number Series,Hard,B,94,83,0.29
+T09-Q087,9,87,0,Logical Reasoning,Syllogism,Medium,B,59,43,0.531
+T09-Q088,9,88,0,Logical Reasoning,Venn Diagrams,Easy,C,36,24,0.794
+T09-Q089,9,89,0,Logical Reasoning,Blood Relations,Hard,C,95,73,0.139
+T09-Q090,9,90,0,Logical Reasoning,Analogy,Medium,D,67,42,0.588
+T09-Q091,9,91,0,Mathematics,Conic Sections,Hard,B,156,127,0.408
+T09-Q092,9,92,0,Mathematics,Definite Integration,Medium,D,90,79,0.543
+T09-Q093,9,93,0,Mathematics,Statistics,Hard,B,153,105,0.263
+T09-Q094,9,94,0,Mathematics,Sequences and Series,Medium,D,90,58,0.486
+T09-Q095,9,95,0,Mathematics,Matrices and Determinants,Medium,D,89,71,0.514
+T09-Q096,9,96,0,Mathematics,Probability,Easy,A,56,47,0.828
+T09-Q097,9,97,0,Mathematics,Permutations and Combinations,Medium,C,110,75,0.493
+T09-Q098,9,98,0,Mathematics,Binomial Theorem,Hard,A,152,117,0.252
+T09-Q099,9,99,0,Mathematics,Quadratic Equations,Medium,B,95,67,0.522
+T09-Q100,9,100,0,Mathematics,Trigonometry,Medium,B,100,83,0.596
+T09-Q101,9,101,0,Mathematics,3D Geometry,Hard,D,159,106,0.35
+T09-Q102,9,102,0,Mathematics,Complex Numbers,Medium,A,106,71,0.503
+T09-Q103,9,103,0,Mathematics,Indefinite Integration,Easy,D,52,44,0.613
+T09-Q104,9,104,0,Mathematics,Limits and Continuity,Medium,C,110,95,0.542
+T09-Q105,9,105,0,Mathematics,Circles,Medium,D,97,71,0.563
+T09-Q106,9,106,0,Mathematics,Straight Lines,Easy,C,57,42,0.601
+T09-Q107,9,107,0,Mathematics,Differential Equations,Hard,C,165,144,0.426
+T09-Q108,9,108,0,Mathematics,Applications of Derivatives,Medium,B,96,75,0.564
+T09-Q109,9,109,0,Mathematics,Differentiation,Medium,C,89,76,0.518
+T09-Q110,9,110,0,Mathematics,Vectors,Easy,D,57,49,0.701
+T09-Q111,9,111,0,Mathematics,Differentiation,Easy,D,62,55,0.618
+T09-Q112,9,112,0,Mathematics,Trigonometry,Medium,B,103,82,0.414
+T09-Q113,9,113,0,Mathematics,Conic Sections,Medium,D,92,61,0.4
+T09-Q114,9,114,0,Mathematics,Sequences and Series,Hard,A,150,99,0.192
+T09-Q115,9,115,0,Mathematics,Vectors,Easy,D,63,39,0.652
+T09-Q116,9,116,0,Mathematics,Limits and Continuity,Easy,B,62,46,0.896
+T09-Q117,9,117,0,Mathematics,Indefinite Integration,Hard,A,155,120,0.41
+T09-Q118,9,118,0,Mathematics,Straight Lines,Medium,A,108,79,0.409
+T09-Q119,9,119,0,Mathematics,Matrices and Determinants,Easy,A,60,41,0.74
+T09-Q120,9,120,0,Mathematics,Binomial Theorem,Hard,C,146,113,0.29
+T09-Q121,9,121,0,Mathematics,3D Geometry,Easy,A,53,35,0.878
+T09-Q122,9,122,0,Mathematics,Complex Numbers,Hard,A,148,108,0.429
+T09-Q123,9,123,0,Mathematics,Applications of Derivatives,Medium,C,103,77,0.55
+T09-Q124,9,124,0,Mathematics,Definite Integration,Hard,C,152,135,0.281
+T09-Q125,9,125,0,Mathematics,Quadratic Equations,Medium,D,102,65,0.331
+T09-Q126,9,126,0,Mathematics,Permutations and Combinations,Medium,D,89,63,0.431
+T09-Q127,9,127,0,Mathematics,Probability,Medium,A,106,71,0.53
+T09-Q128,9,128,0,Mathematics,Differential Equations,Hard,A,165,117,0.341
+T09-Q129,9,129,0,Mathematics,Circles,Hard,B,167,123,0.353
+T09-Q130,9,130,0,Mathematics,Statistics,Easy,A,53,45,0.795
+T09-B01,9,131,1,Physics,Rotational Motion,Medium,A,75,52,0.508
+T09-B02,9,132,1,Physics,Modern Physics,Medium,B,73,50,0.5
+T09-B03,9,133,1,Physics,Magnetism,Easy,B,46,30,0.607
+T09-B04,9,134,1,Chemistry,Coordination Compounds,Hard,B,71,53,0.274
+T09-B05,9,135,1,Chemistry,Equilibrium,Hard,A,68,58,0.263
+T09-B06,9,136,1,Chemistry,Mole Concept,Medium,A,48,38,0.565
+T09-B07,9,137,1,Mathematics,Circles,Medium,B,96,77,0.538
+T09-B08,9,138,1,Mathematics,Statistics,Medium,C,90,63,0.357
+T09-B09,9,139,1,Mathematics,Trigonometry,Medium,D,98,83,0.645
+T09-B10,9,140,1,Logical Reasoning,Number Series,Medium,C,64,49,0.663
+T09-B11,9,141,1,Logical Reasoning,Blood Relations,Medium,D,64,46,0.477
+T09-B12,9,142,1,Logical Reasoning,Coding Decoding,Medium,B,65,47,0.592
+T10-Q001,10,1,0,Physics,Laws of Motion,Medium,B,82,68,0.473
+T10-Q002,10,2,0,Physics,Kinematics,Easy,B,42,30,0.727
+T10-Q003,10,3,0,Physics,Magnetism,Medium,B,80,61,0.471
+T10-Q004,10,4,0,Physics,Wave Optics,Medium,A,78,68,0.625
+T10-Q005,10,5,0,Physics,Work Power Energy,Medium,D,88,78,0.411
+T10-Q006,10,6,0,Physics,SHM and Waves,Medium,B,84,71,0.491
+T10-Q007,10,7,0,Physics,Gravitation,Medium,D,83,55,0.451
+T10-Q008,10,8,0,Physics,Electrostatics,Hard,D,115,83,0.33
+T10-Q009,10,9,0,Physics,Ray Optics,Medium,A,89,77,0.597
+T10-Q010,10,10,0,Physics,Thermodynamics,Hard,D,123,92,0.24
+T10-Q011,10,11,0,Physics,Fluids,Medium,B,70,56,0.533
+T10-Q012,10,12,0,Physics,Rotational Motion,Medium,C,89,70,0.374
+T10-Q013,10,13,0,Physics,Modern Physics,Medium,B,84,61,0.531
+T10-Q014,10,14,0,Physics,EMI and AC,Easy,C,48,37,0.675
+T10-Q015,10,15,0,Physics,Current Electricity,Easy,A,47,39,0.72
+T10-Q016,10,16,0,Physics,Semiconductors,Easy,C,48,30,0.684
+T10-Q017,10,17,0,Physics,Semiconductors,Medium,A,73,64,0.604
+T10-Q018,10,18,0,Physics,Current Electricity,Medium,A,73,51,0.502
+T10-Q019,10,19,0,Physics,Electrostatics,Easy,B,47,29,0.67
+T10-Q020,10,20,0,Physics,Laws of Motion,Easy,C,40,30,0.769
+T10-Q021,10,21,0,Physics,Ray Optics,Easy,A,42,26,0.654
+T10-Q022,10,22,0,Physics,Rotational Motion,Medium,C,81,59,0.451
+T10-Q023,10,23,0,Physics,Gravitation,Easy,B,42,36,0.537
+T10-Q024,10,24,0,Physics,Wave Optics,Hard,C,126,98,0.295
+T10-Q025,10,25,0,Physics,EMI and AC,Easy,C,44,32,0.545
+T10-Q026,10,26,0,Physics,Work Power Energy,Easy,B,45,32,0.569
+T10-Q027,10,27,0,Physics,Modern Physics,Medium,D,84,71,0.534
+T10-Q028,10,28,0,Physics,Magnetism,Medium,A,80,64,0.457
+T10-Q029,10,29,0,Physics,Kinematics,Medium,D,75,55,0.398
+T10-Q030,10,30,0,Physics,Thermodynamics,Medium,B,71,57,0.532
+T10-Q031,10,31,0,Chemistry,Chemical Kinetics,Medium,A,46,39,0.506
+T10-Q032,10,32,0,Chemistry,p Block,Medium,B,46,34,0.505
+T10-Q033,10,33,0,Chemistry,GOC,Easy,A,24,15,0.702
+T10-Q034,10,34,0,Chemistry,Biomolecules,Easy,D,25,19,0.701
+T10-Q035,10,35,0,Chemistry,d and f Block,Hard,D,69,49,0.199
+T10-Q036,10,36,0,Chemistry,Electrochemistry,Easy,A,22,16,0.745
+T10-Q037,10,37,0,Chemistry,Atomic Structure,Medium,A,47,39,0.473
+T10-Q038,10,38,0,Chemistry,Carbonyl Compounds,Medium,A,49,30,0.397
+T10-Q039,10,39,0,Chemistry,Equilibrium,Easy,D,27,23,0.683
+T10-Q040,10,40,0,Chemistry,Amines,Medium,A,47,38,0.53
+T10-Q041,10,41,0,Chemistry,Hydrocarbons,Hard,D,70,52,0.24
+T10-Q042,10,42,0,Chemistry,Coordination Compounds,Medium,D,45,27,0.456
+T10-Q043,10,43,0,Chemistry,Periodic Table,Hard,D,76,67,0.319
+T10-Q044,10,44,0,Chemistry,Thermochemistry,Easy,C,26,17,0.762
+T10-Q045,10,45,0,Chemistry,Solutions,Medium,A,46,31,0.498
+T10-Q046,10,46,0,Chemistry,Alcohols and Ethers,Easy,C,24,18,0.56
+T10-Q047,10,47,0,Chemistry,Mole Concept,Hard,D,67,53,0.146
+T10-Q048,10,48,0,Chemistry,Chemical Bonding,Medium,B,46,30,0.434
+T10-Q049,10,49,0,Chemistry,Equilibrium,Medium,B,42,37,0.451
+T10-Q050,10,50,0,Chemistry,Electrochemistry,Medium,B,45,31,0.447
+T10-Q051,10,51,0,Chemistry,Amines,Easy,A,26,18,0.737
+T10-Q052,10,52,0,Chemistry,Solutions,Medium,B,47,37,0.545
+T10-Q053,10,53,0,Chemistry,Carbonyl Compounds,Medium,D,49,33,0.565
+T10-Q054,10,54,0,Chemistry,Mole Concept,Hard,B,75,65,0.263
+T10-Q055,10,55,0,Chemistry,d and f Block,Hard,B,66,53,0.169
+T10-Q056,10,56,0,Chemistry,Coordination Compounds,Easy,B,26,22,0.83
+T10-Q057,10,57,0,Chemistry,Thermochemistry,Medium,A,49,40,0.527
+T10-Q058,10,58,0,Chemistry,Chemical Bonding,Easy,D,25,18,0.648
+T10-Q059,10,59,0,Chemistry,Hydrocarbons,Medium,B,40,29,0.327
+T10-Q060,10,60,0,Chemistry,Biomolecules,Medium,C,47,39,0.628
+T10-Q061,10,61,0,English,Reading Comprehension,Easy,B,19,16,0.757
+T10-Q062,10,62,0,English,Sentence Correction,Easy,D,17,10,0.687
+T10-Q063,10,63,0,English,Fill in the Blanks,Easy,B,17,14,0.628
+T10-Q064,10,64,0,English,Para Jumbles,Hard,A,43,28,0.264
+T10-Q065,10,65,0,English,Synonyms and Antonyms,Hard,C,44,31,0.271
+T10-Q066,10,66,0,English,Para Jumbles,Hard,B,38,28,0.184
+T10-Q067,10,67,0,English,Synonyms and Antonyms,Easy,A,16,10,0.663
+T10-Q068,10,68,0,English,Sentence Correction,Hard,B,46,37,0.371
+T10-Q069,10,69,0,English,Reading Comprehension,Easy,B,17,13,0.815
+T10-Q070,10,70,0,English,Fill in the Blanks,Medium,D,29,25,0.525
+T10-Q071,10,71,0,Logical Reasoning,Coding Decoding,Hard,D,104,81,0.384
+T10-Q072,10,72,0,Logical Reasoning,Analogy,Easy,A,37,31,0.717
+T10-Q073,10,73,0,Logical Reasoning,Venn Diagrams,Medium,B,56,38,0.533
+T10-Q074,10,74,0,Logical Reasoning,Blood Relations,Easy,D,34,29,0.701
+T10-Q075,10,75,0,Logical Reasoning,Figure Pattern,Hard,A,97,68,0.18
+T10-Q076,10,76,0,Logical Reasoning,Number Series,Hard,D,92,59,0.309
+T10-Q077,10,77,0,Logical Reasoning,Syllogism,Hard,B,92,80,0.238
+T10-Q078,10,78,0,Logical Reasoning,Venn Diagrams,Easy,D,39,24,0.828
+T10-Q079,10,79,0,Logical Reasoning,Coding Decoding,Hard,C,90,58,0.211
+T10-Q080,10,80,0,Logical Reasoning,Syllogism,Hard,B,84,53,0.287
+T10-Q081,10,81,0,Logical Reasoning,Number Series,Easy,A,39,33,0.774
+T10-Q082,10,82,0,Logical Reasoning,Blood Relations,Medium,A,56,45,0.511
+T10-Q083,10,83,0,Logical Reasoning,Analogy,Easy,C,33,27,0.578
+T10-Q084,10,84,0,Logical Reasoning,Figure Pattern,Easy,B,41,30,0.772
+T10-Q085,10,85,0,Logical Reasoning,Venn Diagrams,Medium,A,61,54,0.545
+T10-Q086,10,86,0,Logical Reasoning,Syllogism,Medium,C,66,57,0.413
+T10-Q087,10,87,0,Logical Reasoning,Coding Decoding,Medium,B,58,44,0.403
+T10-Q088,10,88,0,Logical Reasoning,Analogy,Medium,C,68,58,0.483
+T10-Q089,10,89,0,Logical Reasoning,Blood Relations,Medium,D,65,43,0.599
+T10-Q090,10,90,0,Logical Reasoning,Figure Pattern,Easy,B,41,36,0.746
+T10-Q091,10,91,0,Mathematics,Statistics,Medium,C,88,56,0.466
+T10-Q092,10,92,0,Mathematics,Probability,Medium,C,92,69,0.478
+T10-Q093,10,93,0,Mathematics,Straight Lines,Hard,A,160,107,0.227
+T10-Q094,10,94,0,Mathematics,Differentiation,Easy,D,60,50,0.846
+T10-Q095,10,95,0,Mathematics,Conic Sections,Medium,B,96,79,0.63
+T10-Q096,10,96,0,Mathematics,Applications of Derivatives,Easy,D,54,43,0.76
+T10-Q097,10,97,0,Mathematics,Sequences and Series,Hard,C,149,100,0.192
+T10-Q098,10,98,0,Mathematics,Binomial Theorem,Medium,B,104,76,0.452
+T10-Q099,10,99,0,Mathematics,Vectors,Medium,A,92,81,0.546
+T10-Q100,10,100,0,Mathematics,3D Geometry,Hard,A,140,124,0.273
+T10-Q101,10,101,0,Mathematics,Differential Equations,Hard,C,151,98,0.312
+T10-Q102,10,102,0,Mathematics,Complex Numbers,Hard,D,151,122,0.338
+T10-Q103,10,103,0,Mathematics,Indefinite Integration,Medium,B,91,60,0.435
+T10-Q104,10,104,0,Mathematics,Definite Integration,Hard,D,147,102,0.285
+T10-Q105,10,105,0,Mathematics,Limits and Continuity,Hard,C,154,123,0.375
+T10-Q106,10,106,0,Mathematics,Circles,Easy,A,53,42,0.77
+T10-Q107,10,107,0,Mathematics,Quadratic Equations,Medium,B,89,56,0.555
+T10-Q108,10,108,0,Mathematics,Trigonometry,Medium,B,93,80,0.588
+T10-Q109,10,109,0,Mathematics,Matrices and Determinants,Medium,D,110,88,0.476
+T10-Q110,10,110,0,Mathematics,Permutations and Combinations,Hard,C,136,102,0.296
+T10-Q111,10,111,0,Mathematics,Matrices and Determinants,Medium,A,104,75,0.455
+T10-Q112,10,112,0,Mathematics,Statistics,Medium,B,99,71,0.482
+T10-Q113,10,113,0,Mathematics,Circles,Medium,B,104,68,0.631
+T10-Q114,10,114,0,Mathematics,Sequences and Series,Medium,D,104,68,0.385
+T10-Q115,10,115,0,Mathematics,Probability,Medium,C,99,76,0.439
+T10-Q116,10,116,0,Mathematics,Conic Sections,Easy,D,62,44,0.933
+T10-Q117,10,117,0,Mathematics,Complex Numbers,Medium,B,100,81,0.681
+T10-Q118,10,118,0,Mathematics,Quadratic Equations,Medium,D,103,91,0.556
+T10-Q119,10,119,0,Mathematics,Definite Integration,Hard,C,159,101,0.273
+T10-Q120,10,120,0,Mathematics,Differential Equations,Medium,D,103,75,0.494
+T10-Q121,10,121,0,Mathematics,Indefinite Integration,Medium,D,100,83,0.62
+T10-Q122,10,122,0,Mathematics,Permutations and Combinations,Medium,D,110,94,0.541
+T10-Q123,10,123,0,Mathematics,Differentiation,Medium,D,97,65,0.618
+T10-Q124,10,124,0,Mathematics,Trigonometry,Medium,A,102,64,0.665
+T10-Q125,10,125,0,Mathematics,Binomial Theorem,Hard,B,166,119,0.357
+T10-Q126,10,126,0,Mathematics,Straight Lines,Hard,A,160,136,0.094
+T10-Q127,10,127,0,Mathematics,Vectors,Hard,D,139,99,0.218
+T10-Q128,10,128,0,Mathematics,3D Geometry,Medium,C,100,73,0.422
+T10-Q129,10,129,0,Mathematics,Limits and Continuity,Medium,C,88,75,0.552
+T10-Q130,10,130,0,Mathematics,Applications of Derivatives,Easy,B,53,35,0.719
+T10-B01,10,131,1,Physics,Work Power Energy,Medium,A,86,64,0.54
+T10-B02,10,132,1,Physics,Fluids,Hard,B,122,81,0.442
+T10-B03,10,133,1,Physics,Thermodynamics,Hard,C,117,77,0.271
+T10-B04,10,134,1,Chemistry,d and f Block,Hard,C,70,61,0.397
+T10-B05,10,135,1,Chemistry,Chemical Kinetics,Medium,D,39,29,0.523
+T10-B06,10,136,1,Chemistry,Chemical Bonding,Medium,A,46,34,0.405
+T10-B07,10,137,1,Mathematics,Complex Numbers,Medium,B,93,72,0.596
+T10-B08,10,138,1,Mathematics,Vectors,Easy,A,56,46,0.748
+T10-B09,10,139,1,Mathematics,3D Geometry,Hard,D,137,121,0.374
+T10-B10,10,140,1,Logical Reasoning,Blood Relations,Medium,A,61,44,0.525
+T10-B11,10,141,1,Logical Reasoning,Number Series,Easy,A,41,28,0.715
+T10-B12,10,142,1,Logical Reasoning,Syllogism,Medium,D,65,41,0.527

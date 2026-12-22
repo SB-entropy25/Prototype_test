@@ -1,0 +1,19 @@
+platform,feature,where_in_this_db,source_url,note
+Quizrr,Time per question,"responses.total_sec, visits",https://quizrr.in/bitsat-test-series,"From a student testimonial; the 15-page report needs JavaScript, so its sections were not checked"
+Quizrr,12 bonus questions in exam flow,"events BONUS_UNLOCK, questions.is_bonus",https://quizrr.in/bitsat-test-series,
+Quizrr,Fix mistakes / revision notebook,responses.mistake_type,https://quizrr.in/bitsat-test-series,
+eSaral,Time vs allotted time (shown only),"questions.ideal_sec, responses.time_vs_ideal",https://www.esaral.com/jee-test-series-ai-powered-mock-test-analysis/,
+eSaral,Speed vs topper,questions.topper_avg_sec,https://www.esaral.com/jee-test-series-ai-powered-mock-test-analysis/,
+eSaral,Silly vs conceptual mistakes,responses.mistake_type,https://www.esaral.com/jee-test-series-ai-powered-mock-test-analysis/,
+eSaral,Subject and chapter accuracy,"v_section_summary, v_chapter_summary",https://www.esaral.com/jee-test-series-ai-powered-mock-test-analysis/,
+eSaral,Trend over recent tests,attempt_summary,https://www.esaral.com/jee-test-series-ai-powered-mock-test-analysis/,
+Aakash,Quick answers that may be guesses,"responses.guess_score, suspected_guess",https://www.aakash.ac.in/aakash-cbt/help/test-feedback-analysis,Aakash leaves guess vs confident open; here the student confirms
+Aakash,Perfect / wasted / overtime attempts,responses.time_bucket,https://www.aakash.ac.in/aakash-cbt/help/test-feedback-analysis,
+Aakash,First look time and accuracy,"attempt_summary.first_look_sec, first_look_accuracy",https://www.aakash.ac.in/aakash-cbt/help/test-feedback-analysis,
+Aakash,Time on questions never attempted,attempt_summary.dead_time_sec,https://www.aakash.ac.in/aakash-cbt/help/test-feedback-analysis,
+Canvas Classes,Revise / practise / retry plan after each test,"insights, responses.mistake_type",https://www.canvasclasses.in/,
+Canvas Classes,Silly-mistake alerts,responses.mistake_type,https://www.canvasclasses.in/,
+Allen,Strengths and weaknesses report,v_chapter_summary,https://allen.in/jee/online-test-series-1,
+Motion,Repeated mistakes,v_chapter_summary across attempts,https://motion.ac.in/examinfo/motion-test-series-for-jee-neet-online-preparation/,
+Motion,Accuracy and time per question,responses,https://motion.ac.in/examinfo/motion-test-series-for-jee-neet-online-preparation/,
+SATHEE (IIT Kanpur),"Section, difficulty and topic-wise time vs topper","time_blocks, questions.topper_avg_sec",https://sathee.iitk.ac.in/time-management-analysis/,

@@ -1,0 +1,1421 @@
+question_id,subsection,qtype,calc_heavy
+T01-Q001,Mechanics,Mechanics numericals,0
+T01-Q002,Mechanics,Mechanics numericals,1
+T01-Q003,Electricity & Magnetism,Field & potential,0
+T01-Q004,Heat & Waves,Graph-based,1
+T01-Q005,Mechanics,Mechanics numericals,1
+T01-Q006,Optics & Modern,Formula-direct,0
+T01-Q007,Optics & Modern,Optics diagrams,1
+T01-Q008,Optics & Modern,Optics diagrams,0
+T01-Q009,Optics & Modern,Formula-direct,0
+T01-Q010,Mechanics,Rolling & torque,1
+T01-Q011,Mechanics,Mechanics numericals,1
+T01-Q012,Heat & Waves,Graph-based,0
+T01-Q013,Mechanics,Mechanics numericals,1
+T01-Q014,Electricity & Magnetism,Circuit problems,1
+T01-Q015,Electricity & Magnetism,Circuit problems,1
+T01-Q016,Electricity & Magnetism,Field & force,0
+T01-Q017,Mechanics,Mechanics numericals,1
+T01-Q018,Mechanics,Rolling & torque,1
+T01-Q019,Mechanics,Mechanics numericals,1
+T01-Q020,Electricity & Magnetism,Field & potential,0
+T01-Q021,Electricity & Magnetism,Circuit problems,1
+T01-Q022,Optics & Modern,Optics diagrams,1
+T01-Q023,Mechanics,Mechanics numericals,0
+T01-Q024,Electricity & Magnetism,Field & force,1
+T01-Q025,Heat & Waves,Graph-based,0
+T01-Q026,Mechanics,Mechanics numericals,1
+T01-Q027,Optics & Modern,Optics diagrams,0
+T01-Q028,Optics & Modern,Formula-direct,0
+T01-Q029,Optics & Modern,Formula-direct,0
+T01-Q030,Heat & Waves,Graph-based,1
+T01-Q031,Physical (PC),PC numericals,1
+T01-Q032,Inorganic (IOC),Trends & order,1
+T01-Q033,Organic (OC),NCERT fact recall,1
+T01-Q034,Organic (OC),Named reactions,0
+T01-Q035,Inorganic (IOC),Hybridisation & shape,0
+T01-Q036,Organic (OC),Stability & acidity order,0
+T01-Q037,Physical (PC),PC numericals,1
+T01-Q038,Physical (PC),PC numericals,1
+T01-Q039,Inorganic (IOC),NCERT fact recall,0
+T01-Q040,Inorganic (IOC),Isomerism & CFT,1
+T01-Q041,Organic (OC),Reagent → product,0
+T01-Q042,Physical (PC),PC numericals,1
+T01-Q043,Inorganic (IOC),NCERT fact recall,0
+T01-Q044,Physical (PC),PC numericals,1
+T01-Q045,Organic (OC),Named reactions,0
+T01-Q046,Physical (PC),PC numericals,1
+T01-Q047,Organic (OC),Reagent → product,0
+T01-Q048,Physical (PC),PC numericals,1
+T01-Q049,Physical (PC),PC numericals,1
+T01-Q050,Physical (PC),PC numericals,1
+T01-Q051,Physical (PC),PC numericals,1
+T01-Q052,Physical (PC),PC numericals,0
+T01-Q053,Organic (OC),Named reactions,0
+T01-Q054,Physical (PC),PC numericals,1
+T01-Q055,Inorganic (IOC),Isomerism & CFT,0
+T01-Q056,Organic (OC),Named reactions,0
+T01-Q057,Inorganic (IOC),NCERT fact recall,1
+T01-Q058,Inorganic (IOC),NCERT fact recall,0
+T01-Q059,Physical (PC),PC numericals,1
+T01-Q060,Organic (OC),NCERT fact recall,0
+T01-Q061,English,Grammar & usage,0
+T01-Q062,English,Reading comprehension,0
+T01-Q063,English,Grammar & usage,0
+T01-Q064,English,Vocabulary,0
+T01-Q065,English,Grammar & usage,0
+T01-Q066,English,Grammar & usage,0
+T01-Q067,English,Grammar & usage,0
+T01-Q068,English,Reading comprehension,0
+T01-Q069,English,Vocabulary,0
+T01-Q070,English,Grammar & usage,0
+T01-Q071,Logical Reasoning,Figure series,0
+T01-Q072,Logical Reasoning,Series & coding,0
+T01-Q073,Logical Reasoning,Series & coding,0
+T01-Q074,Logical Reasoning,Verbal logic,0
+T01-Q075,Logical Reasoning,Verbal logic,0
+T01-Q076,Logical Reasoning,Verbal logic,0
+T01-Q077,Logical Reasoning,Series & coding,0
+T01-Q078,Logical Reasoning,Verbal logic,0
+T01-Q079,Logical Reasoning,Verbal logic,0
+T01-Q080,Logical Reasoning,Figure series,0
+T01-Q081,Logical Reasoning,Series & coding,0
+T01-Q082,Logical Reasoning,Series & coding,0
+T01-Q083,Logical Reasoning,Verbal logic,0
+T01-Q084,Logical Reasoning,Series & coding,0
+T01-Q085,Logical Reasoning,Figure series,0
+T01-Q086,Logical Reasoning,Verbal logic,0
+T01-Q087,Logical Reasoning,Verbal logic,0
+T01-Q088,Logical Reasoning,Verbal logic,1
+T01-Q089,Logical Reasoning,Series & coding,0
+T01-Q090,Logical Reasoning,Series & coding,0
+T01-Q091,Coordinate & 3D,Conics & circles,1
+T01-Q092,Algebra,Counting & probability,0
+T01-Q093,Algebra,Formula-direct maths,0
+T01-Q094,Algebra,Formula-direct maths,1
+T01-Q095,Coordinate & 3D,Conics & circles,0
+T01-Q096,Algebra,Formula-direct maths,0
+T01-Q097,Coordinate & 3D,Formula-direct maths,0
+T01-Q098,Algebra,Counting & probability,1
+T01-Q099,Algebra,Matrices,1
+T01-Q100,Calculus,Formula-direct maths,1
+T01-Q101,Calculus,Formula-direct maths,1
+T01-Q102,Calculus,Integration,1
+T01-Q103,Algebra,Formula-direct maths,0
+T01-Q104,Coordinate & 3D,Vectors & 3D,1
+T01-Q105,Calculus,Formula-direct maths,0
+T01-Q106,Calculus,Formula-direct maths,1
+T01-Q107,Calculus,Integration,1
+T01-Q108,Trig & Stats,Formula-direct maths,0
+T01-Q109,Trig & Stats,Formula-direct maths,0
+T01-Q110,Coordinate & 3D,Vectors & 3D,1
+T01-Q111,Calculus,Integration,1
+T01-Q112,Algebra,Formula-direct maths,0
+T01-Q113,Trig & Stats,Formula-direct maths,1
+T01-Q114,Calculus,Integration,1
+T01-Q115,Coordinate & 3D,Vectors & 3D,0
+T01-Q116,Algebra,Counting & probability,0
+T01-Q117,Algebra,Counting & probability,1
+T01-Q118,Coordinate & 3D,Conics & circles,1
+T01-Q119,Algebra,Formula-direct maths,0
+T01-Q120,Algebra,Formula-direct maths,0
+T01-Q121,Calculus,Formula-direct maths,0
+T01-Q122,Coordinate & 3D,Formula-direct maths,0
+T01-Q123,Trig & Stats,Formula-direct maths,0
+T01-Q124,Calculus,Formula-direct maths,0
+T01-Q125,Calculus,Formula-direct maths,1
+T01-Q126,Calculus,Formula-direct maths,1
+T01-Q127,Coordinate & 3D,Conics & circles,1
+T01-Q128,Algebra,Matrices,1
+T01-Q129,Algebra,Formula-direct maths,0
+T01-Q130,Coordinate & 3D,Vectors & 3D,1
+T01-B01,Optics & Modern,Optics diagrams,1
+T01-B02,Mechanics,Mechanics numericals,1
+T01-B03,Electricity & Magnetism,AC & induction,1
+T01-B04,Physical (PC),PC numericals,0
+T01-B05,Physical (PC),PC numericals,1
+T01-B06,Physical (PC),PC numericals,1
+T01-B07,Coordinate & 3D,Vectors & 3D,1
+T01-B08,Coordinate & 3D,Conics & circles,1
+T01-B09,Coordinate & 3D,Formula-direct maths,1
+T01-B10,Logical Reasoning,Series & coding,0
+T01-B11,Logical Reasoning,Series & coding,0
+T01-B12,Logical Reasoning,Verbal logic,0
+T02-Q001,Electricity & Magnetism,Circuit problems,1
+T02-Q002,Mechanics,Mechanics numericals,0
+T02-Q003,Mechanics,Mechanics numericals,0
+T02-Q004,Optics & Modern,Optics diagrams,1
+T02-Q005,Mechanics,Mechanics numericals,1
+T02-Q006,Electricity & Magnetism,Field & potential,0
+T02-Q007,Electricity & Magnetism,Circuit problems,1
+T02-Q008,Electricity & Magnetism,Field & force,1
+T02-Q009,Heat & Waves,Graph-based,1
+T02-Q010,Mechanics,Mechanics numericals,0
+T02-Q011,Optics & Modern,Optics diagrams,1
+T02-Q012,Heat & Waves,Graph-based,0
+T02-Q013,Optics & Modern,Formula-direct,1
+T02-Q014,Mechanics,Mechanics numericals,1
+T02-Q015,Optics & Modern,Formula-direct,0
+T02-Q016,Mechanics,Rolling & torque,1
+T02-Q017,Optics & Modern,Formula-direct,0
+T02-Q018,Electricity & Magnetism,Field & potential,1
+T02-Q019,Mechanics,Mechanics numericals,0
+T02-Q020,Mechanics,Mechanics numericals,0
+T02-Q021,Mechanics,Mechanics numericals,1
+T02-Q022,Mechanics,Mechanics numericals,0
+T02-Q023,Heat & Waves,Graph-based,1
+T02-Q024,Optics & Modern,Formula-direct,0
+T02-Q025,Electricity & Magnetism,Field & force,1
+T02-Q026,Electricity & Magnetism,Circuit problems,1
+T02-Q027,Heat & Waves,Graph-based,1
+T02-Q028,Optics & Modern,Optics diagrams,0
+T02-Q029,Optics & Modern,Optics diagrams,1
+T02-Q030,Electricity & Magnetism,Circuit problems,1
+T02-Q031,Physical (PC),PC numericals,0
+T02-Q032,Organic (OC),Reagent → product,0
+T02-Q033,Physical (PC),PC numericals,1
+T02-Q034,Inorganic (IOC),NCERT fact recall,0
+T02-Q035,Physical (PC),PC numericals,1
+T02-Q036,Inorganic (IOC),Hybridisation & shape,0
+T02-Q037,Organic (OC),Named reactions,1
+T02-Q038,Physical (PC),PC numericals,1
+T02-Q039,Inorganic (IOC),NCERT fact recall,0
+T02-Q040,Organic (OC),Stability & acidity order,0
+T02-Q041,Organic (OC),NCERT fact recall,0
+T02-Q042,Inorganic (IOC),Trends & order,0
+T02-Q043,Physical (PC),PC numericals,1
+T02-Q044,Physical (PC),PC numericals,1
+T02-Q045,Inorganic (IOC),Isomerism & CFT,0
+T02-Q046,Organic (OC),Named reactions,0
+T02-Q047,Organic (OC),Named reactions,0
+T02-Q048,Physical (PC),PC numericals,1
+T02-Q049,Organic (OC),NCERT fact recall,0
+T02-Q050,Inorganic (IOC),NCERT fact recall,1
+T02-Q051,Physical (PC),PC numericals,1
+T02-Q052,Organic (OC),Reagent → product,0
+T02-Q053,Organic (OC),Named reactions,0
+T02-Q054,Inorganic (IOC),Trends & order,0
+T02-Q055,Inorganic (IOC),Isomerism & CFT,0
+T02-Q056,Physical (PC),PC numericals,1
+T02-Q057,Physical (PC),PC numericals,1
+T02-Q058,Organic (OC),Stability & acidity order,0
+T02-Q059,Physical (PC),PC numericals,1
+T02-Q060,Inorganic (IOC),NCERT fact recall,0
+T02-Q061,English,Grammar & usage,0
+T02-Q062,English,Grammar & usage,0
+T02-Q063,English,Grammar & usage,0
+T02-Q064,English,Reading comprehension,0
+T02-Q065,English,Vocabulary,0
+T02-Q066,English,Reading comprehension,0
+T02-Q067,English,Vocabulary,0
+T02-Q068,English,Grammar & usage,0
+T02-Q069,English,Grammar & usage,0
+T02-Q070,English,Grammar & usage,0
+T02-Q071,Logical Reasoning,Verbal logic,0
+T02-Q072,Logical Reasoning,Series & coding,0
+T02-Q073,Logical Reasoning,Series & coding,1
+T02-Q074,Logical Reasoning,Figure series,0
+T02-Q075,Logical Reasoning,Series & coding,0
+T02-Q076,Logical Reasoning,Verbal logic,0
+T02-Q077,Logical Reasoning,Verbal logic,0
+T02-Q078,Logical Reasoning,Series & coding,0
+T02-Q079,Logical Reasoning,Series & coding,0
+T02-Q080,Logical Reasoning,Verbal logic,0
+T02-Q081,Logical Reasoning,Series & coding,0
+T02-Q082,Logical Reasoning,Verbal logic,0
+T02-Q083,Logical Reasoning,Figure series,0
+T02-Q084,Logical Reasoning,Verbal logic,1
+T02-Q085,Logical Reasoning,Verbal logic,0
+T02-Q086,Logical Reasoning,Series & coding,0
+T02-Q087,Logical Reasoning,Verbal logic,0
+T02-Q088,Logical Reasoning,Series & coding,1
+T02-Q089,Logical Reasoning,Verbal logic,0
+T02-Q090,Logical Reasoning,Series & coding,0
+T02-Q091,Algebra,Formula-direct maths,0
+T02-Q092,Algebra,Counting & probability,0
+T02-Q093,Algebra,Matrices,1
+T02-Q094,Algebra,Formula-direct maths,1
+T02-Q095,Coordinate & 3D,Vectors & 3D,1
+T02-Q096,Coordinate & 3D,Formula-direct maths,1
+T02-Q097,Calculus,Formula-direct maths,0
+T02-Q098,Calculus,Formula-direct maths,1
+T02-Q099,Calculus,Integration,1
+T02-Q100,Algebra,Formula-direct maths,1
+T02-Q101,Calculus,Integration,1
+T02-Q102,Coordinate & 3D,Conics & circles,1
+T02-Q103,Coordinate & 3D,Vectors & 3D,1
+T02-Q104,Coordinate & 3D,Conics & circles,0
+T02-Q105,Calculus,Formula-direct maths,0
+T02-Q106,Algebra,Formula-direct maths,1
+T02-Q107,Algebra,Counting & probability,0
+T02-Q108,Trig & Stats,Formula-direct maths,1
+T02-Q109,Trig & Stats,Formula-direct maths,1
+T02-Q110,Calculus,Formula-direct maths,1
+T02-Q111,Algebra,Formula-direct maths,0
+T02-Q112,Calculus,Formula-direct maths,1
+T02-Q113,Algebra,Matrices,1
+T02-Q114,Calculus,Integration,1
+T02-Q115,Calculus,Formula-direct maths,0
+T02-Q116,Coordinate & 3D,Vectors & 3D,1
+T02-Q117,Coordinate & 3D,Conics & circles,1
+T02-Q118,Calculus,Formula-direct maths,1
+T02-Q119,Trig & Stats,Formula-direct maths,1
+T02-Q120,Trig & Stats,Formula-direct maths,1
+T02-Q121,Algebra,Counting & probability,1
+T02-Q122,Calculus,Formula-direct maths,0
+T02-Q123,Algebra,Formula-direct maths,1
+T02-Q124,Calculus,Integration,0
+T02-Q125,Algebra,Formula-direct maths,1
+T02-Q126,Algebra,Counting & probability,0
+T02-Q127,Coordinate & 3D,Conics & circles,0
+T02-Q128,Coordinate & 3D,Vectors & 3D,1
+T02-Q129,Coordinate & 3D,Formula-direct maths,1
+T02-Q130,Algebra,Formula-direct maths,1
+T02-B01,Electricity & Magnetism,Field & potential,1
+T02-B02,Optics & Modern,Formula-direct,0
+T02-B03,Mechanics,Mechanics numericals,1
+T02-B04,Organic (OC),Named reactions,0
+T02-B05,Organic (OC),Named reactions,0
+T02-B06,Organic (OC),NCERT fact recall,0
+T02-B07,Trig & Stats,Formula-direct maths,0
+T02-B08,Algebra,Formula-direct maths,0
+T02-B09,Algebra,Matrices,1
+T02-B10,Logical Reasoning,Series & coding,0
+T02-B11,Logical Reasoning,Verbal logic,0
+T02-B12,Logical Reasoning,Verbal logic,0
+T03-Q001,Optics & Modern,Optics diagrams,1
+T03-Q002,Electricity & Magnetism,Circuit problems,1
+T03-Q003,Mechanics,Mechanics numericals,1
+T03-Q004,Heat & Waves,Graph-based,1
+T03-Q005,Mechanics,Mechanics numericals,0
+T03-Q006,Mechanics,Rolling & torque,1
+T03-Q007,Electricity & Magnetism,Circuit problems,1
+T03-Q008,Optics & Modern,Optics diagrams,0
+T03-Q009,Electricity & Magnetism,Field & force,1
+T03-Q010,Optics & Modern,Formula-direct,0
+T03-Q011,Heat & Waves,Graph-based,1
+T03-Q012,Optics & Modern,Formula-direct,1
+T03-Q013,Electricity & Magnetism,Field & potential,1
+T03-Q014,Mechanics,Mechanics numericals,1
+T03-Q015,Mechanics,Mechanics numericals,0
+T03-Q016,Mechanics,Mechanics numericals,1
+T03-Q017,Optics & Modern,Formula-direct,0
+T03-Q018,Mechanics,Mechanics numericals,0
+T03-Q019,Heat & Waves,Graph-based,0
+T03-Q020,Electricity & Magnetism,Circuit problems,0
+T03-Q021,Mechanics,Mechanics numericals,0
+T03-Q022,Optics & Modern,Optics diagrams,0
+T03-Q023,Mechanics,Mechanics numericals,0
+T03-Q024,Mechanics,Rolling & torque,1
+T03-Q025,Electricity & Magnetism,Field & force,1
+T03-Q026,Mechanics,Mechanics numericals,0
+T03-Q027,Electricity & Magnetism,Field & potential,1
+T03-Q028,Mechanics,Mechanics numericals,1
+T03-Q029,Electricity & Magnetism,Circuit problems,1
+T03-Q030,Optics & Modern,Optics diagrams,0
+T03-Q031,Inorganic (IOC),NCERT fact recall,0
+T03-Q032,Organic (OC),Named reactions,0
+T03-Q033,Organic (OC),Reagent → product,0
+T03-Q034,Physical (PC),PC numericals,1
+T03-Q035,Organic (OC),NCERT fact recall,0
+T03-Q036,Inorganic (IOC),Trends & order,0
+T03-Q037,Organic (OC),Named reactions,0
+T03-Q038,Organic (OC),Reagent → product,0
+T03-Q039,Inorganic (IOC),Hybridisation & shape,0
+T03-Q040,Physical (PC),PC numericals,1
+T03-Q041,Organic (OC),Stability & acidity order,0
+T03-Q042,Physical (PC),PC numericals,1
+T03-Q043,Inorganic (IOC),NCERT fact recall,0
+T03-Q044,Inorganic (IOC),Isomerism & CFT,0
+T03-Q045,Physical (PC),PC numericals,1
+T03-Q046,Physical (PC),PC numericals,1
+T03-Q047,Physical (PC),PC numericals,1
+T03-Q048,Physical (PC),PC numericals,1
+T03-Q049,Organic (OC),Reagent → product,0
+T03-Q050,Inorganic (IOC),Hybridisation & shape,0
+T03-Q051,Physical (PC),PC numericals,1
+T03-Q052,Organic (OC),NCERT fact recall,0
+T03-Q053,Inorganic (IOC),NCERT fact recall,0
+T03-Q054,Organic (OC),Stability & acidity order,0
+T03-Q055,Organic (OC),Named reactions,0
+T03-Q056,Physical (PC),PC numericals,1
+T03-Q057,Inorganic (IOC),Isomerism & CFT,0
+T03-Q058,Physical (PC),PC numericals,0
+T03-Q059,Inorganic (IOC),NCERT fact recall,0
+T03-Q060,Physical (PC),PC numericals,1
+T03-Q061,English,Grammar & usage,0
+T03-Q062,English,Vocabulary,0
+T03-Q063,English,Grammar & usage,0
+T03-Q064,English,Reading comprehension,0
+T03-Q065,English,Grammar & usage,0
+T03-Q066,English,Grammar & usage,0
+T03-Q067,English,Grammar & usage,0
+T03-Q068,English,Vocabulary,0
+T03-Q069,English,Grammar & usage,0
+T03-Q070,English,Reading comprehension,0
+T03-Q071,Logical Reasoning,Series & coding,0
+T03-Q072,Logical Reasoning,Verbal logic,0
+T03-Q073,Logical Reasoning,Figure series,0
+T03-Q074,Logical Reasoning,Series & coding,0
+T03-Q075,Logical Reasoning,Series & coding,0
+T03-Q076,Logical Reasoning,Verbal logic,0
+T03-Q077,Logical Reasoning,Verbal logic,0
+T03-Q078,Logical Reasoning,Series & coding,0
+T03-Q079,Logical Reasoning,Series & coding,0
+T03-Q080,Logical Reasoning,Series & coding,0
+T03-Q081,Logical Reasoning,Verbal logic,0
+T03-Q082,Logical Reasoning,Figure series,0
+T03-Q083,Logical Reasoning,Verbal logic,0
+T03-Q084,Logical Reasoning,Verbal logic,0
+T03-Q085,Logical Reasoning,Series & coding,0
+T03-Q086,Logical Reasoning,Verbal logic,0
+T03-Q087,Logical Reasoning,Verbal logic,0
+T03-Q088,Logical Reasoning,Series & coding,0
+T03-Q089,Logical Reasoning,Figure series,0
+T03-Q090,Logical Reasoning,Verbal logic,0
+T03-Q091,Calculus,Formula-direct maths,1
+T03-Q092,Coordinate & 3D,Conics & circles,0
+T03-Q093,Coordinate & 3D,Conics & circles,1
+T03-Q094,Algebra,Counting & probability,0
+T03-Q095,Trig & Stats,Formula-direct maths,1
+T03-Q096,Calculus,Formula-direct maths,1
+T03-Q097,Algebra,Formula-direct maths,0
+T03-Q098,Algebra,Formula-direct maths,0
+T03-Q099,Coordinate & 3D,Vectors & 3D,0
+T03-Q100,Coordinate & 3D,Vectors & 3D,1
+T03-Q101,Trig & Stats,Formula-direct maths,1
+T03-Q102,Algebra,Formula-direct maths,0
+T03-Q103,Calculus,Integration,1
+T03-Q104,Algebra,Counting & probability,1
+T03-Q105,Calculus,Formula-direct maths,1
+T03-Q106,Calculus,Integration,1
+T03-Q107,Algebra,Matrices,0
+T03-Q108,Coordinate & 3D,Formula-direct maths,0
+T03-Q109,Algebra,Formula-direct maths,1
+T03-Q110,Calculus,Formula-direct maths,1
+T03-Q111,Algebra,Formula-direct maths,0
+T03-Q112,Trig & Stats,Formula-direct maths,0
+T03-Q113,Calculus,Formula-direct maths,0
+T03-Q114,Algebra,Formula-direct maths,0
+T03-Q115,Calculus,Integration,0
+T03-Q116,Algebra,Formula-direct maths,1
+T03-Q117,Coordinate & 3D,Formula-direct maths,1
+T03-Q118,Algebra,Counting & probability,0
+T03-Q119,Calculus,Formula-direct maths,1
+T03-Q120,Calculus,Formula-direct maths,0
+T03-Q121,Coordinate & 3D,Conics & circles,0
+T03-Q122,Coordinate & 3D,Vectors & 3D,1
+T03-Q123,Coordinate & 3D,Conics & circles,0
+T03-Q124,Algebra,Counting & probability,0
+T03-Q125,Algebra,Formula-direct maths,1
+T03-Q126,Calculus,Integration,1
+T03-Q127,Coordinate & 3D,Vectors & 3D,1
+T03-Q128,Calculus,Formula-direct maths,0
+T03-Q129,Trig & Stats,Formula-direct maths,1
+T03-Q130,Algebra,Matrices,0
+T03-B01,Optics & Modern,Formula-direct,0
+T03-B02,Heat & Waves,Graph-based,1
+T03-B03,Mechanics,Mechanics numericals,0
+T03-B04,Organic (OC),Named reactions,0
+T03-B05,Inorganic (IOC),NCERT fact recall,1
+T03-B06,Physical (PC),PC numericals,1
+T03-B07,Algebra,Counting & probability,0
+T03-B08,Trig & Stats,Formula-direct maths,1
+T03-B09,Calculus,Formula-direct maths,1
+T03-B10,Logical Reasoning,Verbal logic,0
+T03-B11,Logical Reasoning,Figure series,1
+T03-B12,Logical Reasoning,Series & coding,0
+T04-Q001,Electricity & Magnetism,Circuit problems,0
+T04-Q002,Optics & Modern,Formula-direct,1
+T04-Q003,Mechanics,Mechanics numericals,1
+T04-Q004,Electricity & Magnetism,Field & potential,0
+T04-Q005,Mechanics,Mechanics numericals,0
+T04-Q006,Electricity & Magnetism,Circuit problems,0
+T04-Q007,Electricity & Magnetism,Field & force,0
+T04-Q008,Mechanics,Mechanics numericals,0
+T04-Q009,Optics & Modern,Optics diagrams,1
+T04-Q010,Optics & Modern,Formula-direct,0
+T04-Q011,Mechanics,Mechanics numericals,1
+T04-Q012,Mechanics,Rolling & torque,1
+T04-Q013,Heat & Waves,Graph-based,1
+T04-Q014,Heat & Waves,Graph-based,1
+T04-Q015,Mechanics,Mechanics numericals,1
+T04-Q016,Optics & Modern,Optics diagrams,1
+T04-Q017,Electricity & Magnetism,Field & force,1
+T04-Q018,Mechanics,Mechanics numericals,1
+T04-Q019,Optics & Modern,Optics diagrams,1
+T04-Q020,Heat & Waves,Graph-based,1
+T04-Q021,Mechanics,Mechanics numericals,1
+T04-Q022,Mechanics,Mechanics numericals,1
+T04-Q023,Mechanics,Mechanics numericals,1
+T04-Q024,Electricity & Magnetism,Field & potential,1
+T04-Q025,Optics & Modern,Formula-direct,0
+T04-Q026,Heat & Waves,Graph-based,1
+T04-Q027,Electricity & Magnetism,Circuit problems,1
+T04-Q028,Mechanics,Rolling & torque,1
+T04-Q029,Optics & Modern,Optics diagrams,1
+T04-Q030,Mechanics,Mechanics numericals,0
+T04-Q031,Physical (PC),PC numericals,1
+T04-Q032,Physical (PC),PC numericals,1
+T04-Q033,Organic (OC),Stability & acidity order,0
+T04-Q034,Physical (PC),PC numericals,1
+T04-Q035,Organic (OC),Reagent → product,0
+T04-Q036,Organic (OC),NCERT fact recall,0
+T04-Q037,Physical (PC),PC numericals,0
+T04-Q038,Organic (OC),Named reactions,0
+T04-Q039,Inorganic (IOC),Trends & order,0
+T04-Q040,Physical (PC),PC numericals,0
+T04-Q041,Organic (OC),Named reactions,0
+T04-Q042,Physical (PC),PC numericals,1
+T04-Q043,Inorganic (IOC),Isomerism & CFT,1
+T04-Q044,Inorganic (IOC),Hybridisation & shape,0
+T04-Q045,Organic (OC),Named reactions,0
+T04-Q046,Inorganic (IOC),NCERT fact recall,0
+T04-Q047,Physical (PC),PC numericals,1
+T04-Q048,Inorganic (IOC),NCERT fact recall,0
+T04-Q049,Physical (PC),PC numericals,1
+T04-Q050,Organic (OC),Named reactions,0
+T04-Q051,Inorganic (IOC),NCERT fact recall,0
+T04-Q052,Inorganic (IOC),Isomerism & CFT,0
+T04-Q053,Organic (OC),Named reactions,0
+T04-Q054,Physical (PC),PC numericals,1
+T04-Q055,Physical (PC),PC numericals,0
+T04-Q056,Inorganic (IOC),Trends & order,0
+T04-Q057,Inorganic (IOC),NCERT fact recall,0
+T04-Q058,Physical (PC),PC numericals,1
+T04-Q059,Organic (OC),NCERT fact recall,1
+T04-Q060,Organic (OC),Reagent → product,0
+T04-Q061,English,Grammar & usage,0
+T04-Q062,English,Vocabulary,0
+T04-Q063,English,Grammar & usage,0
+T04-Q064,English,Reading comprehension,0
+T04-Q065,English,Grammar & usage,0
+T04-Q066,English,Grammar & usage,0
+T04-Q067,English,Grammar & usage,0
+T04-Q068,English,Grammar & usage,0
+T04-Q069,English,Reading comprehension,0
+T04-Q070,English,Vocabulary,0
+T04-Q071,Logical Reasoning,Verbal logic,0
+T04-Q072,Logical Reasoning,Series & coding,0
+T04-Q073,Logical Reasoning,Verbal logic,0
+T04-Q074,Logical Reasoning,Verbal logic,1
+T04-Q075,Logical Reasoning,Figure series,1
+T04-Q076,Logical Reasoning,Series & coding,0
+T04-Q077,Logical Reasoning,Series & coding,0
+T04-Q078,Logical Reasoning,Verbal logic,0
+T04-Q079,Logical Reasoning,Verbal logic,0
+T04-Q080,Logical Reasoning,Verbal logic,0
+T04-Q081,Logical Reasoning,Series & coding,0
+T04-Q082,Logical Reasoning,Series & coding,0
+T04-Q083,Logical Reasoning,Series & coding,0
+T04-Q084,Logical Reasoning,Figure series,0
+T04-Q085,Logical Reasoning,Series & coding,0
+T04-Q086,Logical Reasoning,Series & coding,0
+T04-Q087,Logical Reasoning,Verbal logic,0
+T04-Q088,Logical Reasoning,Verbal logic,0
+T04-Q089,Logical Reasoning,Figure series,0
+T04-Q090,Logical Reasoning,Verbal logic,0
+T04-Q091,Coordinate & 3D,Formula-direct maths,1
+T04-Q092,Calculus,Formula-direct maths,1
+T04-Q093,Trig & Stats,Formula-direct maths,1
+T04-Q094,Calculus,Integration,1
+T04-Q095,Calculus,Integration,1
+T04-Q096,Calculus,Formula-direct maths,1
+T04-Q097,Algebra,Counting & probability,0
+T04-Q098,Trig & Stats,Formula-direct maths,1
+T04-Q099,Coordinate & 3D,Conics & circles,0
+T04-Q100,Algebra,Formula-direct maths,1
+T04-Q101,Calculus,Formula-direct maths,1
+T04-Q102,Coordinate & 3D,Vectors & 3D,1
+T04-Q103,Coordinate & 3D,Conics & circles,0
+T04-Q104,Algebra,Formula-direct maths,1
+T04-Q105,Coordinate & 3D,Vectors & 3D,1
+T04-Q106,Algebra,Counting & probability,1
+T04-Q107,Algebra,Formula-direct maths,0
+T04-Q108,Algebra,Matrices,1
+T04-Q109,Algebra,Formula-direct maths,1
+T04-Q110,Calculus,Formula-direct maths,1
+T04-Q111,Calculus,Formula-direct maths,0
+T04-Q112,Coordinate & 3D,Vectors & 3D,1
+T04-Q113,Algebra,Formula-direct maths,1
+T04-Q114,Coordinate & 3D,Conics & circles,0
+T04-Q115,Calculus,Integration,1
+T04-Q116,Coordinate & 3D,Vectors & 3D,1
+T04-Q117,Algebra,Formula-direct maths,1
+T04-Q118,Trig & Stats,Formula-direct maths,0
+T04-Q119,Calculus,Integration,0
+T04-Q120,Algebra,Formula-direct maths,1
+T04-Q121,Algebra,Matrices,1
+T04-Q122,Coordinate & 3D,Formula-direct maths,1
+T04-Q123,Calculus,Formula-direct maths,1
+T04-Q124,Algebra,Counting & probability,0
+T04-Q125,Calculus,Formula-direct maths,1
+T04-Q126,Coordinate & 3D,Conics & circles,1
+T04-Q127,Algebra,Formula-direct maths,0
+T04-Q128,Algebra,Counting & probability,0
+T04-Q129,Trig & Stats,Formula-direct maths,0
+T04-Q130,Calculus,Formula-direct maths,0
+T04-B01,Optics & Modern,Formula-direct,0
+T04-B02,Mechanics,Rolling & torque,1
+T04-B03,Mechanics,Mechanics numericals,1
+T04-B04,Organic (OC),Reagent → product,0
+T04-B05,Physical (PC),PC numericals,1
+T04-B06,Physical (PC),PC numericals,1
+T04-B07,Coordinate & 3D,Formula-direct maths,1
+T04-B08,Coordinate & 3D,Conics & circles,1
+T04-B09,Algebra,Formula-direct maths,1
+T04-B10,Logical Reasoning,Verbal logic,0
+T04-B11,Logical Reasoning,Series & coding,0
+T04-B12,Logical Reasoning,Series & coding,0
+T05-Q001,Optics & Modern,Optics diagrams,1
+T05-Q002,Electricity & Magnetism,Field & force,0
+T05-Q003,Heat & Waves,Graph-based,0
+T05-Q004,Mechanics,Mechanics numericals,1
+T05-Q005,Electricity & Magnetism,Circuit problems,1
+T05-Q006,Heat & Waves,Graph-based,1
+T05-Q007,Optics & Modern,Optics diagrams,1
+T05-Q008,Electricity & Magnetism,Circuit problems,1
+T05-Q009,Mechanics,Mechanics numericals,1
+T05-Q010,Mechanics,Rolling & torque,0
+T05-Q011,Mechanics,Mechanics numericals,1
+T05-Q012,Optics & Modern,Formula-direct,0
+T05-Q013,Optics & Modern,Formula-direct,0
+T05-Q014,Mechanics,Mechanics numericals,1
+T05-Q015,Mechanics,Mechanics numericals,1
+T05-Q016,Electricity & Magnetism,Field & potential,1
+T05-Q017,Mechanics,Mechanics numericals,1
+T05-Q018,Electricity & Magnetism,Field & force,0
+T05-Q019,Optics & Modern,Formula-direct,0
+T05-Q020,Optics & Modern,Optics diagrams,1
+T05-Q021,Mechanics,Mechanics numericals,1
+T05-Q022,Mechanics,Mechanics numericals,1
+T05-Q023,Electricity & Magnetism,Circuit problems,1
+T05-Q024,Heat & Waves,Graph-based,0
+T05-Q025,Mechanics,Mechanics numericals,0
+T05-Q026,Optics & Modern,Formula-direct,0
+T05-Q027,Heat & Waves,Graph-based,1
+T05-Q028,Mechanics,Rolling & torque,1
+T05-Q029,Optics & Modern,Optics diagrams,1
+T05-Q030,Electricity & Magnetism,Field & potential,0
+T05-Q031,Physical (PC),PC numericals,1
+T05-Q032,Inorganic (IOC),Hybridisation & shape,0
+T05-Q033,Organic (OC),Named reactions,0
+T05-Q034,Organic (OC),Named reactions,0
+T05-Q035,Physical (PC),PC numericals,1
+T05-Q036,Organic (OC),Reagent → product,0
+T05-Q037,Physical (PC),PC numericals,1
+T05-Q038,Organic (OC),Named reactions,0
+T05-Q039,Physical (PC),PC numericals,1
+T05-Q040,Organic (OC),NCERT fact recall,0
+T05-Q041,Inorganic (IOC),NCERT fact recall,0
+T05-Q042,Inorganic (IOC),Isomerism & CFT,0
+T05-Q043,Inorganic (IOC),Trends & order,0
+T05-Q044,Physical (PC),PC numericals,0
+T05-Q045,Physical (PC),PC numericals,1
+T05-Q046,Inorganic (IOC),NCERT fact recall,0
+T05-Q047,Organic (OC),Stability & acidity order,0
+T05-Q048,Physical (PC),PC numericals,1
+T05-Q049,Physical (PC),PC numericals,1
+T05-Q050,Inorganic (IOC),Trends & order,0
+T05-Q051,Physical (PC),PC numericals,1
+T05-Q052,Physical (PC),PC numericals,1
+T05-Q053,Organic (OC),Named reactions,0
+T05-Q054,Physical (PC),PC numericals,1
+T05-Q055,Physical (PC),PC numericals,1
+T05-Q056,Organic (OC),Named reactions,0
+T05-Q057,Organic (OC),NCERT fact recall,1
+T05-Q058,Physical (PC),PC numericals,1
+T05-Q059,Organic (OC),Stability & acidity order,1
+T05-Q060,Inorganic (IOC),NCERT fact recall,0
+T05-Q061,English,Vocabulary,0
+T05-Q062,English,Reading comprehension,0
+T05-Q063,English,Grammar & usage,0
+T05-Q064,English,Grammar & usage,0
+T05-Q065,English,Grammar & usage,0
+T05-Q066,English,Grammar & usage,0
+T05-Q067,English,Vocabulary,0
+T05-Q068,English,Reading comprehension,0
+T05-Q069,English,Grammar & usage,0
+T05-Q070,English,Grammar & usage,0
+T05-Q071,Logical Reasoning,Series & coding,0
+T05-Q072,Logical Reasoning,Figure series,0
+T05-Q073,Logical Reasoning,Verbal logic,0
+T05-Q074,Logical Reasoning,Series & coding,1
+T05-Q075,Logical Reasoning,Verbal logic,0
+T05-Q076,Logical Reasoning,Series & coding,0
+T05-Q077,Logical Reasoning,Verbal logic,0
+T05-Q078,Logical Reasoning,Series & coding,0
+T05-Q079,Logical Reasoning,Figure series,0
+T05-Q080,Logical Reasoning,Verbal logic,0
+T05-Q081,Logical Reasoning,Series & coding,0
+T05-Q082,Logical Reasoning,Series & coding,0
+T05-Q083,Logical Reasoning,Verbal logic,0
+T05-Q084,Logical Reasoning,Verbal logic,0
+T05-Q085,Logical Reasoning,Series & coding,0
+T05-Q086,Logical Reasoning,Series & coding,0
+T05-Q087,Logical Reasoning,Series & coding,0
+T05-Q088,Logical Reasoning,Figure series,0
+T05-Q089,Logical Reasoning,Verbal logic,0
+T05-Q090,Logical Reasoning,Verbal logic,0
+T05-Q091,Algebra,Matrices,0
+T05-Q092,Algebra,Formula-direct maths,1
+T05-Q093,Trig & Stats,Formula-direct maths,0
+T05-Q094,Coordinate & 3D,Conics & circles,0
+T05-Q095,Calculus,Integration,1
+T05-Q096,Coordinate & 3D,Conics & circles,0
+T05-Q097,Calculus,Formula-direct maths,0
+T05-Q098,Calculus,Integration,1
+T05-Q099,Algebra,Formula-direct maths,1
+T05-Q100,Calculus,Formula-direct maths,1
+T05-Q101,Trig & Stats,Formula-direct maths,0
+T05-Q102,Calculus,Formula-direct maths,1
+T05-Q103,Coordinate & 3D,Vectors & 3D,0
+T05-Q104,Algebra,Formula-direct maths,0
+T05-Q105,Coordinate & 3D,Vectors & 3D,1
+T05-Q106,Algebra,Counting & probability,0
+T05-Q107,Algebra,Counting & probability,1
+T05-Q108,Calculus,Formula-direct maths,1
+T05-Q109,Algebra,Formula-direct maths,1
+T05-Q110,Coordinate & 3D,Formula-direct maths,0
+T05-Q111,Algebra,Counting & probability,0
+T05-Q112,Algebra,Matrices,1
+T05-Q113,Calculus,Formula-direct maths,1
+T05-Q114,Coordinate & 3D,Conics & circles,1
+T05-Q115,Calculus,Formula-direct maths,1
+T05-Q116,Trig & Stats,Formula-direct maths,0
+T05-Q117,Coordinate & 3D,Vectors & 3D,1
+T05-Q118,Coordinate & 3D,Formula-direct maths,1
+T05-Q119,Calculus,Integration,1
+T05-Q120,Algebra,Formula-direct maths,1
+T05-Q121,Algebra,Formula-direct maths,0
+T05-Q122,Calculus,Formula-direct maths,0
+T05-Q123,Algebra,Formula-direct maths,1
+T05-Q124,Algebra,Counting & probability,0
+T05-Q125,Calculus,Integration,1
+T05-Q126,Coordinate & 3D,Vectors & 3D,0
+T05-Q127,Calculus,Formula-direct maths,0
+T05-Q128,Coordinate & 3D,Conics & circles,0
+T05-Q129,Trig & Stats,Formula-direct maths,1
+T05-Q130,Algebra,Formula-direct maths,1
+T05-B01,Electricity & Magnetism,Circuit problems,1
+T05-B02,Mechanics,Mechanics numericals,1
+T05-B03,Optics & Modern,Formula-direct,0
+T05-B04,Inorganic (IOC),Trends & order,0
+T05-B05,Organic (OC),Stability & acidity order,0
+T05-B06,Physical (PC),PC numericals,1
+T05-B07,Coordinate & 3D,Vectors & 3D,0
+T05-B08,Algebra,Matrices,1
+T05-B09,Calculus,Formula-direct maths,0
+T05-B10,Logical Reasoning,Series & coding,0
+T05-B11,Logical Reasoning,Series & coding,0
+T05-B12,Logical Reasoning,Verbal logic,0
+T06-Q001,Mechanics,Mechanics numericals,1
+T06-Q002,Electricity & Magnetism,Circuit problems,1
+T06-Q003,Mechanics,Mechanics numericals,1
+T06-Q004,Optics & Modern,Formula-direct,0
+T06-Q005,Mechanics,Mechanics numericals,1
+T06-Q006,Mechanics,Mechanics numericals,0
+T06-Q007,Mechanics,Rolling & torque,0
+T06-Q008,Optics & Modern,Optics diagrams,1
+T06-Q009,Electricity & Magnetism,Field & potential,0
+T06-Q010,Mechanics,Mechanics numericals,1
+T06-Q011,Electricity & Magnetism,Field & force,1
+T06-Q012,Optics & Modern,Optics diagrams,1
+T06-Q013,Optics & Modern,Formula-direct,0
+T06-Q014,Heat & Waves,Graph-based,0
+T06-Q015,Heat & Waves,Graph-based,1
+T06-Q016,Electricity & Magnetism,Circuit problems,0
+T06-Q017,Mechanics,Mechanics numericals,1
+T06-Q018,Optics & Modern,Optics diagrams,1
+T06-Q019,Electricity & Magnetism,Field & potential,1
+T06-Q020,Electricity & Magnetism,Field & force,1
+T06-Q021,Optics & Modern,Formula-direct,0
+T06-Q022,Heat & Waves,Graph-based,0
+T06-Q023,Optics & Modern,Optics diagrams,1
+T06-Q024,Mechanics,Mechanics numericals,0
+T06-Q025,Mechanics,Mechanics numericals,0
+T06-Q026,Mechanics,Mechanics numericals,1
+T06-Q027,Heat & Waves,Graph-based,1
+T06-Q028,Mechanics,Mechanics numericals,1
+T06-Q029,Electricity & Magnetism,Circuit problems,1
+T06-Q030,Electricity & Magnetism,Circuit problems,1
+T06-Q031,Inorganic (IOC),NCERT fact recall,0
+T06-Q032,Inorganic (IOC),Isomerism & CFT,0
+T06-Q033,Inorganic (IOC),NCERT fact recall,1
+T06-Q034,Organic (OC),Reagent → product,0
+T06-Q035,Inorganic (IOC),Trends & order,0
+T06-Q036,Physical (PC),PC numericals,1
+T06-Q037,Physical (PC),PC numericals,1
+T06-Q038,Physical (PC),PC numericals,1
+T06-Q039,Organic (OC),Stability & acidity order,0
+T06-Q040,Physical (PC),PC numericals,1
+T06-Q041,Physical (PC),PC numericals,1
+T06-Q042,Physical (PC),PC numericals,1
+T06-Q043,Organic (OC),Reagent → product,0
+T06-Q044,Inorganic (IOC),Hybridisation & shape,0
+T06-Q045,Organic (OC),Named reactions,0
+T06-Q046,Physical (PC),PC numericals,0
+T06-Q047,Organic (OC),NCERT fact recall,0
+T06-Q048,Organic (OC),Named reactions,0
+T06-Q049,Organic (OC),Named reactions,0
+T06-Q050,Inorganic (IOC),Trends & order,0
+T06-Q051,Organic (OC),Stability & acidity order,0
+T06-Q052,Physical (PC),PC numericals,1
+T06-Q053,Physical (PC),PC numericals,1
+T06-Q054,Organic (OC),Named reactions,0
+T06-Q055,Inorganic (IOC),Hybridisation & shape,0
+T06-Q056,Physical (PC),PC numericals,1
+T06-Q057,Organic (OC),NCERT fact recall,1
+T06-Q058,Inorganic (IOC),NCERT fact recall,0
+T06-Q059,Physical (PC),PC numericals,1
+T06-Q060,Inorganic (IOC),NCERT fact recall,1
+T06-Q061,English,Grammar & usage,0
+T06-Q062,English,Grammar & usage,0
+T06-Q063,English,Vocabulary,0
+T06-Q064,English,Reading comprehension,0
+T06-Q065,English,Grammar & usage,0
+T06-Q066,English,Grammar & usage,0
+T06-Q067,English,Reading comprehension,0
+T06-Q068,English,Grammar & usage,0
+T06-Q069,English,Vocabulary,0
+T06-Q070,English,Grammar & usage,0
+T06-Q071,Logical Reasoning,Verbal logic,0
+T06-Q072,Logical Reasoning,Series & coding,0
+T06-Q073,Logical Reasoning,Verbal logic,0
+T06-Q074,Logical Reasoning,Series & coding,0
+T06-Q075,Logical Reasoning,Verbal logic,0
+T06-Q076,Logical Reasoning,Series & coding,0
+T06-Q077,Logical Reasoning,Figure series,1
+T06-Q078,Logical Reasoning,Verbal logic,0
+T06-Q079,Logical Reasoning,Verbal logic,0
+T06-Q080,Logical Reasoning,Verbal logic,0
+T06-Q081,Logical Reasoning,Series & coding,0
+T06-Q082,Logical Reasoning,Figure series,0
+T06-Q083,Logical Reasoning,Series & coding,0
+T06-Q084,Logical Reasoning,Series & coding,1
+T06-Q085,Logical Reasoning,Verbal logic,1
+T06-Q086,Logical Reasoning,Figure series,1
+T06-Q087,Logical Reasoning,Verbal logic,0
+T06-Q088,Logical Reasoning,Series & coding,0
+T06-Q089,Logical Reasoning,Series & coding,1
+T06-Q090,Logical Reasoning,Verbal logic,0
+T06-Q091,Coordinate & 3D,Conics & circles,0
+T06-Q092,Algebra,Matrices,1
+T06-Q093,Calculus,Formula-direct maths,0
+T06-Q094,Algebra,Counting & probability,1
+T06-Q095,Calculus,Formula-direct maths,0
+T06-Q096,Trig & Stats,Formula-direct maths,0
+T06-Q097,Calculus,Integration,1
+T06-Q098,Algebra,Formula-direct maths,0
+T06-Q099,Coordinate & 3D,Vectors & 3D,1
+T06-Q100,Algebra,Formula-direct maths,1
+T06-Q101,Trig & Stats,Formula-direct maths,0
+T06-Q102,Algebra,Formula-direct maths,1
+T06-Q103,Calculus,Formula-direct maths,1
+T06-Q104,Calculus,Formula-direct maths,1
+T06-Q105,Coordinate & 3D,Formula-direct maths,1
+T06-Q106,Coordinate & 3D,Vectors & 3D,1
+T06-Q107,Algebra,Formula-direct maths,1
+T06-Q108,Algebra,Counting & probability,1
+T06-Q109,Coordinate & 3D,Conics & circles,1
+T06-Q110,Calculus,Integration,1
+T06-Q111,Calculus,Formula-direct maths,0
+T06-Q112,Algebra,Matrices,0
+T06-Q113,Algebra,Formula-direct maths,0
+T06-Q114,Coordinate & 3D,Vectors & 3D,0
+T06-Q115,Algebra,Formula-direct maths,0
+T06-Q116,Calculus,Integration,1
+T06-Q117,Trig & Stats,Formula-direct maths,1
+T06-Q118,Calculus,Formula-direct maths,1
+T06-Q119,Coordinate & 3D,Vectors & 3D,1
+T06-Q120,Coordinate & 3D,Formula-direct maths,1
+T06-Q121,Trig & Stats,Formula-direct maths,0
+T06-Q122,Algebra,Counting & probability,0
+T06-Q123,Algebra,Formula-direct maths,0
+T06-Q124,Coordinate & 3D,Conics & circles,0
+T06-Q125,Calculus,Formula-direct maths,0
+T06-Q126,Calculus,Integration,1
+T06-Q127,Algebra,Formula-direct maths,0
+T06-Q128,Coordinate & 3D,Conics & circles,1
+T06-Q129,Calculus,Formula-direct maths,1
+T06-Q130,Algebra,Counting & probability,1
+T06-B01,Electricity & Magnetism,Field & force,0
+T06-B02,Optics & Modern,Optics diagrams,1
+T06-B03,Heat & Waves,Graph-based,1
+T06-B04,Physical (PC),PC numericals,1
+T06-B05,Organic (OC),Named reactions,0
+T06-B06,Physical (PC),PC numericals,1
+T06-B07,Algebra,Formula-direct maths,1
+T06-B08,Algebra,Counting & probability,0
+T06-B09,Trig & Stats,Formula-direct maths,1
+T06-B10,Logical Reasoning,Verbal logic,0
+T06-B11,Logical Reasoning,Verbal logic,0
+T06-B12,Logical Reasoning,Series & coding,1
+T07-Q001,Heat & Waves,Graph-based,1
+T07-Q002,Electricity & Magnetism,Field & force,1
+T07-Q003,Mechanics,Mechanics numericals,1
+T07-Q004,Optics & Modern,Formula-direct,0
+T07-Q005,Optics & Modern,Formula-direct,0
+T07-Q006,Optics & Modern,Optics diagrams,0
+T07-Q007,Mechanics,Mechanics numericals,0
+T07-Q008,Electricity & Magnetism,Circuit problems,1
+T07-Q009,Mechanics,Mechanics numericals,1
+T07-Q010,Mechanics,Mechanics numericals,0
+T07-Q011,Electricity & Magnetism,Field & potential,0
+T07-Q012,Electricity & Magnetism,Circuit problems,1
+T07-Q013,Heat & Waves,Graph-based,1
+T07-Q014,Optics & Modern,Optics diagrams,1
+T07-Q015,Mechanics,Rolling & torque,1
+T07-Q016,Mechanics,Mechanics numericals,1
+T07-Q017,Mechanics,Mechanics numericals,0
+T07-Q018,Optics & Modern,Formula-direct,0
+T07-Q019,Electricity & Magnetism,Field & force,1
+T07-Q020,Mechanics,Mechanics numericals,0
+T07-Q021,Optics & Modern,Formula-direct,0
+T07-Q022,Heat & Waves,Graph-based,0
+T07-Q023,Electricity & Magnetism,AC & induction,1
+T07-Q024,Mechanics,Mechanics numericals,1
+T07-Q025,Optics & Modern,Optics diagrams,1
+T07-Q026,Mechanics,Rolling & torque,1
+T07-Q027,Heat & Waves,Graph-based,1
+T07-Q028,Mechanics,Mechanics numericals,0
+T07-Q029,Optics & Modern,Optics diagrams,1
+T07-Q030,Electricity & Magnetism,Field & potential,1
+T07-Q031,Organic (OC),NCERT fact recall,0
+T07-Q032,Organic (OC),Named reactions,0
+T07-Q033,Physical (PC),PC numericals,1
+T07-Q034,Organic (OC),Reagent → product,0
+T07-Q035,Physical (PC),PC numericals,1
+T07-Q036,Organic (OC),Stability & acidity order,0
+T07-Q037,Inorganic (IOC),Hybridisation & shape,0
+T07-Q038,Inorganic (IOC),NCERT fact recall,0
+T07-Q039,Inorganic (IOC),NCERT fact recall,0
+T07-Q040,Organic (OC),Named reactions,0
+T07-Q041,Physical (PC),PC numericals,1
+T07-Q042,Organic (OC),Named reactions,0
+T07-Q043,Inorganic (IOC),Isomerism & CFT,0
+T07-Q044,Physical (PC),PC numericals,1
+T07-Q045,Physical (PC),PC numericals,1
+T07-Q046,Physical (PC),PC numericals,1
+T07-Q047,Inorganic (IOC),Trends & order,0
+T07-Q048,Physical (PC),PC numericals,1
+T07-Q049,Organic (OC),Reagent → product,0
+T07-Q050,Inorganic (IOC),Hybridisation & shape,0
+T07-Q051,Physical (PC),PC numericals,0
+T07-Q052,Organic (OC),Named reactions,0
+T07-Q053,Physical (PC),PC numericals,1
+T07-Q054,Organic (OC),Named reactions,0
+T07-Q055,Physical (PC),PC numericals,1
+T07-Q056,Physical (PC),PC numericals,1
+T07-Q057,Physical (PC),PC numericals,1
+T07-Q058,Inorganic (IOC),Isomerism & CFT,0
+T07-Q059,Inorganic (IOC),Trends & order,0
+T07-Q060,Organic (OC),NCERT fact recall,0
+T07-Q061,English,Grammar & usage,0
+T07-Q062,English,Grammar & usage,0
+T07-Q063,English,Vocabulary,0
+T07-Q064,English,Reading comprehension,0
+T07-Q065,English,Grammar & usage,0
+T07-Q066,English,Grammar & usage,0
+T07-Q067,English,Vocabulary,0
+T07-Q068,English,Grammar & usage,0
+T07-Q069,English,Grammar & usage,0
+T07-Q070,English,Reading comprehension,0
+T07-Q071,Logical Reasoning,Series & coding,1
+T07-Q072,Logical Reasoning,Figure series,1
+T07-Q073,Logical Reasoning,Series & coding,0
+T07-Q074,Logical Reasoning,Verbal logic,1
+T07-Q075,Logical Reasoning,Verbal logic,0
+T07-Q076,Logical Reasoning,Verbal logic,0
+T07-Q077,Logical Reasoning,Series & coding,0
+T07-Q078,Logical Reasoning,Series & coding,0
+T07-Q079,Logical Reasoning,Series & coding,1
+T07-Q080,Logical Reasoning,Verbal logic,0
+T07-Q081,Logical Reasoning,Series & coding,0
+T07-Q082,Logical Reasoning,Verbal logic,0
+T07-Q083,Logical Reasoning,Figure series,1
+T07-Q084,Logical Reasoning,Verbal logic,0
+T07-Q085,Logical Reasoning,Series & coding,0
+T07-Q086,Logical Reasoning,Series & coding,1
+T07-Q087,Logical Reasoning,Verbal logic,0
+T07-Q088,Logical Reasoning,Figure series,0
+T07-Q089,Logical Reasoning,Verbal logic,0
+T07-Q090,Logical Reasoning,Series & coding,1
+T07-Q091,Trig & Stats,Formula-direct maths,0
+T07-Q092,Algebra,Formula-direct maths,0
+T07-Q093,Calculus,Formula-direct maths,1
+T07-Q094,Calculus,Formula-direct maths,0
+T07-Q095,Calculus,Formula-direct maths,1
+T07-Q096,Coordinate & 3D,Formula-direct maths,1
+T07-Q097,Calculus,Integration,1
+T07-Q098,Algebra,Counting & probability,0
+T07-Q099,Coordinate & 3D,Conics & circles,0
+T07-Q100,Coordinate & 3D,Conics & circles,0
+T07-Q101,Algebra,Matrices,1
+T07-Q102,Algebra,Counting & probability,1
+T07-Q103,Coordinate & 3D,Vectors & 3D,0
+T07-Q104,Algebra,Formula-direct maths,1
+T07-Q105,Calculus,Formula-direct maths,1
+T07-Q106,Coordinate & 3D,Vectors & 3D,1
+T07-Q107,Calculus,Integration,1
+T07-Q108,Algebra,Formula-direct maths,0
+T07-Q109,Algebra,Formula-direct maths,1
+T07-Q110,Trig & Stats,Formula-direct maths,1
+T07-Q111,Algebra,Formula-direct maths,1
+T07-Q112,Calculus,Integration,1
+T07-Q113,Trig & Stats,Formula-direct maths,1
+T07-Q114,Algebra,Counting & probability,1
+T07-Q115,Coordinate & 3D,Formula-direct maths,1
+T07-Q116,Coordinate & 3D,Conics & circles,1
+T07-Q117,Calculus,Formula-direct maths,1
+T07-Q118,Algebra,Counting & probability,0
+T07-Q119,Coordinate & 3D,Conics & circles,0
+T07-Q120,Calculus,Formula-direct maths,1
+T07-Q121,Algebra,Formula-direct maths,1
+T07-Q122,Algebra,Matrices,0
+T07-Q123,Coordinate & 3D,Vectors & 3D,1
+T07-Q124,Calculus,Integration,1
+T07-Q125,Algebra,Formula-direct maths,0
+T07-Q126,Coordinate & 3D,Vectors & 3D,1
+T07-Q127,Calculus,Formula-direct maths,1
+T07-Q128,Algebra,Formula-direct maths,1
+T07-Q129,Calculus,Formula-direct maths,1
+T07-Q130,Trig & Stats,Formula-direct maths,1
+T07-B01,Mechanics,Mechanics numericals,0
+T07-B02,Heat & Waves,Graph-based,1
+T07-B03,Optics & Modern,Optics diagrams,1
+T07-B04,Physical (PC),PC numericals,0
+T07-B05,Organic (OC),Named reactions,0
+T07-B06,Inorganic (IOC),NCERT fact recall,0
+T07-B07,Coordinate & 3D,Vectors & 3D,1
+T07-B08,Calculus,Formula-direct maths,1
+T07-B09,Algebra,Counting & probability,0
+T07-B10,Logical Reasoning,Verbal logic,1
+T07-B11,Logical Reasoning,Figure series,0
+T07-B12,Logical Reasoning,Series & coding,0
+T08-Q001,Electricity & Magnetism,Circuit problems,1
+T08-Q002,Heat & Waves,Graph-based,0
+T08-Q003,Mechanics,Mechanics numericals,0
+T08-Q004,Mechanics,Mechanics numericals,1
+T08-Q005,Mechanics,Mechanics numericals,1
+T08-Q006,Optics & Modern,Formula-direct,0
+T08-Q007,Optics & Modern,Formula-direct,0
+T08-Q008,Optics & Modern,Optics diagrams,0
+T08-Q009,Electricity & Magnetism,Field & force,1
+T08-Q010,Optics & Modern,Optics diagrams,1
+T08-Q011,Heat & Waves,Graph-based,0
+T08-Q012,Electricity & Magnetism,Field & potential,0
+T08-Q013,Mechanics,Rolling & torque,0
+T08-Q014,Mechanics,Mechanics numericals,1
+T08-Q015,Electricity & Magnetism,AC & induction,0
+T08-Q016,Mechanics,Mechanics numericals,1
+T08-Q017,Optics & Modern,Formula-direct,0
+T08-Q018,Mechanics,Mechanics numericals,1
+T08-Q019,Mechanics,Mechanics numericals,1
+T08-Q020,Mechanics,Mechanics numericals,1
+T08-Q021,Electricity & Magnetism,Field & force,1
+T08-Q022,Electricity & Magnetism,Circuit problems,1
+T08-Q023,Heat & Waves,Graph-based,1
+T08-Q024,Electricity & Magnetism,Field & potential,1
+T08-Q025,Electricity & Magnetism,Circuit problems,1
+T08-Q026,Mechanics,Mechanics numericals,0
+T08-Q027,Mechanics,Rolling & torque,0
+T08-Q028,Optics & Modern,Optics diagrams,1
+T08-Q029,Heat & Waves,Graph-based,1
+T08-Q030,Mechanics,Mechanics numericals,0
+T08-Q031,Organic (OC),Named reactions,0
+T08-Q032,Physical (PC),PC numericals,1
+T08-Q033,Physical (PC),PC numericals,1
+T08-Q034,Inorganic (IOC),Trends & order,0
+T08-Q035,Physical (PC),PC numericals,1
+T08-Q036,Organic (OC),Named reactions,0
+T08-Q037,Inorganic (IOC),NCERT fact recall,0
+T08-Q038,Inorganic (IOC),Isomerism & CFT,0
+T08-Q039,Organic (OC),Stability & acidity order,0
+T08-Q040,Physical (PC),PC numericals,1
+T08-Q041,Physical (PC),PC numericals,1
+T08-Q042,Physical (PC),PC numericals,1
+T08-Q043,Organic (OC),Named reactions,0
+T08-Q044,Physical (PC),PC numericals,1
+T08-Q045,Organic (OC),NCERT fact recall,1
+T08-Q046,Inorganic (IOC),Hybridisation & shape,0
+T08-Q047,Organic (OC),Named reactions,0
+T08-Q048,Inorganic (IOC),NCERT fact recall,0
+T08-Q049,Inorganic (IOC),NCERT fact recall,0
+T08-Q050,Organic (OC),NCERT fact recall,0
+T08-Q051,Inorganic (IOC),Trends & order,0
+T08-Q052,Inorganic (IOC),Isomerism & CFT,0
+T08-Q053,Physical (PC),PC numericals,1
+T08-Q054,Physical (PC),PC numericals,1
+T08-Q055,Physical (PC),PC numericals,1
+T08-Q056,Organic (OC),Stability & acidity order,0
+T08-Q057,Organic (OC),Named reactions,0
+T08-Q058,Physical (PC),PC numericals,1
+T08-Q059,Physical (PC),PC numericals,1
+T08-Q060,Inorganic (IOC),Hybridisation & shape,0
+T08-Q061,English,Grammar & usage,0
+T08-Q062,English,Grammar & usage,0
+T08-Q063,English,Grammar & usage,0
+T08-Q064,English,Reading comprehension,0
+T08-Q065,English,Vocabulary,0
+T08-Q066,English,Grammar & usage,0
+T08-Q067,English,Reading comprehension,0
+T08-Q068,English,Grammar & usage,0
+T08-Q069,English,Vocabulary,0
+T08-Q070,English,Grammar & usage,0
+T08-Q071,Logical Reasoning,Figure series,0
+T08-Q072,Logical Reasoning,Series & coding,0
+T08-Q073,Logical Reasoning,Series & coding,0
+T08-Q074,Logical Reasoning,Verbal logic,0
+T08-Q075,Logical Reasoning,Verbal logic,0
+T08-Q076,Logical Reasoning,Verbal logic,0
+T08-Q077,Logical Reasoning,Series & coding,0
+T08-Q078,Logical Reasoning,Verbal logic,0
+T08-Q079,Logical Reasoning,Series & coding,1
+T08-Q080,Logical Reasoning,Verbal logic,1
+T08-Q081,Logical Reasoning,Series & coding,0
+T08-Q082,Logical Reasoning,Series & coding,0
+T08-Q083,Logical Reasoning,Figure series,0
+T08-Q084,Logical Reasoning,Verbal logic,1
+T08-Q085,Logical Reasoning,Verbal logic,0
+T08-Q086,Logical Reasoning,Series & coding,0
+T08-Q087,Logical Reasoning,Verbal logic,0
+T08-Q088,Logical Reasoning,Verbal logic,0
+T08-Q089,Logical Reasoning,Figure series,0
+T08-Q090,Logical Reasoning,Series & coding,0
+T08-Q091,Algebra,Formula-direct maths,1
+T08-Q092,Trig & Stats,Formula-direct maths,0
+T08-Q093,Calculus,Formula-direct maths,0
+T08-Q094,Trig & Stats,Formula-direct maths,1
+T08-Q095,Calculus,Integration,1
+T08-Q096,Algebra,Matrices,0
+T08-Q097,Calculus,Formula-direct maths,0
+T08-Q098,Algebra,Formula-direct maths,1
+T08-Q099,Algebra,Formula-direct maths,1
+T08-Q100,Calculus,Integration,1
+T08-Q101,Coordinate & 3D,Formula-direct maths,0
+T08-Q102,Coordinate & 3D,Conics & circles,1
+T08-Q103,Coordinate & 3D,Vectors & 3D,0
+T08-Q104,Calculus,Formula-direct maths,0
+T08-Q105,Algebra,Counting & probability,0
+T08-Q106,Algebra,Counting & probability,1
+T08-Q107,Coordinate & 3D,Conics & circles,1
+T08-Q108,Calculus,Formula-direct maths,1
+T08-Q109,Coordinate & 3D,Vectors & 3D,1
+T08-Q110,Algebra,Formula-direct maths,0
+T08-Q111,Coordinate & 3D,Vectors & 3D,0
+T08-Q112,Calculus,Formula-direct maths,0
+T08-Q113,Calculus,Integration,1
+T08-Q114,Algebra,Counting & probability,0
+T08-Q115,Algebra,Formula-direct maths,1
+T08-Q116,Trig & Stats,Formula-direct maths,0
+T08-Q117,Calculus,Formula-direct maths,1
+T08-Q118,Trig & Stats,Formula-direct maths,1
+T08-Q119,Coordinate & 3D,Formula-direct maths,1
+T08-Q120,Algebra,Formula-direct maths,0
+T08-Q121,Algebra,Formula-direct maths,1
+T08-Q122,Calculus,Formula-direct maths,1
+T08-Q123,Calculus,Integration,1
+T08-Q124,Calculus,Formula-direct maths,1
+T08-Q125,Algebra,Formula-direct maths,1
+T08-Q126,Algebra,Counting & probability,0
+T08-Q127,Coordinate & 3D,Conics & circles,1
+T08-Q128,Algebra,Matrices,1
+T08-Q129,Coordinate & 3D,Conics & circles,0
+T08-Q130,Coordinate & 3D,Vectors & 3D,0
+T08-B01,Heat & Waves,Graph-based,1
+T08-B02,Mechanics,Mechanics numericals,1
+T08-B03,Electricity & Magnetism,Field & potential,0
+T08-B04,Physical (PC),PC numericals,1
+T08-B05,Organic (OC),Named reactions,0
+T08-B06,Physical (PC),PC numericals,1
+T08-B07,Algebra,Formula-direct maths,1
+T08-B08,Coordinate & 3D,Conics & circles,0
+T08-B09,Calculus,Integration,0
+T08-B10,Logical Reasoning,Series & coding,0
+T08-B11,Logical Reasoning,Figure series,0
+T08-B12,Logical Reasoning,Series & coding,1
+T09-Q001,Electricity & Magnetism,AC & induction,1
+T09-Q002,Optics & Modern,Formula-direct,1
+T09-Q003,Mechanics,Mechanics numericals,1
+T09-Q004,Mechanics,Mechanics numericals,0
+T09-Q005,Mechanics,Mechanics numericals,1
+T09-Q006,Heat & Waves,Graph-based,0
+T09-Q007,Mechanics,Mechanics numericals,1
+T09-Q008,Optics & Modern,Formula-direct,1
+T09-Q009,Optics & Modern,Optics diagrams,1
+T09-Q010,Mechanics,Rolling & torque,0
+T09-Q011,Electricity & Magnetism,Field & potential,1
+T09-Q012,Optics & Modern,Optics diagrams,1
+T09-Q013,Heat & Waves,Graph-based,1
+T09-Q014,Electricity & Magnetism,Field & force,1
+T09-Q015,Mechanics,Mechanics numericals,1
+T09-Q016,Electricity & Magnetism,Circuit problems,1
+T09-Q017,Mechanics,Mechanics numericals,1
+T09-Q018,Optics & Modern,Optics diagrams,1
+T09-Q019,Mechanics,Rolling & torque,1
+T09-Q020,Optics & Modern,Formula-direct,0
+T09-Q021,Electricity & Magnetism,Circuit problems,1
+T09-Q022,Electricity & Magnetism,Circuit problems,1
+T09-Q023,Mechanics,Mechanics numericals,1
+T09-Q024,Mechanics,Mechanics numericals,1
+T09-Q025,Optics & Modern,Formula-direct,0
+T09-Q026,Mechanics,Mechanics numericals,1
+T09-Q027,Mechanics,Mechanics numericals,1
+T09-Q028,Optics & Modern,Optics diagrams,0
+T09-Q029,Heat & Waves,Graph-based,0
+T09-Q030,Electricity & Magnetism,Field & potential,0
+T09-Q031,Inorganic (IOC),Trends & order,0
+T09-Q032,Inorganic (IOC),NCERT fact recall,0
+T09-Q033,Inorganic (IOC),Hybridisation & shape,0
+T09-Q034,Organic (OC),Reagent → product,0
+T09-Q035,Physical (PC),PC numericals,0
+T09-Q036,Physical (PC),PC numericals,1
+T09-Q037,Physical (PC),PC numericals,1
+T09-Q038,Physical (PC),PC numericals,1
+T09-Q039,Organic (OC),Reagent → product,0
+T09-Q040,Organic (OC),Stability & acidity order,0
+T09-Q041,Physical (PC),PC numericals,0
+T09-Q042,Inorganic (IOC),NCERT fact recall,1
+T09-Q043,Physical (PC),PC numericals,1
+T09-Q044,Organic (OC),NCERT fact recall,0
+T09-Q045,Organic (OC),Reagent → product,0
+T09-Q046,Physical (PC),PC numericals,0
+T09-Q047,Organic (OC),Named reactions,1
+T09-Q048,Inorganic (IOC),Isomerism & CFT,0
+T09-Q049,Inorganic (IOC),NCERT fact recall,1
+T09-Q050,Organic (OC),Reagent → product,0
+T09-Q051,Organic (OC),Named reactions,0
+T09-Q052,Physical (PC),PC numericals,1
+T09-Q053,Physical (PC),PC numericals,1
+T09-Q054,Physical (PC),PC numericals,1
+T09-Q055,Inorganic (IOC),Hybridisation & shape,0
+T09-Q056,Physical (PC),PC numericals,1
+T09-Q057,Physical (PC),PC numericals,1
+T09-Q058,Physical (PC),PC numericals,1
+T09-Q059,Organic (OC),Named reactions,0
+T09-Q060,Inorganic (IOC),Trends & order,1
+T09-Q061,English,Grammar & usage,0
+T09-Q062,English,Grammar & usage,0
+T09-Q063,English,Reading comprehension,0
+T09-Q064,English,Vocabulary,0
+T09-Q065,English,Grammar & usage,0
+T09-Q066,English,Vocabulary,0
+T09-Q067,English,Grammar & usage,0
+T09-Q068,English,Reading comprehension,0
+T09-Q069,English,Grammar & usage,0
+T09-Q070,English,Grammar & usage,0
+T09-Q071,Logical Reasoning,Verbal logic,0
+T09-Q072,Logical Reasoning,Series & coding,0
+T09-Q073,Logical Reasoning,Series & coding,0
+T09-Q074,Logical Reasoning,Verbal logic,0
+T09-Q075,Logical Reasoning,Figure series,0
+T09-Q076,Logical Reasoning,Verbal logic,0
+T09-Q077,Logical Reasoning,Series & coding,0
+T09-Q078,Logical Reasoning,Figure series,0
+T09-Q079,Logical Reasoning,Verbal logic,1
+T09-Q080,Logical Reasoning,Series & coding,0
+T09-Q081,Logical Reasoning,Series & coding,1
+T09-Q082,Logical Reasoning,Verbal logic,0
+T09-Q083,Logical Reasoning,Verbal logic,1
+T09-Q084,Logical Reasoning,Series & coding,0
+T09-Q085,Logical Reasoning,Figure series,0
+T09-Q086,Logical Reasoning,Series & coding,0
+T09-Q087,Logical Reasoning,Verbal logic,1
+T09-Q088,Logical Reasoning,Verbal logic,1
+T09-Q089,Logical Reasoning,Verbal logic,0
+T09-Q090,Logical Reasoning,Series & coding,1
+T09-Q091,Coordinate & 3D,Conics & circles,1
+T09-Q092,Calculus,Integration,1
+T09-Q093,Trig & Stats,Formula-direct maths,1
+T09-Q094,Algebra,Formula-direct maths,1
+T09-Q095,Algebra,Matrices,1
+T09-Q096,Algebra,Counting & probability,0
+T09-Q097,Algebra,Counting & probability,1
+T09-Q098,Algebra,Formula-direct maths,0
+T09-Q099,Algebra,Formula-direct maths,0
+T09-Q100,Trig & Stats,Formula-direct maths,0
+T09-Q101,Coordinate & 3D,Vectors & 3D,1
+T09-Q102,Algebra,Formula-direct maths,0
+T09-Q103,Calculus,Integration,1
+T09-Q104,Calculus,Formula-direct maths,1
+T09-Q105,Coordinate & 3D,Conics & circles,0
+T09-Q106,Coordinate & 3D,Formula-direct maths,0
+T09-Q107,Calculus,Formula-direct maths,0
+T09-Q108,Calculus,Formula-direct maths,0
+T09-Q109,Calculus,Formula-direct maths,0
+T09-Q110,Coordinate & 3D,Vectors & 3D,1
+T09-Q111,Calculus,Formula-direct maths,1
+T09-Q112,Trig & Stats,Formula-direct maths,1
+T09-Q113,Coordinate & 3D,Conics & circles,1
+T09-Q114,Algebra,Formula-direct maths,1
+T09-Q115,Coordinate & 3D,Vectors & 3D,0
+T09-Q116,Calculus,Formula-direct maths,1
+T09-Q117,Calculus,Integration,0
+T09-Q118,Coordinate & 3D,Formula-direct maths,1
+T09-Q119,Algebra,Matrices,1
+T09-Q120,Algebra,Formula-direct maths,0
+T09-Q121,Coordinate & 3D,Vectors & 3D,1
+T09-Q122,Algebra,Formula-direct maths,1
+T09-Q123,Calculus,Formula-direct maths,0
+T09-Q124,Calculus,Integration,1
+T09-Q125,Algebra,Formula-direct maths,1
+T09-Q126,Algebra,Counting & probability,1
+T09-Q127,Algebra,Counting & probability,0
+T09-Q128,Calculus,Formula-direct maths,1
+T09-Q129,Coordinate & 3D,Conics & circles,0
+T09-Q130,Trig & Stats,Formula-direct maths,1
+T09-B01,Mechanics,Rolling & torque,1
+T09-B02,Optics & Modern,Formula-direct,0
+T09-B03,Electricity & Magnetism,Field & force,1
+T09-B04,Inorganic (IOC),Isomerism & CFT,0
+T09-B05,Physical (PC),PC numericals,1
+T09-B06,Physical (PC),PC numericals,1
+T09-B07,Coordinate & 3D,Conics & circles,1
+T09-B08,Trig & Stats,Formula-direct maths,1
+T09-B09,Trig & Stats,Formula-direct maths,1
+T09-B10,Logical Reasoning,Series & coding,0
+T09-B11,Logical Reasoning,Verbal logic,0
+T09-B12,Logical Reasoning,Series & coding,0
+T10-Q001,Mechanics,Mechanics numericals,1
+T10-Q002,Mechanics,Mechanics numericals,1
+T10-Q003,Electricity & Magnetism,Field & force,0
+T10-Q004,Optics & Modern,Optics diagrams,0
+T10-Q005,Mechanics,Mechanics numericals,0
+T10-Q006,Heat & Waves,Graph-based,1
+T10-Q007,Mechanics,Mechanics numericals,1
+T10-Q008,Electricity & Magnetism,Field & potential,1
+T10-Q009,Optics & Modern,Optics diagrams,0
+T10-Q010,Heat & Waves,Graph-based,1
+T10-Q011,Mechanics,Mechanics numericals,0
+T10-Q012,Mechanics,Rolling & torque,1
+T10-Q013,Optics & Modern,Formula-direct,0
+T10-Q014,Electricity & Magnetism,AC & induction,1
+T10-Q015,Electricity & Magnetism,Circuit problems,1
+T10-Q016,Optics & Modern,Formula-direct,0
+T10-Q017,Optics & Modern,Formula-direct,0
+T10-Q018,Electricity & Magnetism,Circuit problems,1
+T10-Q019,Electricity & Magnetism,Field & potential,1
+T10-Q020,Mechanics,Mechanics numericals,0
+T10-Q021,Optics & Modern,Optics diagrams,1
+T10-Q022,Mechanics,Rolling & torque,0
+T10-Q023,Mechanics,Mechanics numericals,0
+T10-Q024,Optics & Modern,Optics diagrams,1
+T10-Q025,Electricity & Magnetism,AC & induction,0
+T10-Q026,Mechanics,Mechanics numericals,1
+T10-Q027,Optics & Modern,Formula-direct,0
+T10-Q028,Electricity & Magnetism,Field & force,1
+T10-Q029,Mechanics,Mechanics numericals,0
+T10-Q030,Heat & Waves,Graph-based,1
+T10-Q031,Physical (PC),PC numericals,1
+T10-Q032,Inorganic (IOC),NCERT fact recall,0
+T10-Q033,Organic (OC),Stability & acidity order,0
+T10-Q034,Organic (OC),NCERT fact recall,0
+T10-Q035,Inorganic (IOC),NCERT fact recall,0
+T10-Q036,Physical (PC),PC numericals,1
+T10-Q037,Physical (PC),PC numericals,1
+T10-Q038,Organic (OC),Reagent → product,0
+T10-Q039,Physical (PC),PC numericals,1
+T10-Q040,Organic (OC),Reagent → product,0
+T10-Q041,Organic (OC),Named reactions,0
+T10-Q042,Inorganic (IOC),Isomerism & CFT,0
+T10-Q043,Inorganic (IOC),Trends & order,0
+T10-Q044,Physical (PC),PC numericals,1
+T10-Q045,Physical (PC),PC numericals,1
+T10-Q046,Organic (OC),Named reactions,0
+T10-Q047,Physical (PC),PC numericals,1
+T10-Q048,Inorganic (IOC),Hybridisation & shape,0
+T10-Q049,Physical (PC),PC numericals,1
+T10-Q050,Physical (PC),PC numericals,1
+T10-Q051,Organic (OC),Named reactions,1
+T10-Q052,Physical (PC),PC numericals,1
+T10-Q053,Organic (OC),Named reactions,0
+T10-Q054,Physical (PC),PC numericals,1
+T10-Q055,Inorganic (IOC),NCERT fact recall,1
+T10-Q056,Inorganic (IOC),Isomerism & CFT,0
+T10-Q057,Physical (PC),PC numericals,1
+T10-Q058,Inorganic (IOC),Hybridisation & shape,0
+T10-Q059,Organic (OC),Reagent → product,0
+T10-Q060,Organic (OC),NCERT fact recall,0
+T10-Q061,English,Reading comprehension,0
+T10-Q062,English,Grammar & usage,0
+T10-Q063,English,Grammar & usage,0
+T10-Q064,English,Grammar & usage,0
+T10-Q065,English,Vocabulary,0
+T10-Q066,English,Grammar & usage,0
+T10-Q067,English,Vocabulary,0
+T10-Q068,English,Grammar & usage,0
+T10-Q069,English,Reading comprehension,0
+T10-Q070,English,Grammar & usage,0
+T10-Q071,Logical Reasoning,Series & coding,0
+T10-Q072,Logical Reasoning,Series & coding,0
+T10-Q073,Logical Reasoning,Verbal logic,0
+T10-Q074,Logical Reasoning,Verbal logic,0
+T10-Q075,Logical Reasoning,Figure series,0
+T10-Q076,Logical Reasoning,Series & coding,0
+T10-Q077,Logical Reasoning,Verbal logic,1
+T10-Q078,Logical Reasoning,Verbal logic,0
+T10-Q079,Logical Reasoning,Series & coding,1
+T10-Q080,Logical Reasoning,Verbal logic,0
+T10-Q081,Logical Reasoning,Series & coding,0
+T10-Q082,Logical Reasoning,Verbal logic,0
+T10-Q083,Logical Reasoning,Series & coding,0
+T10-Q084,Logical Reasoning,Figure series,0
+T10-Q085,Logical Reasoning,Verbal logic,0
+T10-Q086,Logical Reasoning,Verbal logic,0
+T10-Q087,Logical Reasoning,Series & coding,0
+T10-Q088,Logical Reasoning,Series & coding,0
+T10-Q089,Logical Reasoning,Verbal logic,0
+T10-Q090,Logical Reasoning,Figure series,0
+T10-Q091,Trig & Stats,Formula-direct maths,1
+T10-Q092,Algebra,Counting & probability,1
+T10-Q093,Coordinate & 3D,Formula-direct maths,0
+T10-Q094,Calculus,Formula-direct maths,0
+T10-Q095,Coordinate & 3D,Conics & circles,1
+T10-Q096,Calculus,Formula-direct maths,1
+T10-Q097,Algebra,Formula-direct maths,0
+T10-Q098,Algebra,Formula-direct maths,0
+T10-Q099,Coordinate & 3D,Vectors & 3D,1
+T10-Q100,Coordinate & 3D,Vectors & 3D,1
+T10-Q101,Calculus,Formula-direct maths,1
+T10-Q102,Algebra,Formula-direct maths,1
+T10-Q103,Calculus,Integration,1
+T10-Q104,Calculus,Integration,1
+T10-Q105,Calculus,Formula-direct maths,1
+T10-Q106,Coordinate & 3D,Conics & circles,0
+T10-Q107,Algebra,Formula-direct maths,1
+T10-Q108,Trig & Stats,Formula-direct maths,1
+T10-Q109,Algebra,Matrices,1
+T10-Q110,Algebra,Counting & probability,1
+T10-Q111,Algebra,Matrices,0
+T10-Q112,Trig & Stats,Formula-direct maths,1
+T10-Q113,Coordinate & 3D,Conics & circles,0
+T10-Q114,Algebra,Formula-direct maths,1
+T10-Q115,Algebra,Counting & probability,0
+T10-Q116,Coordinate & 3D,Conics & circles,1
+T10-Q117,Algebra,Formula-direct maths,0
+T10-Q118,Algebra,Formula-direct maths,1
+T10-Q119,Calculus,Integration,1
+T10-Q120,Calculus,Formula-direct maths,1
+T10-Q121,Calculus,Integration,1
+T10-Q122,Algebra,Counting & probability,0
+T10-Q123,Calculus,Formula-direct maths,0
+T10-Q124,Trig & Stats,Formula-direct maths,1
+T10-Q125,Algebra,Formula-direct maths,1
+T10-Q126,Coordinate & 3D,Formula-direct maths,1
+T10-Q127,Coordinate & 3D,Vectors & 3D,1
+T10-Q128,Coordinate & 3D,Vectors & 3D,0
+T10-Q129,Calculus,Formula-direct maths,0
+T10-Q130,Calculus,Formula-direct maths,1
+T10-B01,Mechanics,Mechanics numericals,0
+T10-B02,Mechanics,Mechanics numericals,1
+T10-B03,Heat & Waves,Graph-based,1
+T10-B04,Inorganic (IOC),NCERT fact recall,0
+T10-B05,Physical (PC),PC numericals,1
+T10-B06,Inorganic (IOC),Hybridisation & shape,0
+T10-B07,Algebra,Formula-direct maths,1
+T10-B08,Coordinate & 3D,Vectors & 3D,1
+T10-B09,Coordinate & 3D,Vectors & 3D,1
+T10-B10,Logical Reasoning,Verbal logic,0
+T10-B11,Logical Reasoning,Series & coding,1
+T10-B12,Logical Reasoning,Verbal logic,0

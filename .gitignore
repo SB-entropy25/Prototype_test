@@ -1,0 +1,8 @@
+# screen recordings and videos; the page's own copy in portal/ stays
+/*.mp4
+# old copies and local settings
+/BITSAT_test_analysis_data/backup/
+/.claude/
+/README (1).md
+__pycache__/
+.env*

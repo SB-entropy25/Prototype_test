@@ -1,0 +1,9 @@
+key,value,note
+main_questions,130,BITSAT-2026 official brochure (2027 brochure not out as of 2026-12-20)
+duration_min,180,"No break, no per-section limit. BITSAT-2026 official brochure (2027 brochure not out as of 2026-12-20)"
+split,"Physics 30, Chemistry 30, English 10, Logical Reasoning 20, Mathematics 40",BITSAT-2026 official brochure (2027 brochure not out as of 2026-12-20)
+marking,"+3 correct, -1 wrong, 0 blank",BITSAT-2026 official brochure (2027 brochure not out as of 2026-12-20)
+bonus_questions,"12 = 3 each Physics, Chemistry, Maths, Logical Reasoning",BITSAT-2026 official brochure (2027 brochure not out as of 2026-12-20)
+bonus_unlock,All 130 answered with time left; main answers lock permanently once bonus is opened,BITSAT-2026 official brochure (2027 brochure not out as of 2026-12-20)
+max_score,"390 main, 426 with bonus",Arithmetic from the rules above
+reference_cutoff,308 / 390,"BITS Pilani B.E. Computer Science, 2026 closing score"
