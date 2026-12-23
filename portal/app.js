@@ -1,4 +1,4 @@
-/* Canvas · BITSAT analysis — v2. Reads window.PORTAL (built by build_portal.py). No libraries, no network. */
+/* Canvas · BITSAT mock analysis. Reads window.PORTAL (built by build_portal.py). No libraries, no network. */
 (() => {
 const D = window.PORTAL;
 const $ = s => document.querySelector(s);
@@ -31,26 +31,18 @@ const cutL = c => c.cutoff + (c.off ? ` (${c.yr})` : '');
 const T = () => D.tests[S.mock - 1];
 const prevT = () => D.tests[S.mock - 2];
 const QUAL = {
-  perfect: ['Perfect', 'var(--c-2e7a4b)', 'Right, and inside both time limits'], overtime: ['Overtime', 'var(--c-d9822b)', 'Over 2× your subject average and slower than the class, or over 1.75× the class time for that question'],
-  confused: ['Confused', 'var(--c-8b62b3)', 'A second full fight, or 2+ option changes'], wasted: ['Too fast, wrong', 'var(--c-e0796b)', 'Wrong in under half the class time, and well under your own average'],
+  perfect: ['Perfect', 'var(--c-2e7a4b)', 'Right, and inside both time limits'], overtime: ['Took too long', 'var(--c-d9822b)', 'Over 2× your subject average and slower than the class, or over 1.75× the class time for that question'],
+  confused: ['Went back and forth', 'var(--c-8b62b3)', 'A second full fight, or 2+ option changes'], wasted: ['Rushed, wrong', 'var(--c-e0796b)', 'Wrong in under half the class time, and well under your own average'],
   plain_wrong: ['Wrong', 'var(--c-c0392b)', 'Wrong, but not from rushing'], guess: ['Guessed', 'var(--c-d0467f)', 'Answered so fast it looks like a guess'],
-  dead: ['Dead time', 'var(--c-8f9198)', 'Worked on it, then left it blank'], skipped: ['Skipped', 'var(--c-d6d0c3)', 'Left blank after a glance'],
+  dead: ['Time spent, left blank', 'var(--c-8f9198)', 'Worked on it, then left it blank'], skipped: ['Skipped', 'var(--c-d6d0c3)', 'Left blank after a glance'],
 };
-const MIST = { misread: ['Misread the question', 'You told us you misread it'], unstudied: ['Not studied yet', 'You told us this chapter is still pending'], silly: ['Silly slip', 'Easy question, wrong'], concept: ['Concept gap', 'Normal time, still wrong'], rushed: ['Answered too fast', 'Wrong in under half the class time, and well under your own average'],
-  time_sink: ['Time sink', 'Fought it long, still wrong'], changed_correct_to_wrong: ['Changed right → wrong', 'You had it right first'], guess: ['Guess', 'Looked like a guess'] };
+const MIST = { misread: ['Misread the question', 'You told us you misread it'], unstudied: ['Not studied yet', 'You told us this chapter is still pending'], silly: ['Silly mistakes', 'Easy question, wrong'], concept: ['Concept gap', 'Normal time, still wrong'], rushed: ['Rushed', 'Wrong in under half the class time, and well under your own average'],
+  time_sink: ['Long fight, still wrong', 'Fought it long, still wrong'], changed_correct_to_wrong: ['Changed a right answer', 'You had it right first'], guess: ['Guessed', 'Looked like a guess'] };
 
 function predict(score, t = T()) {
   const all = cutoffsOf(t).filter(c => !c.off).sort((a, b) => b.cutoff - a.cutoff), be = all.filter(c => c.be), ok = be.filter(c => c.cutoff <= score), up = be.filter(c => c.cutoff > score);
   const near = up.filter(c => c.cutoff === up[up.length - 1].cutoff)[0], best = ok[0] || all.filter(c => c.cutoff <= score)[0] || null;
   return { best, also: ok.slice(1, 3), near, margin: best ? score - best.cutoff : null };
-}
-function scribble(w, h) {
-  let d = ''; const N = 46, cx = w / 2, cy = h / 2;
-  for (let i = 0; i <= N * 1.14; i++) {
-    const t = i / N * 2 * Math.PI - 2.4, j = 1 + Math.sin(i * 1.9) * .018 + (i / N) * .05;
-    d += (i ? 'L' : 'M') + (cx + w / 2 * j * Math.cos(t)).toFixed(1) + ' ' + (cy + h / 2 * j * Math.sin(t)).toFixed(1);
-  }
-  return d;
 }
 const HAND = 'font-family="Ink Free,Segoe Print,cursive"';
 
@@ -100,11 +92,13 @@ function getSet(key, t = T()) {
     case 'mine': return { title: 'Guesses you marked', fn: x => x.mine, go: '#c-guess' };
     case 'unsaid': return { title: 'Looks like a guess', why: 'Answered far faster than the question needs. Tell us if you guessed.', fn: x => x.gx && !x.mine, go: '#c-guess' };
     case 'sure': return { title: 'Wrong, and you never doubted it', why: 'Not marked, not changed, not guessed. You walked out thinking these were right.', fn: x => isMain(x) && x.st === 'wrong' && !x.mk && !x.chg && !x.gx, go: '#told' };
-    case 'slips': return { title: 'Careless ones', why: 'Slips, misreads and rushed clicks. You could have had these.', fn: x => isMain(x) && x.st === 'wrong' && !x.gx && ['silly', 'misread', 'rushed'].includes(x.mt), go: '#told' };
+    case 'slips': return { title: 'Careless ones', why: 'Silly mistakes, misreads and rushed clicks. You could have had these.', fn: x => isMain(x) && x.st === 'wrong' && !x.gx && ['silly', 'misread', 'rushed'].includes(x.mt), go: '#told' };
     case 'nys': return { title: 'From chapters you haven’t studied', why: 'You told us these are pending. They need a first read, not a fix.', fn: x => !!x.nys, go: '#told' };
     case 'leftb': return { title: 'Worked on, left blank', why: 'You really worked on it, then left it. With 2 options ruled out, a pick is worth +1 on average.', fn: x => isMain(x) && isBlank(x) && !glance(x) && !x.nys, go: '#told' };
     case 'again': return { title: 'Same chapters, wrong again', why: 'These chapters cost you marks in the last mock too.', fn: (s => x => isMain(x) && x.st !== 'correct' && s.has(x.ch))(new Set(((againOf(t) || {}).again || []).map(c => c.ch))), go: '#againCard' };
-    case 'redo': return { title: 'Solve these again', why: 'You got them wrong, but most of the class got them right. Solve each one with the solution closed.', fn: nos(redoList(t)), go: '#todo' };
+    case 'redo': return { title: 'Solve these again', why: 'You got them wrong, but most of the class got them right. Solve each one with the solution closed.', fn: nos(redoList(t)), go: '#next' };
+    case 'redoleft': { const R = rtOf(t).runs || []; return { title: 'Still to fix', why: 'You have not solved these in a retest yet.', fn: nos(redoList(t).filter(n => !R.some(r => r.qs.includes(n) && rtRes(t, { ...r, qs: [n] }).fixed))), go: '#next' }; }
+    case 'fx': case 'fxl': case 'fxe': { const F = k === 'fx' ? new Set() : fixedOf(t), L = t.sheet.filter(x => FXT[v][2](x) && !F.has(x.n)); return { title: FXT[v][0], why: FXT[v][1], fn: nos((k === 'fxe' ? easyFirst(L).slice(0, 10) : L).map(x => x.n)), go: '#redoBox' }; }
     case 'lucky': return { title: 'Right, but by a guess', why: 'You got the mark without knowing it. Revise these like wrong ones.', fn: x => x.gx && x.st === 'correct', go: '#c-guess' };
     case 'pk': { const [a, b] = v.split('|'); return { title: KIND[a][0] + (b ? ': ' + b : ''), why: { quick: 'Not hard, and the class needs under 1:23. Take these on sight.', long: 'Not hard, but over 1:23 for the class. Save these for round 2.', hard: 'Rated hard, or under 40% of the class got it. Leave fast, try last.' }[a], fn: x => isMain(x) && kindOf(x) === a && (!b || x.sec === b), go: '#pickCard' }; }
     case 'pkx': return { title: 'Quick ones missed' + (v ? ': ' + v : ''), why: 'Not hard and not long. You guessed, got it wrong or left it.', fn: x => isMain(x) && kindOf(x) === 'quick' && (missed(x) || x.gx) && (!v || x.sec === v), go: '#pickCard' };
@@ -112,29 +106,29 @@ function getSet(key, t = T()) {
     case 'pkl': return { title: 'Long ones that should have waited', why: 'Simple but long. On the first look they came out wrong or over time.', fn: trap, go: '#pickCard' };
     case 'pkt': return { title: 'Quick ones that waited past 2:00', fn: x => isMain(x) && kindOf(x) === 'quick' && (x.seen == null || x.seen >= 7200), go: '#pickCard' };
     case 'chg': return { title: 'Answers you changed', fn: x => x.chg > 0, go: '#c-change' };
-    case 'ot': return v === 'you' ? { title: 'Overtime for you', why: 'Over 2× your own average for that subject, and slower than the class.', fn: x => x.otr === 'you' || x.otr === 'both', go: '#c-over' } : { title: 'Overtime against the class', why: 'Over 1.75× the class time for that exact question.', fn: x => x.otr === 'class' || x.otr === 'both', go: '#c-over' };
-    case 'over': return { title: 'Overtime', why: 'Over 2× your subject average and slower than the class, or over 1.75× the class time for that question.', fn: x => !!x.otr, go: '#c-over' };
+    case 'ot': return v === 'you' ? { title: 'Too long for you', why: 'Over 2× your own average for that subject, and slower than the class.', fn: x => x.otr === 'you' || x.otr === 'both', go: '#c-over' } : { title: 'Too long against the class', why: 'Over 1.75× the class time for that exact question.', fn: x => x.otr === 'class' || x.otr === 'both', go: '#c-over' };
+    case 'over': return { title: 'Long fights', why: 'Over 2× your subject average and slower than the class, or over 1.75× the class time for that question.', fn: x => !!x.otr, go: '#c-over' };
     case 'easy': return { title: 'Easy ones missed', fn: x => x.d === 'E' && isMain(x) && missed(x), go: '#c-diff' };
     case 'class': return { title: 'Class got it, you didn’t', why: '70% or more of the class got these right.', fn: x => x.coh >= 70 && isMain(x) && missed(x), go: '#c-class' };
     case 'calc': return { title: 'Calculation-heavy', fn: x => x.calc, go: '#c-calc' };
     case 'mark': return { title: 'Marked for review', fn: x => x.mk, go: '#c-marked' };
     case 'never': return { title: 'Marked, never reopened', fn: nos(t.marked.never), go: '#c-marked' };
     case 'late': return { title: 'Easy ones met after 2:00', why: 'Easy, or 70%+ of the class gets them right. You first opened them after 2:00.', fn: nos(t.late_easy.map(e => e.q)), go: '#routeCard' };
-    case 'loop': return { title: 'Reopened in the recheck loop', fn: nos(k9.on ? k9.qs : []), go: '#loopCard' };
+    case 'loop': return { title: 'Reopened while rechecking', fn: nos(k9.on ? k9.qs : []), go: '#loopCard' };
     case 'loopchg': return { title: 'Changed in the last 45 min', fn: nos(k9.change_qs), go: '#loopCard' };
-    case 'rush': return { title: 'The quick-guess burst', fn: nos(t.rush ? t.rush.qs : []), go: '#bonusCard' };
-    case 'burst': return { title: 'Mid-test guesses', why: 'Guessed long before the bonus could be opened.', fn: nos(t.bursts.flatMap(b => b.qs)), go: '#timeline' };
+    case 'rush': return { title: 'Your quick guesses', fn: nos(t.rush ? t.rush.qs : []), go: '#bonusCard' };
+    case 'burst': return { title: 'Guessed too early', why: 'Guessed long before the bonus could be opened.', fn: nos(t.bursts.flatMap(b => b.qs)), go: '#timeline' };
     case 'r2': return { title: 'Answered in round 2' + (v ? ': ' + v : ''), why: 'Left on the first look, answered properly later.', fn: nos(t.rounds.filter(r => !v || r.sec === v).flatMap(r => r.qs)), go: '#roundCard' };
     case 'r2lost': return { title: 'Left, then guessed or blank', why: 'Left on the first look and never properly answered.', fn: nos(t.rounds.flatMap(r => r.lost_qs)), go: '#roundCard' };
     case 'left': return { title: 'Left on the first look: ' + v, fn: nos(t.rounds.filter(r => r.sec === v).flatMap(r => [...r.qs, ...r.lost_qs])), go: '#roundCard' };
-    case 'conf': return { title: 'Stuck in confusion', why: 'A second full fight that ended in overtime, or 2+ option changes.', fn: x => !!x.cf, go: '#c-conf' };
+    case 'conf': return { title: 'Went back and forth', why: 'A second long fight on the same question, or 2+ option changes.', fn: x => !!x.cf, go: '#c-conf' };
     case 'sig': return { title: 'Worth a recheck, not reopened', why: 'Answered very fast or marked for review, and not opened in the last 15 minutes.', fn: nos(t.last15 ? t.last15.doubt_qs : []), go: '#loopCard' };
-    case 'panic': return { title: 'Slipped right after a long fight', fn: nos(t.panic.map(p => p.q)), go: '#c-ripple' };
+    case 'panic': return { title: 'Lost right after a long fight', fn: nos(t.panic.map(p => p.q)), go: '#c-ripple' };
     case 'chgd': return { title: 'Changed while solving', fn: nos(t.changing.during.qs), go: '#c-change' };
     case 'chgb': return { title: 'Changed on coming back', fn: nos(t.changing.back.qs), go: '#c-change' };
     case 'l45': { const s = new Set(t.track.filter(v => v[0] >= 8100).map(v => v[4])); return { title: 'Opened in the last 45 min', fn: x => s.has(x.n), go: '#timeline' }; }
     case 'dead': return { title: 'Time spent, left blank', fn: x => isMain(x) && isBlank(x) && !glance(x), go: '#c-over' };
-    case 'st': return { title: step && step.added ? 'Careless ones, wrong' : (STEP[v] || [v])[0], why: step && step.added ? 'Easy ones you lost, plus the ones you told us you could have had.' : STEP[v] && STEP[v][1], fn: nos(step ? stepQs(t, step) : []), go: '#must' };
+    case 'st': return { title: step && step.added ? 'Careless ones, wrong' : (STEP[v] || [v])[0], why: step && step.added ? 'Easy ones you lost, plus the ones you told us you could have had.' : STEP[v] && STEP[v][1], fn: nos(step ? stepQs(t, step) : []), go: '#fixes' };
     case 'ql': return { title: QUAL[v][0], why: QUAL[v][2], fn: x => x.ql === v, go: '#c-quality' };
     case 'mt': return { title: (MIST[v] || [v])[0], why: (MIST[v] || [])[1], fn: x => isMain(x) && x.st === 'wrong' && (x.mt || 'concept') === v, go: '#c-mist' };
     case 'sec': return { title: v, fn: x => isMain(x) && x.sec === v, go: '#zones' };
@@ -147,8 +141,8 @@ function getSet(key, t = T()) {
   }
   return { title: key, fn: () => false, go: '#answers' };
 }
-const STEP = { bonus: ['Stayed after it dried up', 'These blanks kept the 12 bonus questions shut.'], redo: ['Guessed with time left', 'You clicked through these early. There was time to solve them.'], silly: ['Easy ones, wrong', 'Easy questions, normal time, still wrong.'], flip: ['Right first, then changed', 'You had the correct option and changed it.'],
-  rushed: ['Answered too fast', 'Wrong in under half the class time, and well under your own average.'], burst: ['Mid-test guesses', 'Guessed long before the bonus could be opened.'], time: ['Long fights', 'Each one went past your limit. The extra minutes were worth more elsewhere.'] };
+const STEP = { bonus: ['Blanks that locked the bonus', 'These blanks kept the 12 bonus questions shut.'], redo: ['Guessed with time left', 'You clicked through these early. There was time to solve them.'], silly: ['Silly mistakes', 'Easy questions, normal time, still wrong.'], flip: ['Right first, then changed', 'You had the correct option and changed it.'],
+  rushed: ['Rushed answers', 'Wrong in under half the class time, and well under your own average.'], burst: ['Guessed too early', 'Guessed long before the bonus could be opened.'], time: ['Long fights', 'Each one went past your limit. The extra minutes were worth more elsewhere.'] };
 /* one count per habit, everywhere: the marks stop where the bonus number takes over, the count does not */
 const KINDN = { flip: 'changed_correct_to_wrong', rushed: 'rushed', silly: 'silly' };
 const stepQs = (t, s) => !KINDN[s.key] || !t.potential.steps.some(z => z.key === 'bonus') ? s.qs : [...new Set([...s.qs, ...t.sheet.filter(x => isMain(x) && x.st === 'wrong' && !x.mine && !x.out && x.mtb === KINDN[s.key]).map(x => x.n)])].sort((a, b) => a - b);
@@ -163,7 +157,7 @@ function overlaps(key, qs) {
     if (c >= 2 && c < qs.length && c / qs.length >= .25) out.push([k, c, st.title, (c / qs.length) / (base + .05)]); });
   return out.sort((a, b) => b[3] - a[3]).slice(0, 4);
 }
-const rel = (...L) => `<div class="rel"><span>Linked</span>${L.filter(Boolean).map(([h, l]) => h[0] === '#' ? `<a href="${h}">${l}</a>` : `<button data-set="${h}">${l}</button>`).join('')}</div>`;
+const rel = (...L) => `<div class="rel"><span>See also</span>${L.filter(Boolean).map(([h, l]) => h[0] === '#' ? `<a href="${h}">${l}</a>` : `<button data-set="${h}">${l}</button>`).join('')}</div>`;
 /* which overtime rule did it break: your own subject average (2x, and slower than the class), the class time for that question (1.75x), or both */
 const otWhy = (x, t = T()) => { const a = t.overtime.sec_avg[x.sec] || 0, you = a ? x.t / a : 0, cls = x.t / x.cls; return { avg: a, you, cls, byYou: x.otr === 'you' || x.otr === 'both', byCls: x.otr === 'class' || x.otr === 'both' }; };
 const otText = (x, t) => { const w = otWhy(x, t), y = `<b>${w.you.toFixed(1)}×</b> your ${short(x.sec)} average (${mmss(w.avg)})`, c = `<b>${w.cls.toFixed(1)}×</b> the class time (${mmss(x.cls)})`; return w.byYou && w.byCls ? `${y} and ${c}` : w.byYou ? `${y}, and slower than the class (${mmss(x.cls)})` : `${c}. By your own average it is fine: ${w.you.toFixed(1)}×`; };
@@ -179,12 +173,14 @@ const byPace = (t, k, subs = ['Mathematics', 'Physics']) => subs.map(s => `${sho
 const lookRule = (t, subs) => `No method by half your usual time (${byPace(t, 'look', subs)})? Leave it for round 2.`;
 const roundOne = t => `One full round of quick ones first. ${lookRule(t)}`;
 
-/* ── navigation: one bar that is a side rail on wide screens; each stop carries its own number ── */
+/* ── the tiles under “More insights”: each carries its own number ── */
 function renderNav() {
-  const t = T(), p = prevT(), fix = t.potential.total - t.score.total;
-  const N = [['overview', 'Score', t.score.total], ['must', 'Check first', '+' + fix, 'star'], ['last45', 'Last 45 min', ...callOf(t).nav], ['hours', '3-hour route', ''],
-    ['time', 'Time', t.overtime.n + ' over'], ['mistakes', 'Mistakes', t.score.wrong + ' wrong'], ['compare', `You vs ${t.compare.goal.target.score}`, '', 'isnew'], ['sections', 'Subjects', short(studyOf(t).s), 'bad'], ['answers', 'Answer sheet', ''], ['retest', 'Retest', t.sheet.filter(rtMiss).length + ' Qs'], ['progress', 'Progress', p ? sg(t.score.total - p.score.total) : '']];
-  $('#jump').innerHTML = N.map(([id, l, v, c]) => `<a href="#${id}" class="${c || ''}"><span>${l}</span>${c === 'isnew' ? NEW : v !== '' ? `<b>${v}</b>` : ''}</a>`).join('');
+  const t = T(), p = prevT(), hab = ['silly', 'misread', 'rushed', 'changed_correct_to_wrong', 'guess'].reduce((n, k) => n + (t.mistakes[k] || []).length, 0);
+  const N = [['fixes', 'Marks you can win back', t.potential.total > t.score.total ? `${plural(t.potential.total - t.score.total, 'mark')}, explained` : 'nothing big to fix'], ['mistakes', 'Why you lost marks', `${hab} of ${t.sheet.filter(x => isMain(x) && x.st === 'wrong').length} were habits`], ['sections', 'Weak chapters', `${short(studyOf(t).s)} needs you most`], ['time', 'Time management', `${plural(t.overtime.n, 'long fight')}`], ['last45', 'Last 45 minutes', t.bonus.unlocked ? `bonus gave ${sg(t.bonus.marks)}` : { 'right to stay': 'right to skip the bonus' }[callOf(t).nav[0]] || callOf(t).nav[0]],
+    ['hours', 'Paper strategy', `${t.phases[0].correct} right in 30 min`], ['compare', `You vs ${t.compare.goal.target.score} scorers`, 'subject by subject'], ['answers', 'Question by question', 'every click you made'], ['progress', 'Mock-to-mock progress', p ? `${sg(t.score.total - p.score.total)} since Mock ${p.mock}` : 'starts with your next mock'],
+    ['score', 'Full scorecard', `${t.rank.percentile.toFixed(1)} percentile`], !$('#told').hidden && ['you', 'What you felt', 'vs what you did']].filter(Boolean);
+  $('#jump').innerHTML = N.map(([id, l, v]) => `<button data-deep="${id}" aria-expanded="${S.deep === id}"><em hidden>★ Must see</em><b>${l}</b><span>${v}</span></button>`).join('');
+  $('#compare h2').textContent = `You vs ${t.compare.goal.target.score} scorers`;
 }
 
 /* ═════ guesses. Your word beats ours: a mark by you counts, "I solved it" clears ours, and everything below follows ═════ */
@@ -234,7 +230,7 @@ function markGuess(ns, v) { const t = T(), m = gStore(t); ns.forEach(n => { if (
 /* redraw what guesses touch, keeping the tapped spot where it was */
 function regrade(el) {
   const box = el && !el.closest('#drawer') && el.closest('article[id],aside[id]'), id = box && box.id, y = box ? box.getBoundingClientRect().top : 0, inDr = el && el.closest('#drawer');
-  applyGuesses(T()); renderNav(); renderSheet(); renderStrip(); renderFelt(); renderBoard(); renderPhases(); renderPick(); renderRounds(); renderCall(); renderBonus(); renderTime(); renderMistakes(); renderZones(); renderTakes(); renderOMR(); renderJourney(); renderGoals(); renderTrend(); renderAgain(); renderHabits(); renderRetest(); renderTodo(); tidy();
+  applyGuesses(T()); renderSheet(); renderStrip(); renderFelt(); renderNav(); renderBoard(); renderPhases(); renderPick(); renderRounds(); renderCall(); renderBonus(); renderTime(); renderMistakes(); renderZones(); renderTakes(); renderOMR(); renderJourney(); renderGoals(); renderTrend(); renderAgain(); renderHabits(); renderRetest(); renderTop(); renderHabit(); renderNext(); tidy();
   if (S.dr) { if (T().sheet.filter(getSet(S.dr.key).fn).length) renderDrawer(); else closeDrawer(); }
   if (id) scrollBy({ top: document.getElementById(id).getBoundingClientRect().top - y, behavior: 'instant' });
   const wy = el && el.dataset.why; const f = wy && $(`${inDr ? '#drawer' : '#' + id} [data-why="${wy}"]`) || $(`${inDr ? '#drawer' : id ? '#' + id : 'main'} .gm button, ${inDr ? '#drawer .x' : 'none'}`); if (f && (inDr || el.closest('.gm, .wy'))) f.focus({ preventScroll: true });
@@ -253,7 +249,7 @@ function whyUI(x) {
 }
 function guessCard(t) {
   const G = t.sheet.filter(x => x.gx), mine = G.filter(x => x.mine), ask = G.filter(x => !x.mine), r = G.filter(x => x.st === 'correct'), w = G.length - r.length, a = solvedAcc(t);
-  return `<h4>Your guesses ${NEW}</h4>${G.length ? `<p class="lead"><b>${G.length}</b> guessed: ${r.length} right, ${w} wrong, <b class="${3 * r.length - w < 0 ? 'red' : 'green'}">${sg(3 * r.length - w)}</b>. On the ones you really solved, your accuracy is <b>${pct(a)}</b>${Math.abs(a - t.score.acc) >= .01 ? `, not ${pct(t.score.acc)}` : ''}.</p>
+  return `<h4>Did your guesses pay? ${NEW}</h4>${G.length ? `<p class="lead"><b>${G.length}</b> guessed: ${r.length} right, ${w} wrong, <b class="${3 * r.length - w < 0 ? 'red' : 'green'}">${sg(3 * r.length - w)}</b>. On the ones you really solved, your accuracy is <b>${pct(a)}</b>${Math.abs(a - t.score.acc) >= .01 ? `, not ${pct(t.score.acc)}` : ''}.</p>
      <div class="stackbar" style="margin-bottom:6px">${[[mine.length, 'var(--c-d0467f)', 'marked by you'], [ask.length, 'var(--c-eba9c6);color:var(--c-5b1836)', 'look like guesses']].filter(z => z[0]).map(([v, c, l]) => `<span style="flex:${v};background:${c}" data-tip="<b>${v}</b> ${l}">${v}</span>`).join('')}</div>
      <div class="legend"><span><i style="background:var(--c-d0467f)"></i>marked by you</span><span><i style="background:var(--c-eba9c6)"></i>looks like a guess</span></div>
      ${ask.length ? `<div class="gm"><span><b>${ask.length}</b> ${ask.length === 1 ? 'looks like a guess. Was it?' : 'look like guesses. Were they?'}</span><button data-gall="me">Yes, mark ${ask.length === 1 ? 'it' : 'all ' + ask.length}</button><button data-gall="no">No, I solved them</button></div>` : ''}
@@ -280,10 +276,10 @@ function renderPick() {
   const t = T(), P = pickOf(t), { quick: q, long: l, hard: h } = P, st = studyOf(t);
   const see = q.n ? q.spotted / q.n : 1, qa = q.right + q.wrong ? q.right / (q.right + q.wrong) : 0, tr = l.n ? P.traps.length / l.n : 0, walked = q.n - q.spotted, unseen = q.X.filter(x => !x.h.length).length;
   const lostMin = sum(h.X.filter(x => x.st !== 'correct'), x => x.t) / 60;
-  const head = unseen >= 4 ? [`${unseen} quick ones never got opened`, 'bad'] : see < .8 ? [`You walked past ${walked} quick ones`, 'bad'] : qa < .75 ? ['You find the quick ones, then slip on them', 'bad'] : tr > .25 ? ['You spot quick ones well. Long ones still pull you in', 'meh'] : ['Good judging: quick ones first, long ones later', 'good'];
+  const head = unseen >= 4 ? [`${unseen} quick ones never got opened`, 'bad'] : see < .8 ? [`You walked past ${walked} quick ones`, 'bad'] : qa < .75 ? ['You find the quick ones, then get them wrong', 'bad'] : tr > .25 ? ['You spot quick ones well. Long ones still pull you in', 'meh'] : ['Good judging: quick ones first, long ones later', 'good'];
   const col = { first: 'var(--c-2e7a4b)', later: 'var(--c-b9d5c1);color:var(--on-pale)', wrong: 'var(--c-c0392b)', guess: 'var(--c-d0467f)', blank: 'var(--c-85888f)' };
   const bar = z => `<span class="stackbar">${[[z.first, 'first', 'right on the first look'], [z.right - z.first, 'later', 'right on coming back'], [z.wrong, 'wrong', 'wrong'], [z.guess, 'guess', 'guessed'], [z.blank, 'blank', 'left blank']].filter(a => a[0]).map(([n, c, s]) => `<span style="flex:${n};background:${col[c]}" data-tip="<b>${n}</b> ${s}">${n}</span>`).join('')}</span>`;
-  const V = { quick: unseen >= 4 ? [`${unseen} never opened`, 'bad'] : walked >= .1 * q.n && walked >= 3 ? [`missed ${walked} on sight`, see < .8 ? 'bad' : 'meh'] : qa < .75 ? ['spotted, but slipped', 'meh'] : ['well picked', 'good'],
+  const V = { quick: unseen >= 4 ? [`${unseen} never opened`, 'bad'] : walked >= .1 * q.n && walked >= 3 ? [`missed ${walked} on sight`, see < .8 ? 'bad' : 'meh'] : qa < .75 ? ['spotted, but wrong', 'meh'] : ['well picked', 'good'],
     long: !l.n ? ['none here', 'n'] : tr > .4 ? ['pulled you in', 'bad'] : tr > .25 ? ['some traps', 'meh'] : ['well judged', 'good'], hard: !h.n ? ['none here', 'n'] : lostMin >= 25 ? ['fought too long', 'bad'] : lostMin >= 15 ? ['a bit long', 'meh'] : ['under control', 'good'] };
   const say = { quick: `<b>${q.right} of ${q.n}</b> right${q.wrong ? `, ${q.wrong} wrong (−${4 * q.wrong})` : ''}`, long: P.traps.length ? `<b>${P.traps.length} of ${l.n}</b> should have waited: wrong or over time at first look` : `<b>${l.right} of ${l.n}</b> right`, hard: `<b>${h.right} of ${h.n}</b> right. <b>${Math.round(lostMin)} min</b> went to the ones you didn't get` };
   const mx = Math.max(q.per10, l.per10, h.per10, 1), row = z => `<button class="krow" data-set="pk:${z.k}" ${z.n ? '' : 'disabled'}><span class="kn"><b>${KIND[z.k][0]}</b><small>${KIND[z.k][2]}</small></span><span class="kb">${bar(z)}<em>${say[z.k]}</em></span>
@@ -303,9 +299,9 @@ function renderPick() {
     <div class="legend">${[['first', 'right, first look'], ['later', 'right, came back'], ['wrong', 'wrong'], ['guess', 'guessed'], ['blank', 'blank']].map(([c, s]) => `<span><i style="background:${col[c].split(';')[0]}"></i>${s}</span>`).join('')}</div>
     <div class="split2" style="margin-top:16px"><div><div class="sub">Solved right, by subject</div><table class="cmpt picks"><thead><tr><th></th><th>Quick</th><th>Long</th><th>Hard</th></tr></thead><tbody>${SUBJ.map(s => `<tr class="${s === st.s ? 'on' : ''}"><td>${s}${s === st.s ? ' <span class="pill bad">toughest</span>' : ''}</td>${['quick', 'long', 'hard'].map(k => cell(s, k)).join('')}</tr>`).join('')}</tbody></table></div>
       <div><div class="toughb"><h5>${st.s} is your toughest. Did you find its easy ones?</h5>${tough}</div>${tips.length ? `<ul class="tips one">${tips.join('')}</ul>` : ''}</div></div>
-    <div class="fix" style="margin-top:14px"><b>Next mock:</b> ${rule} <button class="linkbtn" data-note="${rule}">Add to my learnings</button></div>
+    <div class="fix" style="margin-top:14px"><b>Next mock:</b> ${rule} <button class="linkbtn" data-note="${rule}">Add to my notes</button></div>
     <details class="more"><summary>How we sort questions</summary><p><b>Hard:</b> rated hard, or under 40% of the class got it. <b>Quick:</b> the rest, if the class needs no more than ${mmss(t.typical)}, its time on the middle question of this paper. <b>Simple but long:</b> the rest that need more. “Toughest” is the subject furthest behind ${st.vs}.</p></details>
-    ${rel(['#roundCard', 'What you did on coming back'], ['#c-over', 'Overtime'], ['#c-calc', 'Calculation-heavy'], miss.length > 0 && [`pkx:${st.s}`, `Quick ones missed in ${nm}`], ['pkx', 'All quick ones missed'])}`;
+    ${rel(['#roundCard', 'What you did on coming back'], ['#c-over', 'Long fights'], ['#c-calc', 'Long calculations'], miss.length > 0 && [`pkx:${st.s}`, `Quick ones missed in ${nm}`], ['pkx', 'All quick ones missed'])}`;
 }
 
 /* ═════ weak spots and practice spots: two different problems, two different fixes ═════ */
@@ -323,30 +319,257 @@ function spotsHTML(all) {
 function typeOf(t) {
   const a = solvedAcc(t), A = t.sheet.filter(x => isMain(x) && isAns(x) && !x.gx).length, un = 130 - A, q = pickOf(t).quick, k = (t.potential.steps[0] || {}).key, blank = t.sheet.filter(x => isMain(x) && isBlank(x)).length, R = t.call.redo;
   if (R && t.sheet.filter(x => isMain(x) && x.gx).length > 10) return ['Gave up too early', `You guessed ${R.n} questions by ${cmin(R.by)}, with ${hleft(R.by)} still on the clock. You get ${pct(a)} right when you really solve.`];
-  if (a >= .8 && A >= 110) return ['Fast and accurate', `${pct(a)} on ${A} solved. The level is there. Now it is the bonus and zero slips.`];
+  if (a >= .8 && A >= 110) return ['Fast and accurate', `${pct(a)} on ${A} solved. The level is there. Now it is the bonus and zero silly mistakes.`];
   if (a < .6 && A >= 105 && blank <= 10) return ['Fast, but loose', `You reach everything, but ${pct(1 - a)} of it goes wrong. Slow down on quick ones and leave more hard ones.`];
   if (a < .6) return ['Still building', `Forget the hard ones for now. The ${q.n} quick ones alone are worth ${3 * q.n} marks. You have ${3 * q.right} of them.`];
   if (A < 110) return [a >= .75 ? 'Careful, but slow' : 'Slow paper', `${pct(a)} right on what you solved, but ${un} questions never got a real try. Speed is your next marks.`];
   const n0 = k ? stepQs(t, t.potential.steps[0]).length : 0;
-  return { silly: ['Good pace, careless slips', `You reach the easy ones, then lose them: ${n0} this time. Reread before you click.`], rushed: ['Quick hand, hasty clicks', `Your speed is fine. But ${plural(n0, 'answer')} went in under half the class time and came out wrong. Reread those before you click.`], flip: ['Right first, then doubt', `You had ${n0} right and changed them. Trust your first answer unless you find the mistake.`],
-    bonus: ['Ready for the bonus', 'Your own paper dried up and you stayed. Next time, go.'], burst: ['Guessed too early', 'Guesses belong right before the bonus, not in the middle.'], time: ['Stuck in long fights', 'Cap each question and move on.'] }[k] || ['Steady', 'No big leak. Now it is speed and more chapters.'];
+  return { silly: ['Good pace, silly mistakes', `You reach the easy ones, then lose them: ${n0} this time. Reread before you click.`], rushed: ['Quick hand, hasty clicks', `Your speed is fine. But ${plural(n0, 'answer')} went in under half the class time and came out wrong. Reread those before you click.`], flip: ['Right first, then doubt', `You had ${n0} right and changed them. Trust your first answer unless you find the mistake.`],
+    bonus: ['Ready for the bonus, but stayed', 'Your own paper dried up and you stayed. Next time, go.'], burst: ['Guessed too early', 'Guesses belong right before the bonus, not in the middle.'], time: ['Stuck in long fights', 'Cap each question and move on.'] }[k] || ['Steady', 'No big leak. Now it is speed and more chapters.'];
 }
 function planHTML(t) {
-  const st = studyOf(t), ty = typeOf(t), P = pickOf(t), z = r2Of(t), f0 = t.phases[0], fl = t.first_look_min, C = t.call, B = P.of('quick', st.s);
-  const fast = t.speed.filter(s => s.minutes > 1 && s.section !== st.s).sort((a, b) => b.per_min - a.per_min).slice(0, 2), aim = f0.correct >= 40 ? f0.correct : Math.min(40, f0.correct + Math.max(2, Math.round(.15 * f0.correct)));
-  const V = [['0:00 – 0:30', 'Fast start', `Open with <b>${fast.map(s => short(s.section)).join(' and ')}</b>. They pay you fastest. Quick ones only.`, f0.attempted < START_MIN ? `20–25 attempted, ${aim} right (you had ${f0.attempted} and ${f0.correct})` : aim > f0.correct ? `${aim} right (you had ${f0.correct})` : `${aim} right again`],
-    ['0:30 – 2:15', 'Round 1, all subjects', `Quick ones everywhere. ${st.s} is your toughest${B.n ? `: find its easy ones first, about ${B.n} in this paper` : ', so keep it for last'}. ${lookRule(t)} Already solving? Carry on.`, fl && fl <= 150 ? `all 130 seen by ${cmin(C.redo || solvedAcc(t) < .6 ? 135 : Math.min(Math.max(fl, 105), 135))}` : '110 seen by 2:30'],
+  const { st, f0, fast, aim, seen, by } = paceOf(t), ty = typeOf(t), P = pickOf(t), z = r2Of(t), C = t.call, B = P.of('quick', st.s);
+  const V = [['0:00 – 0:30', 'Fast start', `Open with <b>${fast.join(' and ')}</b>. They pay you fast. Quick ones only.`, f0.attempted < START_MIN ? `20–25 attempted, ${aim} right (you had ${f0.attempted} and ${f0.correct})` : aim > f0.correct ? `${aim} right (you had ${f0.correct})` : `${aim} right again`],
+    [`0:30 – ${by}`, 'Round 1, all subjects', `Quick ones everywhere. ${st.s} is your toughest${B.n ? `: find its easy ones first, about ${B.n} in this paper` : ', so keep it for last'}. ${lookRule(t)} Already solving? Carry on.`, seen],
     ['Then', 'Round 2', z.lost > z.back && z.lost >= 3 ? `Go back to the long ones you left. Last time ${z.lost} of ${z.left} ended as a guess or blank.` : z.back >= 3 ? `Go back to the long ones you left. It gave you ${sg(z.marks)} this time.` : 'You rarely come back. Leave the long ones on purpose, then return.', t.confusion.again >= 2 ? 'one fight per question' : `${z.lost > z.back ? 'keep 25 minutes' : 'one subject at a time'}`],
     ['Last stretch', 'Bonus or recheck', callOf(t).rule + (C.tier === 'low' || ['skip', 'slow', 'redo'].includes(C.verdict) ? '' : ' <b>Once the bonus opens, your 130 lock.</b>'), C.tier === 'low' || C.verdict === 'skip' ? 'no bonus yet' : C.verdict === 'slow' ? '110 seen first' : C.redo ? 'no early guesses' : `decide by ${cmin(C.latest)}`]];
   const f = feelOf(t), pd = pendingOf(t), pl = planOf(t), dq = doubtOf(t), en = endOf(t), own = [en && !en.rule && [en.v === 'no' ? `You solved those quick ones` : `${en.head.replace(/^You said: (.*)$/, 'You said “$1”')}`, en.fix], pl && !pl.ok && [pl.na ? 'You had no real plan this time' : `You said “${pl.name.toLowerCase()}”. Your clicks ${pl.half ? 'partly agree' : pl.ours === 'two' ? 'show two rounds' : pl.p === 'two' ? 'show one go' : 'differ'}`, pl.fix], dq && !dq.ok && [`With two options left you ${{ pick: 'picked one', mark: 'marked it', leave: 'left it blank', fight: 'kept solving' }[dq.d]}`, dq.fix], f && !(f.f === 'fine' && f.ok) && [f.ok ? `You said “${f.name.toLowerCase()}”, and your clicks agree` : f.half ? `You said “${f.name.toLowerCase()}”, and your clicks partly agree` : f.f === 'fine' ? 'It felt fine to you' : f.ours === 'fine' ? `You said “${f.name.toLowerCase()}”. Your clicks don’t show it` : `You said “${f.name.toLowerCase()}”. Your clicks point to ${FEEL[f.ours][2]}`, f.tip.fix], pd && pd.poor && [`${pd.ch.slice(0, 2).join(', ')}${pd.ch.length > 2 ? ` and ${pd.ch.length - 2} more` : ''} not studied yet`, 'Skip on sight till they are done.']].filter(Boolean);
   const note = V.map(v => `${v[1]}: ${v[3]}`).join('; ') + '.' + own.map(o => ' ' + o[1]).join('');
   return `<article class="paper plan" id="planCard"><div class="ph0"><div><small>This mock you were</small><h3>${ty[0]}</h3></div><p>${ty[1]}</p></div>
-    <h4>Your plan for the next mock ${NEW}</h4><ol>${V.map(v => `<li><small>${v[0]}</small><b>${v[1]}</b><p>${v[2]}</p><em>Aim: ${v[3]}</em></li>`).join('')}</ol>
+    <h4>Your full plan for Mock ${t.mock + 1} ${NEW}</h4><ol>${V.map(v => `<li><small>${v[0]}</small><b>${v[1]}</b><p>${v[2]}</p><em>Aim: ${v[3]}</em></li>`).join('')}</ol>
     ${own.length ? `<div class="planq">${own.map(o => `<p><small>${o[0]}</small>${o[1]}</p>`).join('')}</div>` : ''}
-    <div class="rel"><span>Built from</span><a href="#phaseCard">Your start</a><a href="#pickCard">Easy ones first</a><a href="#roundCard">Two rounds</a><a href="#callCard">Bonus: go or stay</a><button data-note="${note}">Add plan to my learnings</button></div></article>`;
+    <div class="rel"><span>Built from</span><a href="#phaseCard">Your start</a><a href="#pickCard">Easy ones first</a><a href="#roundCard">Second round</a><a href="#callCard">The bonus decision</a><button data-note="${note}">Save to my notes</button></div></article>`;
 }
 
-/* ═════ 2. the notice board ═════ */
+/* ═════ 1. the first screen: how it went, what went wrong, what next. One line each. The reasons and the maths live in “More insights” ═════ */
+const COST = { silly: 'Silly mistakes', rushed: 'Rushing', flip: 'Changing answers', bonus: 'The missed bonus', time: 'Long fights', redo: 'Guessing early', burst: 'Guessing early', speed: 'Slow speed' };
+const nice = s => s === 'Mathematics' ? 'Maths' : s;
+const minus = v => String(Math.round(v)).replace('-', '−');
+const vbars = L => { const m = Math.max(1, ...L.map(r => r[1])); return `<div class="vb">${L.map(([l, v, txt, c]) => `<span>${l}</span><i><u class="${c}" style="width:${Math.max(3, 100 * Math.max(0, v) / m)}%"></u></i><b>${txt}</b>`).join('')}</div>`; };
+const vchips = (Q, set) => `<div class="vq" data-in="${set}">${Q.slice(0, 7).map(x => chip(x.n, x.st === 'correct' ? 'c' : x.st === 'wrong' ? 'w' : '')).join('')}${Q.length > 7 ? `<span>+${Q.length - 7}</span>` : ''}</div>`;
+/* every leak of this mock as one short card, biggest first: a subject, a habit or speed. leadOf() ranks them the same way */
+function leaksOf(t) {
+  const st = studyOf(t), rc = reachOf(t), C = t.call, p = D.tests[t.mock - 2], sq = pickOf(t).of('quick', st.s), avg = (Q, f) => sum(Q, f) / Q.length, out = [];
+  const V = {
+    silly: Q => { const by = [...new Set(Q.map(x => x.sec))]; return [`<b>${Math.round(avg(Q, x => x.coh))}% of the class</b> got ${Q.length === 1 ? 'it' : 'these'} right.${by.length === 1 && Q.length > 2 ? ` All in ${short(by[0])}.` : ''}`, vchips(Q, 'st:silly')]; },
+    rushed: Q => [`Wrong, in <b>under half</b> the class time.`, vbars([['You', avg(Q, x => x.t), mmss(avg(Q, x => x.t)), 'r'], ['Class', avg(Q, x => x.cls), mmss(avg(Q, x => x.cls)), 'g']])],
+    flip: Q => ['You had <b>the right option</b> first.', `<div class="vf">${Q.slice(0, 4).map(x => `<button data-q="${x.n}">${qn(x.n)} <b class="g">${x.key}</b>→<b class="r">${x.fin || '–'}</b></button>`).join('')}</div>`],
+    bonus: () => ['Your own paper had <b>dried up</b>. You stayed.', vbars([['Go', C.go.jump, sg(C.go.jump), 'g'], ['You stayed', C.go.after, sg(C.go.after), 'r']])],
+    redo: () => [`You still had <b>${hleft(C.redo.by)}</b> left.`, vbars([['Solving', C.stay, sg(C.stay), 'g'], ['Guessing', C.redo.net, sg(C.redo.net), 'r']])],
+    time: Q => [`<b>${t.overtime.freed_min} min</b> went past your limit.`, vbars([['You', avg(Q, x => x.t), mmss(avg(Q, x => x.t)), 'r'], ['Limit', avg(Q, x => x.lim), mmss(avg(Q, x => x.lim)), 'g']])],
+    burst: (Q, s) => [`Only <b>${s.burst.correct} right</b>, with over an hour left.`, vchips(Q, 'burst')],
+  };
+  const FIX = { bonus: () => `New answers dry up? Open the bonus by ${cmin(C.latest)}.`, time: () => 'Past your limit? Mark it and move on.' }, TITLE = { bonus: () => `Bonus missed at ${cmin(C.go.min)}` };
+  if (rc) out.push({ key: 'speed', marks: rc.worth, unit: 'marks', title: `${rc.q} quick ones left blank`, why: `The class needs only <b>${rc.need} min</b> for all of them.`, viz: vbars([['You', rc.me, mmss(rc.me), 'r'], ['Class', rc.cl, mmss(rc.cl), 'g']]), fix: 'One fast round of quick ones first. Long ones later.', set: 'reach', n: rc.q });
+  story(t).forEach(s => { const Q = t.sheet.filter(getSet(s.set, t).fn), v = V[s.key](Q, t.potential.steps.find(z => z.key === s.key));
+    out.push({ key: s.key, marks: s.marks, unit: 'marks', title: (TITLE[s.key] || (() => s.title))(), why: v[0], viz: v[1], fix: (FIX[s.key] || (() => s.fix))(), set: s.set, n: Q.length, go: ['bonus', 'redo'].includes(s.key) && '#callCard' }); });
+  if (st.gap >= 5) { const left = st.blank > st.wrong, c = st.concept, w = st.wrong;
+    out.push({ key: 'study', marks: Math.round(st.gap), unit: `vs ${st.vs}`, st, title: `${nice(st.s)}: ${minus(st.me.marks)} of ${st.max}`, why: left ? `<b>${st.blank} left blank</b>, ${w} wrong.` : 2 * c >= w ? `<b>${c} of ${w}</b> wrong ones are concept gaps.` : `<b>${w - c} of ${w}</b> wrong ones are habits, not concepts.`,
+      viz: vbars([p && [`Mock ${p.mock}`, p.compare.you[st.s].marks, minus(p.compare.you[st.s].marks), 'n'], ['You now', st.me.marks, minus(st.me.marks), 'r'], [st.vs.replace(' scorers', ' club'), st.me.marks + st.gap, minus(st.me.marks + st.gap), 'g']].filter(Boolean)),
+      fix: sq.n >= 3 ? `Take its ${sq.n} quick ones first. You got ${sq.right} this time.` : `Start with ${list2(st.worst.map(x => x[0]).slice(0, 2)) || 'its easy ones'}.`, set: `sec:${st.s}~${left ? 'blank' : 'wrong'}`, n: left ? st.blank : w }); }
+  return out.sort((a, b) => b.marks - a.marks);      // a tie keeps the order above: speed, habit, subject
+}
+/* the whole mock in one drawing: what you got, what was already yours, and the rest of the paper */
+function ring(sc, tot) {
+  const R = 58, C = 2 * Math.PI * R, a = Math.max(0, sc) / 390, b = Math.max(0, tot - sc) / 390, arc = (from, len, cls) => len > 0 ? `<circle class="${cls}" cx="70" cy="70" r="${R}" stroke-dasharray="${(len * C).toFixed(1)} ${C.toFixed(1)}" stroke-dashoffset="${(-from * C).toFixed(1)}"/>` : '';
+  return `<svg class="t-ring" viewBox="0 0 140 140" role="img" aria-label="${sc} of 390${tot > sc ? `, ${tot} with the fixable marks` : ''}"><g fill="none" stroke-width="13" transform="rotate(-90 70 70)"><circle class="r0" cx="70" cy="70" r="${R}"/>${arc(0, a, 'r1')}${arc(a, b, 'r2')}</g><text x="70" y="78" text-anchor="middle" class="rn">${sc}</text><text x="70" y="97" text-anchor="middle" class="ro">of 390</text></svg>`;
+}
+/* the same leak, mock after mock */
+const REP = { silly: z => (z.mistakes.silly || []).length, rushed: z => (z.mistakes.rushed || []).length, flip: z => (z.mistakes.changed_correct_to_wrong || []).length, time: z => z.overtime.n };
+function repOf(t, c) {
+  const Ts = D.tests.slice(0, t.mock), f = REP[c.key]; if (Ts.length < 2) return '';
+  if (c.key === 'study') { let n = 1; for (let i = Ts.length - 2; i >= 0 && studyOf(Ts[i]).s === c.st.s; i--) n++; return n > 1 ? `<p class="t-rep bad"><b>${n === 2 ? '2nd' : n === 3 ? '3rd' : n + 'th'} mock in a row</b></p>` : ''; }
+  if (!f) return ''; const V = Ts.map(f), b = V[V.length - 1], a = V[V.length - 2];
+  return `<p class="t-rep ${b > a ? 'bad' : b < a ? 'good' : ''}"><span>Mock by mock</span>${V.join(' → ')} <b>${b > a ? 'rising' : b < a ? 'falling' : 'same again'}</b></p>`;
+}
+const WFN = { silly: 'Silly', rushed: 'Rushed', flip: 'Changed', bonus: 'Bonus', time: 'Long fights', redo: 'Early guesses', burst: 'Early guesses' };
+/* the fixes left out of the what-if score. The smallest one starts off, so it is clear the chips can be tapped. A student's own taps last until another mock is opened */
+const wfOff = t => { if (S.wf && S.wf.at !== t.attempt) S.wf = null; const k = t.potential.steps.map(z => z.key); return S.wf ? S.wf.off : k.length > 1 ? k.slice(-1) : []; };
+function renderTop() {
+  const t = T(), s = t.score, p = prevT(), L = leaksOf(t), a = L[0], fix = t.potential.total - s.total, off = wfOff(t), tot = s.total + sum(t.potential.steps.filter(z => !off.includes(z.key)), z => z.marks), pr = predict(s.total), rk = t.rank, tg = dreams(t).slice().sort((x, y) => x.cutoff - y.cutoff), old = D.tests.slice(0, t.mock - 1).map(z => z.score.total);
+  const how = !p ? 'First mock done.' : s.total > Math.max(...old) ? 'Your best mock yet.' : s.total >= p.score.total ? 'Moving up again.' : `${p.score.total - s.total} below your last mock.`;
+  const cost = !a ? 'No big leak this time.' : `<mark>${a.key === 'study' ? nice(a.st.s) : COST[a.key]}</mark> cost you the most.`;
+  const lo = Math.min(...t.subjects.map(x => x.pct)), hi = Math.max(...t.subjects.map(x => x.pct)), nx = pr.near, gap = nx ? nx.cutoff - s.total : 99, nf = Math.ceil(gap / 4), F = fixedOf(t), fk = fxNow(t, F), nB = fk ? t.sheet.filter(x => FXT[fk][2](x) && !F.has(x.n)).length : 0;
+  $('#now').innerHTML = `<div class="t-hero">${ring(s.total, tot).replace('class="t-ring"', `class="t-ring${S.wf ? ' still' : ''}"`)}
+      <div class="t-say"><p class="t-eye">Mock ${t.mock} · ${dt(t.date)} · ${t.pattern.split(' · ')[0]} pattern</p><h1>${how} ${cost}</h1>
+        ${gap <= 12 ? `<p class="t-near">${pen(plural(gap, 'mark'))} short of <b>${nx.campus} ${nx.short}</b>. ${['', 'One fixed mistake clears', 'Two fixed mistakes clear', 'Three fixed mistakes clear'][nf]} it.</p>` : ''}
+        <p class="t-fix">${fix > 0 ? `<i></i><b>${plural(fix, 'mark')}</b> ${fix === 1 ? 'was' : 'were'} already yours. No new study needed.` : 'Your habits are clean. New marks now come from study and speed.'}</p>
+        <p class="t-meta">${p ? `<span class="${s.total >= p.score.total ? 'up' : 'dn'}">${sg(s.total - p.score.total)} since Mock ${p.mock}</span>` : ''}<span>Rank #${rk.rank}</span><span>${pct(s.acc)} accuracy</span>${pr.best ? `<span class="up">✓ Clears ${pr.best.campus} ${pr.best.short}</span>` : ''}</p></div>
+      <div class="t-dream"><p class="t-eye">${fix > 0 ? 'With these fixed <small>tap to add or remove</small>' : 'Your dream colleges'}</p>${fix > 0 ? `<p class="t-jump">${s.total} <i>→</i> <b>${tot}</b></p><div class="t-wf" role="group" aria-label="Fixes counted in this score">${t.potential.steps.map(z => `<button data-wf="${z.key}" aria-pressed="${!off.includes(z.key)}"><i aria-hidden="true">${off.includes(z.key) ? '+' : '✓'}</i>${WFN[z.key]} <b>+${z.marks}</b></button>`).join('')}</div>` : ''}
+        <ul>${tg.map(c => { const g = c.cutoff - s.total; return `<li class="${g <= 0 ? 'ok' : c.cutoff <= tot ? 'near' : ''}"><span>${c.campus} ${c.short}</span><em>${g <= 0 ? '✓ cleared' : c.cutoff <= tot ? '✓ yours' : `${c.cutoff - tot} short`}</em></li>`; }).join('')}</ul><a href="#goals">Change colleges</a></div></div>
+    <div class="t-subs">${t.subjects.map(x => `<button data-set="sec:${x.section}" class="${x.pct === lo ? 'lo' : x.pct === hi ? 'hi' : ''}" data-tip="${x.right} right · ${x.wrong} wrong${x.blank ? ` · ${x.blank} blank` : ''}"><span>${short(x.section)}</span><b>${minus(x.marks)}<small>/${x.max}</small></b><i><u style="width:${Math.max(2, 100 * x.marks / x.max)}%"></u></i><em>ahead of ${Math.min(99, x.pct)}%</em></button>`).join('')}</div>
+    <nav class="t-use" aria-label="How to use this page"><b>How to use this</b><a href="#must"><i>1</i>See what cost you</a><a href="#redoBox"><i>2</i>${!fk ? 'All mistakes fixed ✓' : `Redo ${{ blunder: plural(nB, 'blunder'), gap: plural(nB, 'concept gap'), guess: nB === 1 ? '1 guess' : `${nB} guesses`, blank: `the ${nB} you left` }[fk]}${fk === 'blunder' ? ' today' : ' next'}`}</a><a href="#routePlan"><i>3</i>Follow your route in Mock ${t.mock + 1}</a></nav>`;
+  const three = L.slice(0, 3), rest = L.slice(3), again = c => c.go ? 0 : t.sheet.filter(getSet(c.set, t).fn).filter(x => rtMiss(x) || rtOpen0(x)).length;
+  $('#must').innerHTML = `<header><h2>${three.length ? 'What went wrong' : 'Nothing big went wrong'}</h2>${three.length ? `<p>Your ${three.length === 1 ? 'biggest leak' : `${three.length} biggest leaks`}, in order.</p><a class="t-all" href="#fixes">How we count this →</a>` : ''}</header>
+    <div class="t-cards">${three.map((c, i) => { const k = again(c); return `<article class="t-card k-${c.key}"><p class="t-no"><i>${i + 1}</i>${i ? '' : '<em>Fix this first</em>'}${i ? `<b>−${c.marks}</b>` : pen(`<b>−${c.marks}</b>`)}<small>${c.unit}</small></p><h3>${c.title}</h3><p class="t-why">${c.why}</p>${c.viz}${repOf(t, c)}<p class="t-do"><b>Fix</b>${c.fix}</p><p class="t-ft">${c.go ? `<a class="t-link" href="${c.go}">See why →</a>` : `<button class="t-link" data-set="${c.set}">See ${c.n === 1 ? 'the question' : `the ${c.n}`} →</button>`}${k ? `<button class="t-re" data-rt="these" data-k="${c.set}">Redo ${k === 1 ? 'it' : `${k === c.n ? 'these' : 'the'} ${k}`}</button>` : ''}</p></article>`; }).join('')}</div>
+    ${rest.length ? `<p class="t-rest"><span>Smaller ones</span>${rest.map(c => `<button data-set="${c.set}">${c.title} <b>−${c.marks}</b></button>`).join('')}</p>` : ''}`;
+}
+/* the long plan in “Marks you can win back” is built from the same route */
+function paceOf(t) {
+  const st = studyOf(t), f0 = t.phases[0], C = t.call, R = routeOf(t), aim = f0.correct >= 40 ? f0.correct : Math.min(40, f0.correct + Math.max(2, Math.round(.15 * f0.correct)));
+  return { st, f0, fast: R.stops.slice(0, 2).map(z => nice(z.s)), aim, by: cmin(R.r1), seen: `all 130 seen by ${cmin(R.r1)}`, none: R.none, slow: R.slow, redo: R.redo, latest: cmin(R.latest) };
+}
+/* ═════ 1b. how this student sits a paper, read across every mock so far. Each pattern brings its own proof and one thing to do ═════ */
+const PEN = '<svg viewBox="0 0 120 56" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M34 9C62 1 104 3 113 22c8 19-26 30-58 30C24 52 3 42 6 25 9 9 45 2 86 7"/></svg>';
+const pen = h => `<span class="pen">${h}${PEN}</span>`;
+const cols = L => { const m = Math.max(1e-9, ...L.map(r => r[1])); return `<div class="cols" role="img" aria-label="${L.map(r => `${r[0]}: ${r[2]}`).join(', ')}">${L.map(([l, v, txt, c]) => `<span class="${c || ''}"><b>${txt}</b><i style="height:${Math.max(3, 42 * Math.max(0, v) / m).toFixed(0)}px"></i><em>${l}</em></span>`).join('')}</div>`; };
+/* how the three hours really went: the first go at each subject, then everything after it, then the bonus */
+function dayOf(t) {
+  const L = [], seen = new Set(), was = {}; let end = 0;
+  t.route.stops.forEach(r => { if (!r.tiny && SUBJ.includes(r.sec) && r.min >= 2 && !seen.has(r.sec)) { seen.add(r.sec); end = r.at / 60 + r.min; } });
+  const op = t.bonus.unlocked ? t.bonus.opened_min : t.used_min, stop = Math.min(end, op);
+  t.route.stops.forEach(r => { if (r.at / 60 >= stop - .01) return; const z = L[L.length - 1]; if (r.tiny || r.min < 2 || !SUBJ.includes(r.sec)) return; z && r.sec === z.s ? z.min += r.min : L.push({ s: r.sec, min: r.min }); });
+  L.forEach(z => { was[z.s] = Math.round((was[z.s] || 0) + z.min); });
+  return { L, was, end: stop, r2: Math.max(0, Math.round(op - stop)), bonus: t.bonus.unlocked ? Math.round(t.used_min - op) : 0, spare: Math.round(180 - t.used_min) };
+}
+/* the route for the next paper. BITSAT has no section timer and no section cutoff, so the order is marks per minute (all mocks so far). Each cap is this student's own first round, had they stopped at their own limits */
+const QUICKER = { Chemistry: 1.15, English: 1.1, 'Logical Reasoning': 1.2, Physics: 1, Mathematics: 1 };      // near a tie, the subject with shorter questions goes first
+function routeOf(t) {
+  const Ts = D.tests.slice(0, t.mock), C = t.call, day = dayOf(t);
+  const P = Object.fromEntries(SUBJ.map(s => { const a = Ts.map(z => z.speed.find(v => v.section === s)).filter(Boolean), m = sum(a, v => v.minutes); return [s, m > 1 ? Math.max(.01, sum(a, v => v.marks) / m) : .01]; }));
+  const own = t.order.split('>').map(s => s.trim()).filter(s => SUBJ.includes(s)), fine = own.length === SUBJ.length && own.every((s, i) => own.slice(i + 1).every(z => P[s] >= .6 * P[z]));
+  const order = fine ? own : SUBJ.slice().sort((a, b) => P[b] * QUICKER[b] - P[a] * QUICKER[a]);
+  const raw = s => sum(t.sheet.filter(x => isMain(x) && x.sec === s), x => !x.h.length ? t.paces[s].look : Math.min(x.h[0][1], took(x) ? x.lim : x.lv)) / 60, k = Math.min(1, 140 / sum(order, raw)); let at = 0;
+  const stops = order.map(s => { const z = { s, at, min: Math.max(5, 5 * Math.round(raw(s) * k / 5)), look: Math.max(10, 5 * Math.round(t.paces[s].look / 5)), was: day.was[s] || 0 }; at += z.min; return z; });
+  const none = C.tier === 'low' || C.verdict === 'skip', latest = none ? 165 : Math.max(at + 10, Math.min(170, C.latest));
+  return { order, own, fine, pay: P, stops, r1: at, latest, none, slow: C.verdict === 'slow', redo: !!C.redo, day };
+}
+const RUSHN = t => { const A = t.sheet.filter(x => isMain(x) && isAns(x) && !x.gx), f = A.filter(x => x.t < .5 * x.cls), n = A.filter(x => x.t >= .5 * x.cls), a = L => L.length ? L.filter(x => x.st === 'correct').length / L.length : 0; return { n: f.length, f: a(f), r: a(n) }; };
+function patternsOf(t, R) {
+  const Ts = D.tests.slice(0, t.mock), k = Ts.length, p = D.tests[t.mock - 2], S1 = t.phases[0], S2 = t.phases[1], top3 = leaksOf(t).slice(0, 3).map(c => c.key), out = [], two = R.stops.slice(0, 2).map(z => nice(z.s)).join(' and ');
+  const trend = (f, c) => Ts.map((z, i) => [k > 3 ? 'M' + z.mock : 'Mock ' + z.mock, f(z), minus(f(z)), i === k - 1 ? c : '']), way = (a, b) => b > a ? ['Getting worse', 'bad'] : b < a ? ['Better, not gone', 'meh'] : ['Still there', 'bad'], add = (bad, w, key, title, say, fix, viz, tag, go) => out.push({ bad, w, key, title, say, fix, viz, tag, go });
+  // the opening half hour
+  if (S1.attempted < START_MIN || (S1.acc ?? 1) < .6) { const slow = Object.keys(R.pay).sort((a, b) => R.pay[a] - R.pay[b])[0]; add(1, 30, 'start', 'Your start is slow', `<b>${S1.correct} right</b> in the first 30 minutes, ${S2.correct} in the next 30. You opened with ${nice(R.own[0])}${R.own[0] === slow ? ', your slowest subject' : ''}.`, `Open with ${two}.`, cols([['First 30', S1.correct, S1.correct, 'r'], ['Next 30', S2.correct, S2.correct, 'g']]), ['Watch this', 'bad'], '#phaseCard'); }
+  else if (S1.correct >= 25 && S1.acc >= .65) add(0, 12, 'start', 'You start fast', `<b>${S1.correct} right</b> in the first 30 minutes${p && S1.correct > p.phases[0].correct ? `, up from ${p.phases[0].correct}` : ''}.`, `${two} first. Keep that.`, cols(trend(z => z.phases[0].correct, 'g')), ['Your strength', 'good'], '#phaseCard');
+  // long ones on the first look
+  const TR = pickOf(t).traps, nT = z => pickOf(z).traps.length;
+  if (TR.length >= 6) { const min = Math.round(sum(TR, x => x.t) / 60), mk = sum(TR, x => x.m); add(1, min / 2 - mk, 'long', 'Long questions pull you in', `<b>${TR.length}</b> should have waited. They took <b>${min} min</b> and gave ${sg(mk)}.`, 'Looks long? Mark it, move on.', cols(trend(nT, 'r')), p ? way(nT(p), TR.length) : ['Watch this', 'bad'], '#pickCard'); }
+  // hard questions: how much of the paper they take, and how little they pay
+  const HD = q => { const f = L => ({ n: L.length, min: sum(L, x => x.t) / 60, m: sum(L, x => x.m) }), M = q.sheet.filter(isMain), a = f(M.filter(x => x.d === 'H')), b = f(M.filter(x => x.d !== 'H')); return { ...a, r: a.m / Math.max(1, a.min), b, br: b.m / Math.max(1, b.min) }; }, hd = HD(t), hk = q => { const z = HD(q); return z.min >= 40 && z.r <= .55 * z.br; };
+  if (hk(t)) add(1, 12, 'hard', `Hard ones eat ${hd.min >= 55 && hd.min <= 70 ? 'an hour' : `${Math.round(hd.min)} minutes`}`, `<b>${Math.round(hd.min)} min</b> on hard ones for ${plural(hd.m, 'mark').replace('-', '−')}. The rest gave <b>${hd.b.m}</b> in ${Math.round(hd.b.min)}.`, 'Hard one? Keep it for Round 2.', cols([['Rest', hd.br, s1(hd.br).replace('+', ''), 'g'], ['Hard', hd.r, s1(hd.r).replace('+', ''), 'r']]) + '<small class="cu">marks a minute</small>', k > 1 && Ts.every(hk) ? ['Every mock', 'bad'] : ['Watch this', 'bad'], '#c-diff');
+  // the two questions after a long fight
+  const E = z => z.ripple.expected ?? z.ripple.base_acc, an = sum(Ts, z => z.ripple.n_ans), got = sum(Ts, z => Math.round((z.ripple.next_acc || 0) * z.ripple.n_ans)), ex = sum(Ts, z => E(z) * z.ripple.n_ans), off = z => Math.round(E(z) * z.ripple.n_ans) - Math.round((z.ripple.next_acc || 0) * z.ripple.n_ans), eased = k > 1 && off(t) < 2;
+  if (an >= 12 && got / an <= ex / an - .1) add(1, 4 * (ex - got) / k, 'next2', 'A long fight spoils your next 2 questions', `<b>${got} of ${an}</b> right just after one${k > 1 ? `, over ${k} mocks` : ''}. Your normal is ${Math.round(ex)}.${eased ? ` Better this time: ${Math.round((t.ripple.next_acc || 0) * t.ripple.n_ans)} of ${t.ripple.n_ans}.` : ''}`, 'Breathe for 5 seconds, then read.', cols([['Normal', ex / an, pct(ex / an), 'g'], ['After', got / an, pct(got / an), 'r']]), eased ? ['Better, not gone', 'meh'] : k > 1 && Ts.every(z => off(z) >= 2) ? ['Every mock', 'bad'] : ['Watch this', 'bad'], '#c-ripple');
+  // answers changed on a second visit
+  const ch = f => sum(Ts, f), cf = ch(z => z.changing.back.fixed), cb = ch(z => z.changing.back.broke), df = ch(z => z.changing.during.fixed), db = ch(z => z.changing.during.broke);
+  if (t.changing.back.broke && cb > cf && cb >= 3) add(1, 2 * (cb - cf) + 4, 'change', 'Late changes hurt you', `Coming back: <b>${cf} fixed, ${cb} broken</b>. While still solving: ${df} fixed, ${db} broken.`, 'Coming back? Change only if you find the mistake.', cols([['Fixed', cf, cf, 'g'], ['Broken', cb, cb, 'r']]), k > 1 ? [`Over ${k} mocks`, 'bad'] : ['Watch this', 'bad'], '#c-change');
+  // the second round
+  const z = r2Of(t), room = R.latest - R.r1;
+  if (z.lost > z.back && z.lost >= 5) add(1, z.lost, 'r2', 'You leave questions, then never return', `You left <b>${z.left}</b> for later. Only <b>${z.back}</b> got a real second try.`, R.day.r2 >= room - 5 ? 'In Round 2, open these first. Old answers last.' : `Keep ${room} minutes for them.`, cols([['Left', z.left, z.left, ''], ['Went back', z.back, z.back, 'r']]), ['Watch this', 'bad'], '#roundCard');
+  else if (z.back >= 6 && z.marks > 0) add(0, 8, 'r2', 'Your second round pays', `You went back to <b>${z.back}</b> and got ${z.right} right: <b>${sg(z.marks)}</b>.`, `Give it ${room} minutes${R.day.r2 < room - 5 ? `. You gave it ${R.day.r2}` : ''}.`, cols(trend(q => r2Of(q).marks, 'g')), ['Your strength', 'good'], '#roundCard');
+  // very quick answers, unless a card above already says it
+  const H = RUSHN(t); if (H.n >= 8 && H.r - H.f >= .08 && !top3.includes('rushed')) add(1, 3 * H.n * (H.r - H.f), 'rush', 'Your quickest clicks go wrong', `Under half the class time: <b>${pct(H.f)}</b> right. At a normal pace: ${pct(H.r)}.`, 'Done early? Read it once more.', cols([['Normal', H.r, pct(H.r), 'g'], ['Rushed', H.f, pct(H.f), 'r']]), k > 1 && Ts.every(q => RUSHN(q).f < RUSHN(q).r) ? ['Every mock', 'bad'] : ['Watch this', 'bad'], '#c-mist');
+  // marking for review
+  const mk = Ts.flatMap(q => q.sheet.filter(x => isMain(x) && isAns(x))), a = L => L.length ? L.filter(x => x.st === 'correct').length / L.length : 0, M1 = mk.filter(x => x.mk), M0 = mk.filter(x => !x.mk);
+  if (M1.length >= 12 && a(M0) - a(M1) >= .1) add(0, 6, 'doubt', 'Your doubt is worth trusting', `Marked for review: <b>${pct(a(M1))}</b> right. The rest: ${pct(a(M0))}.`, 'Rechecking? Open the marked ones first.', cols([['The rest', a(M0), pct(a(M0)), 'g'], ['Marked', a(M1), pct(a(M1)), 'r']]), ['Your strength', 'good'], '#c-marked');
+  const bad = out.filter(q => q.bad).sort((x, y) => y.w - x.w), good = out.filter(q => !q.bad).sort((x, y) => y.w - x.w), nb = Math.min(bad.length, good.length ? 3 : 4);
+  return [...bad.slice(0, nb), ...good.slice(0, 4 - nb)];
+}
+/* the honest line: the subject that takes the time against the one that gives the marks */
+function talkOf(t, R) {
+  const V = t.speed.filter(s => SUBJ.includes(s.section) && s.minutes > 1), b = V.filter(s => s.minutes >= 20).sort((x, y) => x.per_min - y.per_min)[0], g = V.filter(s => s.marks >= 30).sort((x, y) => y.per_min - x.per_min)[0], c = b && R.stops.find(z => z.s === b.section), L = R.day.L.map(z => z.s), i = b ? L.indexOf(b.section) : -1, me = b && nice(b.section);
+  const next = c && ((R.day.was[b.section] || 0) >= c.min + 5 ? `leave ${me} after ${c.min} and come back later` : i >= 0 && i < L.length - 2 && R.stops[R.stops.length - 1].s === b.section ? `keep ${me} for last` : `do only the quick ${me} ones first`);
+  return b && g && g.per_min >= 1.5 * b.per_min ? `${nice(b.section)} took <b>${Math.round(b.minutes)} minutes</b> for ${plural(b.marks, 'mark').replace('-', '−')}. ${nice(g.section)} gave <b>${g.marks}</b> in ${Math.round(g.minutes)}. Next time, ${next}.` : typeOf(t)[1];
+}
+function sugarOf(t) {
+  const V = D.tests.slice(0, t.mock).map(z => z.score.total), n = V.length, mx = Math.max(...V), K = keepOf(t)[0];
+  return n > 1 && V.every((v, i) => !i || v > V[i - 1]) ? `<b>${V.join(' → ')}</b>. ${n > 2 ? 'Up in every mock.' : 'You are moving up.'}` : n > 1 && V[n - 1] < mx ? `You have already scored <b>${mx}</b>. One lower mock is normal.` : K ? `${K[0]}. ${K[1]}` : 'Every mock you finish makes this page sharper.';
+}
+/* what got better since the last mock: proof that fixing works */
+function winsOf(t, P) {
+  const p = D.tests[t.mock - 2], W = []; if (!p) return keepOf(t).slice(1, 3).map(([a, , h]) => [a, h]);
+  const n = (z, k) => (z.mistakes[k] || []).length, down = (w, a, b, l, go, min = 2) => { if (a - b >= min) W.push([w * (a - b) / a, `${l}: ${a} → ${b}`, go]); };
+  if (callOf(t).grade[1] > callOf(p).grade[1]) W.push([2, t.bonus.unlocked ? 'Bonus opened on time' : 'Right call on the bonus', '#callCard']);
+  if (p.panic.length > 1 && !t.panic.length && !P.some(z => z.key === 'next2')) W.push([1.2, 'No panic after a long fight', '#c-ripple']);
+  if (p.bursts.length && !t.bursts.length) W.push([1.1, 'No early guessing', '#c-guess']);
+  if (p.recheck.late.net < 0 && t.recheck.late.net >= 0) W.push([1, 'Late rechecks stopped costing you', '#loopCard']);
+  if (p.changing.back.broke && !t.changing.back.broke) W.push([1.05, 'No late change went wrong', '#c-change']);
+  down(1, n(p, 'silly'), n(t, 'silly'), 'Silly mistakes', '#c-mist'); down(1, n(p, 'changed_correct_to_wrong'), n(t, 'changed_correct_to_wrong'), 'Right answers changed', '#c-change'); down(1, p.confusion.n, t.confusion.n, 'Went back and forth', '#c-conf', 3);
+  down(.8, p.route.switches, t.route.switches, 'Subject jumps', '#routeCard', 8); down(.6, p.overtime.n, t.overtime.n, 'Long fights', '#c-over', 3);
+  const L = W.sort((a, b) => b[0] - a[0]).slice(0, 4).map(w => [w[1], w[2]]); return L.length ? L : keepOf(t).slice(0, 3).map(([a, , h]) => [a, h]);
+}
+function renderHabit() {
+  const t = T(), p = prevT(), R = routeOf(t), P = patternsOf(t, R), W = winsOf(t, P), Ts = D.tests.slice(0, t.mock), v = sum(Ts, z => sum(z.sheet, x => x.h.length)), c = sum(Ts, z => sum(z.sheet, x => sum(x.h, h => h[6].length)));
+  $('#habit').innerHTML = `<header><h2>Your exam habits</h2><p>Read from your ${v} question visits and ${c} clicks${Ts.length > 1 ? ` in ${Ts.length} mocks` : ''}.</p><a class="t-all" href="#habits">All habits →</a></header>
+    <div class="t-hab"><article class="t-me"><small>In Mock ${t.mock} you were</small><h3>${typeOf(t)[0]}</h3><p><b>Straight talk</b>${talkOf(t, R)}</p><p class="ok"><b>The good part</b>${sugarOf(t)}</p></article>
+    <div class="t-pats">${P.map(z => `<article class="t-pat"><div><span class="t-tag ${z.tag[1]}">${z.tag[0]}</span><h3>${z.title}</h3><p>${z.say}</p></div><div class="t-viz">${z.viz}</div><p class="t-try"><b>${z.bad ? 'Do this' : 'Keep it'}</b><span>${z.fix}</span><a href="${z.go}" aria-label="See more: ${z.title}">See it →</a></p></article>`).join('')}</div></div>
+    ${W.length ? `<p class="t-keep"><b>${p && W[0][0] !== (keepOf(t)[0] || [])[0] ? `Fixed since Mock ${p.mock}` : 'Keep doing'}</b>${W.map(([a, h]) => `<a href="${h}">✓ ${a}</a>`).join('')}</p>` : ''}`;
+}
+
+/* ═════ 1c. what to do next: redo today, learn this week, follow the route in the next mock ═════ */
+const FXT = {
+  blunder: ['Blunders', 'You could have had these: silly mistakes, rushed clicks and changed answers.', x => x.st === 'wrong' && !x.gx && RTHAD.includes(x.mt)],
+  gap: ['Concept gaps', 'Real effort, still wrong. Read the solution once, close it, then solve.', x => x.st === 'wrong' && !x.gx && !RTHAD.includes(x.mt)],
+  guess: ['Guessed', 'You clicked without solving. Can you solve them now?', x => x.gx],
+  blank: ['Not attempted', 'No negative, but no marks either.', x => !isAns(x)],
+};
+const fixedOf = t => { const F = new Set(); (rtOf(t).runs || []).forEach(r => rtRes(t, r).R.forEach(z => { if (z.k === 'fixed') F.add(z.n); })); return F; };
+/* the type to work on now: the first one with something left to fix */
+const fxNow = (t, F) => Object.keys(FXT).find(k => t.sheet.some(x => FXT[k][2](x) && !F.has(x.n)));
+const easyFirst = L => L.slice().sort((a, b) => b.coh - a.coh || a.n - b.n), fxLost = x => x.st === 'wrong' ? 4 : isAns(x) ? 0 : 3;
+const whyWent = x => !isAns(x) ? (!isMain(x) ? 'Bonus, never opened' : !x.h.length ? 'Never opened' : `Left blank after ${secs(x.t)}`) : x.gx ? (x.st === 'correct' ? 'Right, but by luck' : `Guessed in ${secs(x.t)}`)
+  : { silly: 'Easy one, silly mistake', misread: 'You misread it', rushed: `Rushed: ${mmss(x.t)}, class ${mmss(x.cls)}`, changed_correct_to_wrong: 'You had it right first', time_sink: `Fought ${mmss(x.t)}, still wrong`, unstudied: 'Not studied yet' }[x.mt] || `Took ${mmss(x.t)}, still wrong`;
+function redoHTML(t, tick) {
+  const F = fixedOf(t), G = Object.fromEntries(Object.entries(FXT).map(([k, v]) => [k, easyFirst(t.sheet.filter(v[2]))])), all = Object.values(G).flat(), done = all.filter(x => F.has(x.n)).length, left0 = all.length - done, o = rtOf(t).live, keys = Object.keys(FXT), now = fxNow(t, F);
+  const k = S.fx && S.fx.at === t.attempt && G[S.fx.k].length ? S.fx.k : now || keys.find(q => G[q].length) || 'blunder', L = G[k].slice().sort((a, b) => F.has(a.n) - F.has(b.n)), left = L.filter(x => !F.has(x.n)), n0 = small.matches ? 3 : 6, open = S.fx && S.fx.all && S.fx.at === t.attempt, show = open ? L : L.slice(0, n0), many = left.length > 14, test = many ? left.slice(0, 10) : left.length ? left : L;
+  if (!all.length) return '';
+  const nb = k === 'blank' ? L.filter(x => !isMain(x)).length : 0;
+  return `<article class="t-box ${tick.on ? 'on' : ''}" id="redoBox"><div class="t-bh">${tick.b}<div><small>Today</small><h3>Redo your mistakes</h3></div><p class="t-prog"><b>${done} of ${all.length}</b> fixed<i><u style="width:${100 * done / all.length}%"></u></i></p></div>
+    <div class="t-types" role="group" aria-label="Type of mistake">${keys.map(q => { const n = G[q].length, m = sum(G[q], fxLost), d = G[q].filter(x => F.has(x.n)).length; return `<button data-fx="${q}" aria-pressed="${q === k}" ${n ? '' : 'disabled'}><span>${FXT[q][0]}${q === now ? `<em>${all.length === left0 ? 'start here' : 'do next'}</em>` : ''}</span><b>${n}</b><small>${!n ? 'none, well done' : d === n ? 'all fixed ✓' : d ? `${d} fixed` : m ? `worth ${m} marks` : 'lucky marks'}</small></button>`; }).join('')}</div>
+    <p class="t-say2">${FXT[k][1]}${nb ? ` ${nb} of them are the bonus you never opened.` : ''}</p>
+    <div class="t-ml" data-in="fx:${k}">${show.map(x => `<button class="t-m ${F.has(x.n) ? 'fx' : ''}" data-q="${x.n}"><span class="q ${F.has(x.n) ? 'c' : x.st === 'wrong' ? 'w' : x.st === 'correct' ? 'c' : ''}">${qn(x.n)}</span><span><b>${x.ch}</b><small>${F.has(x.n) ? 'Fixed in your retest ✓' : whyWent(x)}</small></span><em>${x.coh}%<small>got it</small></em></button>`).join('')}</div>
+    <div class="t-acts">${o && Object.values(o.a).some(rtDone) ? `<button class="t-go" data-rt="resume">Continue: ${Object.values(o.a).filter(rtDone).length} of ${o.qs.length} done</button>` : ''}<button class="t-go ${left.length ? '' : 'alt'}" data-rt="these" data-k="${!left.length ? 'fx' : many ? 'fxe' : 'fxl'}:${k}">${!left.length ? 'Do them once more' : many ? 'Redo the easiest 10' : left.length < L.length ? `Redo the ${left.length} left` : L.length === 1 ? 'Redo this one' : `Redo these ${L.length}`}</button><span>about ${mins(rtCls(test))}, timed</span>${many ? `<button class="linkbtn" data-rt="these" data-k="fxl:${k}">Redo all ${left.length}</button>` : ''}${L.length > n0 ? `<button class="linkbtn" data-fxall>${open ? 'Show less' : `See all ${L.length}`}</button>` : ''}<a href="#retest">Build my own test</a></div></article>`;
+}
+/* how to study each subject for BITSAT: speed on the basics beats depth */
+const LEARN = { Physics: 'Formulas and NCERT examples first. Then 15 quick ones, timed.', Chemistry: 'NCERT lines and exercises first. Then 15 quick ones, timed.', Mathematics: 'Formulas first. Then 15 easy and medium ones, timed. Skip the tough ones.', 'Logical Reasoning': 'One timed set a day.', English: 'Ten minutes a day, not more.' };
+function weekHTML(t, st, tick) {
+  const w = st.worst, c0 = w[0], pcm = !['English', 'Logical Reasoning'].includes(st.s), verb = c0 && (c0[1].spot === 'new' ? 'Finish' : c0[1].spot === 'weak' || !c0[1].r ? 'Learn' : 'Practise');
+  return `<article class="t-box t-week ${tick.on ? 'on' : ''}" id="weekBox"><div class="t-bh">${tick.b}<div><small>This week</small><h3>${c0 ? `${verb} ${c0[0]}` : `Revise ${st.s}`}</h3></div></div>
+    <p class="t-say2">${LEARN[st.s]}</p>
+    <div class="t-chs">${w.map(([c, v], i) => `<button data-set="ch:${c}"><i>${i + 1}</i><b>${c}</b><small>${v.r} of ${v.n} right</small></button>`).join('')}</div>
+    ${pcm ? '<p class="t-day1"><b>Every day</b>10 minutes of English and 1 LR set. The rest goes to Physics, Chemistry and Maths: 100 of the 130.</p>' : ''}<a class="t-link" href="#heat">All chapters →</a></article>`;
+}
+const RULE = R => ({ long: ['Looks long?', 'Mark it and move on. Round 2 is for those.'], silly: ['Feels easy?', 'Check what it asks before you click.'], rushed: ['Done in half the time?', 'Read the question once more, then click.'], flip: ['Want to change an answer?', 'Only if you can see the mistake.'], time: ['Past your limit?', 'Pick your best option, mark it, move on.'],
+  bonus: ['New answers stopped coming?', `Fill the blanks and open the bonus by ${cmin(R.latest)}.`], burst: ['Feel like guessing?', 'Skip it. Guess only just before the bonus.'], next2: ['Just fought a long one?', 'Breathe for 5 seconds, then read.'] });
+function rulesOf(t, P, R) {
+  const K = RULE(R), L = [], add = k => { if (K[k] && !L.includes(k)) L.push(k); };
+  if (P.some(z => z.key === 'long')) add('long'); t.potential.steps.forEach(s => add(s.key === 'redo' ? 'burst' : s.key)); if (P.some(z => z.key === 'next2')) add('next2'); ['time', 'silly', 'long'].forEach(add);
+  return L.slice(0, 3).map(k => K[k]);
+}
+/* a target worth believing: half of the habit marks back */
+const aimOf = t => { const s = t.score.total, f = t.potential.total - s; return Math.max(s + 5, 5 * Math.round((s + (f > 0 ? f / 2 : 10)) / 5)); };
+function routeHTML(t, R, st) {
+  const day = R.day, W = Math.min(1076, document.documentElement.clientWidth - (small.matches ? 28 : 44)) - 36 - (small.matches ? 0 : 92), aim = aimOf(t), s = t.score.total, hit = dreams(t).filter(c => c.cutoff > s && c.cutoff <= aim).sort((a, b) => b.cutoff - a.cutoff)[0] || (b => b && b.cutoff > s ? b : null)(predict(aim).best);
+  const seg = ([l, m, c, tip]) => { const px = W * m / 180 - 8, cw = small.matches ? 6.2 : 6.8, a = `${l} ${m}`; return m > 0 ? `<span class="${c}" style="flex:${m} 0 0" data-tip="<b>${tip || l}</b><br>${m} min">${a.length * cw <= px ? `${l} <b>${m}</b>` : l.length * cw <= px ? l : ''}</span>` : ''; };
+  const was = [...day.L.map(z => { const m = Math.round(z.min), cap = R.stops.find(q => q.s === z.s).min; return [nice(short(z.s)), m, m - cap >= 5 ? 'over' : '', z.s]; }), ['Round 2', day.r2, 'r2'], ['Bonus', day.bonus, 'bo'], ['Unused', day.spare >= 3 ? day.spare : 0, 'un']];
+  const plan = [...R.stops.map(z => [short(z.s), z.min, 'pl', z.s]), ['Round 2', R.latest - R.r1, 'r2'], [R.none ? 'Recheck' : 'Bonus', 180 - R.latest, 'bo']];
+  const note = (z, i) => { const me = t.compare.you[z.s], mx = 3 * t.sheet.filter(x => isMain(x) && x.sec === z.s).length, q = z.s === st.s || i === R.stops.length - 1 ? 'Quick ones only. ' : ''; return z.was - z.min >= 5 ? `${q}You gave it ${z.was}.` : i === 0 ? `Pays you fast: ${minus(me.marks)} of ${mx}.` : z.s === 'English' ? (me.marks < mx / 2 ? `${minus(me.marks)} of ${mx} last time. Read each one fully.` : `Quick marks: ${me.marks} of ${mx}.`) : `${q}${minus(me.marks)} of ${mx} last time.`; };
+  const L = [...R.stops.map((z, i) => [clock(z.at * 60), z.s === 'Logical Reasoning' ? 'LR' : nice(z.s), `${z.min} min`, note(z, i), z.look, '']), [cmin(R.r1), 'Round 2', `${R.latest - R.r1} min`, day.r2 < R.latest - R.r1 - 5 ? `The long ones you left. You gave it ${day.r2}.` : 'The long ones you left. Easiest first.', 0, 'r2'],
+    R.none ? [cmin(R.latest), 'Recheck', `${180 - R.latest} min`, 'Only fast and marked ones. No bonus yet.', 0, 'bo'] : [cmin(R.latest), 'Bonus', `${180 - R.latest} min`, R.slow ? 'See 110 questions first. Then think of it.' : R.redo ? 'Only if nothing is left to solve. It locks your 130.' : 'When new answers stop. It locks your 130.', 0, 'bo']];
+  const rules = rulesOf(t, patternsOf(t, R), R), memo = `Mock ${t.mock + 1} route: ${R.stops.map(z => `${nice(short(z.s))} ${clock(z.at * 60)}`).join(', ')}, Round 2 ${cmin(R.r1)}, ${R.none ? 'recheck' : 'bonus by'} ${cmin(R.latest)}. ${rules.map(r => r.join(' ')).join(' ')}`;
+  return `<article class="t-box t-route" id="routePlan"><div class="t-bh"><span class="t-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 21V4m0 1c4-3 7 3 12 0v9c-5 3-8-3-12 0" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div><small>In Mock ${t.mock + 1}</small><h3>Your BITSAT route</h3></div><p class="t-aim"><span>Aim for</span>${pen(`<b>${aim}</b>`)}${hit ? `<em>clears ${hit.campus} ${hit.short}</em>` : `<em>half of your ${t.potential.total - s} back</em>`}</p></div>
+    <p class="t-say2">No section timer, only the total counts. So ${R.fine ? 'your order stays: what pays fastest goes first' : 'what pays you fastest goes first'}, and long ones wait.</p>
+    <div class="t-days"><b>Mock ${t.mock}</b><div class="t-day was">${was.map(seg).join('')}</div><b>Mock ${t.mock + 1}</b><div class="t-day">${plan.map(seg).join('')}</div><i></i><div class="t-ax"><span>0:00</span><span>1:00</span><span>2:00</span><span>3:00</span></div></div>
+    <ol class="t-stops">${L.map(z => `<li class="${z[5]}"><time>${z[0]}</time><b>${z[1]}</b><em>${z[2]}</em><span>${z[3]}</span></li>`).join('')}</ol>
+    <p class="t-leg"><b>No method by then? Leave it for Round 2.</b>${R.stops.map(z => `<span>${nice(short(z.s))} <b>${z.look} s</b></span>`).join('')}</p>
+    <div class="t-rules"><h4>3 rules for this paper</h4><ul>${rules.map(([a, b]) => `<li><b>${a}</b>${b}</li>`).join('')}</ul></div>
+    <div class="t-acts"><button class="t-go alt" data-note="${memo}">Save to my notes</button><a href="#planCard">Full plan</a><a href="#callCard">When to open the bonus</a></div></article>`;
+}
+const didOf = t => store.get('did.' + t.attempt, []);
+function renderNext() {
+  const t = T(), R = routeOf(t), st = studyOf(t), did = didOf(t), F = fixedOf(t), B = t.sheet.filter(FXT.blunder[2]);
+  const tick = (k, auto) => { const on = !!auto || did.includes(k); return { on, b: `<button class="t-tick" data-did="${k}" aria-pressed="${on}" aria-label="Mark as done" data-tip="${on ? 'Done' : 'Tick it when it is done'}" ${auto ? 'disabled' : ''}>${on ? '✓' : ''}</button>` }; };
+  $('#next').innerHTML = `<header><h2>Your plan for Mock ${t.mock + 1}</h2><p>Three steps. Start with the first one today.</p></header>
+    <div class="t-two">${redoHTML(t, tick('redo', B.length && B.every(x => F.has(x.n))))}${weekHTML(t, st, tick('study'))}</div>${routeHTML(t, R, st)}`;
+}
+/* the depth: one topic open at a time, so the page stays short */
+function showDeep(id, go) {
+  const was = S.deep; S.deep = id && !(id === 'you' && $('#told').hidden) ? id : null; document.querySelectorAll('.deep').forEach(e => e.hidden = e.id !== S.deep);
+  document.querySelectorAll('#jump button').forEach(b => b.setAttribute('aria-expanded', b.dataset.deep === S.deep)); if (was !== S.deep && [was, S.deep].includes('last45')) renderTimeline();      // it measures itself, so it needs to be on screen
+  if (go) { const e = $(S.deep ? '#' + S.deep : '#more'); e.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+}
+
+/* ═════ 2. every fix, with the reason (one of the deeper topics) ═════ */
 function story(t) {
   const P = t.potential.steps, S0 = k => P.find(s => s.key === k), C = t.call, out = [];
   const topSec = qs => { const by = {}; qs.forEach(q => { const s = t.sheet.find(x => x.n === q).sec; by[s] = (by[s] || 0) + 1; }); return Object.entries(by).sort((a, b) => b[1] - a[1])[0]; };
@@ -360,7 +583,7 @@ function story(t) {
   }
   // the student's own reasons rewrite the note and its fix
   const told = (s, base) => { const W = rowsOf(s.qs).filter(x => x.why), k = {}; W.forEach(x => k[x.why] = (k[x.why] || 0) + 1); const K = Object.entries(k).sort((a, b) => b[1] - a[1]); const gen = ckOf(t).feel === 'slip' && SLIP[ckOf(t).slip] && (s.key === 'rushed') === (ckOf(t).slip === 'hurry') ? SLIP[ckOf(t).slip] : null; if (!K.length || W.length * 2 < s.qs.length) return gen ? { ...base, body: `You told us it is mostly <b>${gen[1]}</b>. ${base.body}`, fix: gen[2] } : base;
-    const L = { slip: n => plural(n, 'silly slip'), read: n => `${n} misread`, hurry: n => `${n} rushed` };
+    const L = { slip: n => plural(n, 'silly mistake'), read: n => `${n} misread`, hurry: n => `${n} rushed` };
     return { ...base, body: `You told us: <b>${K.map(([w, n]) => L[w](n)).join(', ')}</b>. ${base.body}`, fix: { read: 'Read the last line twice and ask “what do they want?” before you see the options.', slip: 'Redo your last step once before you click.', hurry: 'Reread once before you click, even on the easy ones. You have the time.' }[K[0][0]] }; };
   const late = s => { const n = stepQs(t, s).length - s.qs.length; return n > 0 ? ` ${n} of them came after ${cmin(C.go.min)}, so ${n === 1 ? 'its marks sit' : 'their marks sit'} under the bonus.` : ''; };
   const more = {
@@ -399,6 +622,7 @@ const KEYCARD = { silly: 'c-mist', rushed: 'c-mist', flip: 'c-change', bonus: 'c
 function markKeys() {
   const t = T(), st = studyOf(t), k = [st.gap >= 5 && 'heat', reachOf(t) && 'pickCard', ...story(t).filter(s => s.marks >= 6).map(s => KEYCARD[s.key]), ['avoid'].includes(callOf(t).tone) && 'callCard'].filter(Boolean), K = new Set([...new Set(k)].slice(0, 4));
   document.querySelectorAll('main .card[id]').forEach(e => e.classList.toggle('keyc', K.has(e.id)));
+  const top = new Set([...K].map(id => ($('#' + id) || document.body).closest('.deep')).filter(Boolean).map(e => e.id).slice(0, 3)); document.querySelectorAll('#jump [data-deep]').forEach(b => { b.querySelector('em').hidden = !top.has(b.dataset.deep); });
 }
 /* one plain sentence on top of every section: read only these and you know your mock */
 function renderTakes() {
@@ -408,17 +632,17 @@ function renderTakes() {
     last45: [`<b>${c.head.replace(/\.$/, '')}.</b> ${t.bonus.unlocked ? `The bonus gave you ${sg(t.bonus.marks)}.` : { missed: `Going was worth about ${sg((C.go || C.at).jump)}. Staying made you ${sg((C.go || C.at).after)}.`, redo: `Solving them was worth about ${sg(C.stay)}.`, must_try: `It was worth about ${sg(C.at.jump)} to you.`, skip: `${plural(Math.max(1, Math.ceil(C.at.jump / 4)), 'fixed mistake')} in your own paper pays the same.` }[C.verdict] || (t.recheck.late.net < 0 ? `Late rechecks then cost you ${-t.recheck.late.net} marks: ${t.recheck.late.fixed} fixed, ${t.recheck.late.broke} broken.` : '')}`, t.recheck.late.net < 0 && C.verdict.startsWith('stay') ? '#loopCard' : '#callCard'],
     hours: [`<b>${f.attempted} tried, ${f.correct} right in your first 30 minutes.</b> ${f.attempted < START_MIN ? 'Aim for 20–25 tries. ' : ''}You got ${q.right} of the ${q.n} quick ones in this paper.`, f.attempted < START_MIN || (f.acc ?? 1) < .6 ? '#phaseCard' : '#pickCard'],
     time: [o.n ? `<b>${plural(o.n, 'question')} ran past your limit, by ${o.freed_min} min in all.</b> ${o.pace_extra < o.pace_normal ? `That extra time paid ${s0(o.pace_extra)} marks a minute. Your normal is ${s0(o.pace_normal)}.` : 'That extra time paid you, so just keep it short.'}` : '<b>Nothing went past your limit.</b>', '#c-over'],
-    mistakes: [tot ? `<b>${hab} of your ${tot} wrong answers were habits, not concepts.</b>${top ? ` The most common: ${{ silly: 'easy ones that slipped', misread: 'misread questions', rushed: 'answers given too fast', changed_correct_to_wrong: 'right answers you changed', guess: 'guesses' }[top]} (${M[top].length}).` : ''}` : '', '#c-mist'],
+    mistakes: [tot ? `<b>${hab} of your ${tot} wrong answers were habits, not concepts.</b>${top ? ` The most common: ${{ silly: 'silly mistakes on easy ones', misread: 'misread questions', rushed: 'answers given too fast', changed_correct_to_wrong: 'right answers you changed', guess: 'guesses' }[top]} (${M[top].length}).` : ''}` : '', '#c-mist'],
     compare: [st.gap >= 5 ? `<b>${st.vs} are ${Math.round(st.gap)} marks ahead of you in ${st.s}.</b> ${((o) => o ? `You are ${Math.round(o[1])} ahead of them in ${o[0]}.` : '')(SUBJ.map(z => [z, t.compare.you[z].marks - t.compare[st.vs.startsWith('300+') ? 's300' : 'goal'][z].marks]).filter(z => z[1] >= 5).sort((a, b) => b[1] - a[1])[0])}` : '<b>No subject is far behind this group.</b>', '#gapCard'],
     sections: [w.length ? `<b>Start with ${list2(w.slice(0, 2))}.</b> ${st.s} has the most marks waiting.` : `<b>${st.s} has the most marks waiting.</b>`, '#heat'],
-    progress: [`<b>${p ? `${sg(t.score.total - p.score.total)} since Mock ${p.mock}.` : `Your first mock: ${t.score.total}.`}</b>${near ? ` ${near.campus} ${near.short} is ${plural(near.cutoff - t.score.total, 'mark')} away.` : ' All three dreams crossed.'}`, '#trend'],
+    progress: [`<b>${p ? `${sg(t.score.total - p.score.total)} since Mock ${p.mock}.` : `Your first mock: ${t.score.total}.`}</b>${near ? ` ${near.campus} ${near.short} is ${plural(near.cutoff - t.score.total, 'mark')} away.` : ' All three dream colleges cleared.'}`, '#trend'],
   };
-  Object.entries(X).forEach(([id, [h, go]]) => { const e = $(`#${id} .take`); if (e) { e.innerHTML = `<span>Key insight</span><p>${h}</p><a href="${go}" aria-label="See the details">See why ↓</a>`; e.hidden = !h; } });
+  Object.entries(X).forEach(([id, [h, go]]) => { const e = $(`#${id} .take`); if (e) { e.innerHTML = `<span>Must know</span><p>${h}</p><a href="${go}" aria-label="See the details">See why ↓</a>`; e.hidden = !h; } });
 }
 /* the shortest way to the next dream, in this student's own questions */
 function closeBy(t, need) {
   const P = t.potential.steps, fix = t.potential.total - t.score.total, nm = qs => { const s = new Set(qs.map(n => t.sheet[n - 1].sec)); return s.size === 1 ? short([...s][0]) + ' ' : ''; };
-  const W = { silly: (n, s) => `${n} of your ${s.qs.length} easy ${nm(s.qs)}slips`, rushed: (n, s) => `${n} of your ${s.qs.length} too-fast ${nm(s.qs)}answers, at normal pace,`, flip: (n, s) => `${n} of the ${s.qs.length} right answers you changed` };
+  const W = { silly: (n, s) => `${n} of your ${s.qs.length} silly mistakes${nm(s.qs) ? ' in ' + nm(s.qs).trim() : ''}`, rushed: (n, s) => `${n} of your ${s.qs.length} too-fast ${nm(s.qs)}answers, at normal pace,`, flip: (n, s) => `${n} of the ${s.qs.length} right answers you changed` };
   const one = P.filter(s => W[s.key]).map(s => ({ s, n: Math.ceil(need * s.qs.length / s.marks), per: s.marks / s.qs.length })).filter(o => o.n <= o.s.qs.length).sort((a, b) => a.n - b.n || b.per - a.per)[0];
   if (one) return `<b>${W[one.s.key](one.n === 1 ? 'One' : one.n, one.s)}</b> ${one.n === 1 ? 'was' : 'were'} enough to reach it.`;
   if (fix >= need) { const take = []; let run = 0; for (const s of P) { if (run >= need) break; run += s.marks; take.push(`${STEP[s.key][0].toLowerCase()} (+${s.marks})`); } return `<b>All ${need} were already in this paper</b>: ${take.join(', ')}.`; }
@@ -471,36 +695,34 @@ function renderBoard() {
     redo: s => `Use the time you had left on the guesses that suit you best, at your own accuracy for easy, medium and hard. Minus what the guesses really gave.`,
     time: () => `Stop every long fight at the limit. You lose the ${t.overtime.forgone} marks those extra minutes earned, and use the ${t.overtime.freed_min} min on questions you guessed or left, at your own accuracy for easy, medium and hard.` };
   const held = k => { const s = t.potential.steps.find(z => z.key === k), n = stepQs(t, s).length - s.qs.length; return n > 0 ? ` ${n} more came after ${cmin(C.go.min)}, so ${n === 1 ? 'it is' : 'they are'} already inside the bonus number.` : ''; };
-  const card = (c, i) => `<article class="paper note n${i + 1} ${i ? '' : 'lead1'} ${!i && LD.kind === 'habit' ? 'top1' : ''}" style="--g:${['var(--c-2e7a4b)', 'var(--c-4f9367)', 'var(--c-75ad87)'][i]}"><i class="pinx"></i>
-      <div class="nh"><span class="nl"><span class="no">${i + 1}</span>${!i && LD.kind === 'habit' ? '<span class="lbl r">Biggest loss</span>' : ''}</span><span class="stake">+${c.marks}<small>marks</small></span></div>
+  const card = (c, i) => `<article class="paper note n${i + 1} ${i ? '' : 'lead1'} ${!i && LD.kind === 'habit' ? 'top1' : ''}" style="--g:${['var(--c-2e7a4b)', 'var(--c-4f9367)', 'var(--c-75ad87)'][i]}"><div class="nh"><span class="nl"><span class="no">${i + 1}</span>${!i && LD.kind === 'habit' ? '<span class="lbl r">Biggest loss</span>' : ''}</span><span class="stake">+${c.marks}<small>marks</small></span></div>
       <h3>${c.title}</h3><p>${c.body}</p>
       ${c.calc ? `<dl class="calc">${c.calc.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}
       ${c.calc ? '' : i ? `<div class="chips" data-in="${c.set}" style="margin-bottom:12px">${t.sheet.filter(getSet(c.set).fn).slice(0, 8).map(x => chip(x.n, x.st === 'correct' ? 'c' : x.st === 'wrong' ? 'w' : '')).join('')}</div>`
         : `<div class="dlist" data-in="${c.set}" style="margin:0 0 12px">${t.sheet.filter(getSet(c.set).fn).slice(0, 5).map(x => `<div>${chip(x.n, 'w')}<span>${x.ch}</span><b>${mmss(x.t)}</b><span class="muted">${x.coh}% got it</span></div>`).join('')}</div>`}
       <div class="fix"><b>Next mock:</b> ${c.fix}</div>
-      <div class="acts">${openBtn(c.set, `See the ${plural(t.sheet.filter(getSet(c.set).fn).length, 'question')}`)}<a href="${c.go}">${c.goL} →</a><button class="pinit" data-note="${c.fix.replace(/<[^>]+>/g, '')}" data-tip="Add to my learnings" aria-label="Add to my learnings">＋</button></div></article>`;
+      <div class="acts">${openBtn(c.set, `See the ${plural(t.sheet.filter(getSet(c.set).fn).length, 'question')}`)}<a href="${c.go}">${c.goL} →</a><button class="pinit" data-note="${c.fix.replace(/<[^>]+>/g, '')}" data-tip="Add to my notes" aria-label="Add to my notes">＋</button></div></article>`;
   const sw = st.worst[0], prev = D.tests[t.mock - 2], sq = pickOf(t).of('quick', st.s), bar = (l, v, c) => `<span>${l}</span><span class="bar"><span style="width:${Math.max(1, 100 * Math.max(0, v) / st.max)}%;background:${c}"></span></span><span class="v">${String(Math.round(v)).replace('-', '−')}</span>`;
   const week = !sw ? '' : { new: `Finish ${sw[0]} first.`, weak: `Learn the basics of ${sw[0]}, then 10 easy questions without a timer.` }[sw[1].spot] || `15 timed questions from ${sw[0]}, then redo the ones you got wrong.`;
-  const study = `<article class="paper note study ${big ? 'top1 wide' : ''}"><i class="pinx"></i><div class="nh"><span class="nl"><span class="lbl ${big ? 'r' : ''}">${big ? 'Biggest loss' : 'Study first'}</span></span><span class="stake">−${Math.round(st.gap)}<small>vs ${st.vs}</small></span></div>
+  const study = `<article class="paper note study ${big ? 'top1 wide' : ''}"><div class="nh"><span class="nl"><span class="lbl ${big ? 'r' : ''}">${big ? 'Biggest loss' : 'Study first'}</span></span><span class="stake">−${Math.round(st.gap)}<small>vs ${st.vs}</small></span></div>
         <div class="sg"><div><h3>${st.s}: ${String(st.me.marks).replace('-', '−')} of ${st.max}${st.was != null && Math.abs(st.me.marks - st.was) >= 10 ? `, ${st.me.marks < st.was ? 'down' : 'up'} from ${st.was}` : ''}</h3>
-        <p>${st.wrong} wrong${st.blank >= 5 ? ` and <b>${st.blank} blank</b>` : ''} here. ${((w, c) => !w ? '' : !c ? 'None of the wrong ones are concept gaps, they are habits (slips, speed, changes, guesses).' : c === w ? (w === 1 ? 'The wrong one is a concept gap.' : `All ${w} wrong ones are concept gaps.`) : `<b>${c}</b> ${c === 1 ? 'is a concept gap' : 'are concept gaps'}, the other ${w - c === 1 ? 'one is a habit' : `${w - c} are habits`} (slips, speed, changes, guesses).`)(st.wrong, st.concept)}${st.pend ? ` ${st.pend} ${st.pend === 1 ? 'is' : 'are'} from chapters you haven’t studied yet.` : ''}${big && sq.n >= 3 ? ` You solved ${sq.right} of its ${sq.n} quick ones.` : ''}${st.worst.length ? ' Start with:' : ''}</p>
+        <p>${st.wrong} wrong${st.blank >= 5 ? ` and <b>${st.blank} blank</b>` : ''} here. ${((w, c) => !w ? '' : !c ? 'None of the wrong ones are concept gaps, they are habits (silly mistakes, rushing, changed answers, guesses).' : c === w ? (w === 1 ? 'The wrong one is a concept gap.' : `All ${w} wrong ones are concept gaps.`) : `<b>${c}</b> ${c === 1 ? 'is a concept gap' : 'are concept gaps'}, the other ${w - c === 1 ? 'one is a habit' : `${w - c} are habits`}.`)(st.wrong, st.concept)}${st.pend ? ` ${st.pend} ${st.pend === 1 ? 'is' : 'are'} from chapters you haven’t studied yet.` : ''}${big && sq.n >= 3 ? ` You solved ${sq.right} of its ${sq.n} quick ones.` : ''}${st.worst.length ? ' Start with:' : ''}</p>
         ${st.worst.length ? `<div class="chips">${st.worst.map(([c, v]) => `<button class="ch" style="border-color:var(--c-c0392b)" data-set="ch:${c}">${v.spot ? `<small>${{ new: 'not studied', weak: 'learn' }[v.spot] || 'practise'}</small> ` : ''}${c} <b>${v.r}/${v.n}</b></button>`).join('')}</div>` : ''}</div>
         ${big ? `<div><div class="cmp">${prev ? bar(`Mock ${prev.mock}`, prev.compare.you[st.s].marks, 'var(--c-b8b4ab)') : ''}${bar('This mock', st.me.marks, 'var(--c-c0392b)')}${bar(st.vs, st.me.marks + st.gap, 'var(--c-2e7a4b)')}</div>${week ? `<div class="fix"><b>This week:</b> ${week}</div>` : ''}</div>` : ''}</div>
         <div class="acts">${st.blank > st.wrong ? openBtn('sec:' + st.s + '~blank', `See the ${st.blank} blank`) : openBtn('sec:' + st.s + '~wrong', `See the ${st.wrong} wrong`)}<a href="#compare">Where the gap is →</a></div></article>`;
-  $('#board').innerHTML = `<div class="bh"><h2>Check these first <span class="new">Must see</span></h2>
-      <p>${big ? `<b>${st.s}</b> cost you the most. ` : ''}${tot - sc <= 0 ? `Your habits are clean. What is missing is <b>${rc ? 'speed' : 'study'}</b>` : `<b>${tot - sc} marks</b> ${big ? 'across the paper ' : ''}were yours without studying anything new`}${crossed.length ? `. Enough for <b>${crossed.map(c => c.campus + ' ' + c.short).join(' and ')}</b>` : ''}.</p></div>
+  $('#board').innerHTML = `<div class="bh"><p>${big ? `<b>${st.s}</b> cost you the most. ` : ''}${tot - sc <= 0 ? `Your habits are clean. What is missing is <b>${rc ? 'speed' : 'study'}</b>` : `<b>${tot - sc} marks</b> ${big ? 'across the paper ' : ''}were yours without studying anything new`}${crossed.length ? `. Enough for <b>${crossed.map(c => c.campus + ' ' + c.short).join(' and ')}</b>` : ''}.</p></div>
     ${big ? study : ''}
     <div class="paper roadp">${road(t)}<div class="small roadc">Your score, plus each fix below. Official BITSAT ${t.year} cutoffs, the year this paper is based on.</div>
       ${small.length ? `<div class="alsos">Smaller ones: ${small.map(s => `<button data-set="${s.set}"><b>+${s.marks}</b> ${s.title}</button>`).join('')}</div>` : ''}
       ${A.length ? `<details class="more"><summary>The logic behind each number</summary>${A.map((s, i) => `<p><b>${i + 1}. ${s.title} (+${s.marks}).</b> ${HOW[s.key](t.potential.steps.find(z => z.key === s.key))}${held(s.key)}</p>`).join('')}<p>No question is counted twice. Concept gaps are left out, because those need study. Estimates, not promises.</p></details>` : ''}</div>
-    <div class="notes3">${rc ? `<article class="paper note reach" style="--g:var(--c-2a4b97)"><i class="pinx"></i><div class="nh"><span class="lbl b">Speed</span><span class="stake">${rc.n}<small>left blank</small></span></div>
+    <div class="notes3">${rc ? `<article class="paper note reach" style="--g:var(--c-2a4b97)"><div class="nh"><span class="lbl b">Speed</span><span class="stake">${rc.n}<small>left blank</small></span></div>
       <h3>${rc.q} quick ones were still waiting</h3><p>At your <b>${pct(rc.a)}</b> they were worth about <b>${sg(rc.worth)}</b>, and the class needs only ${rc.need} min for all of them. You take ${mmss(rc.me)} a question${rc.me > rc.cl * 1.1 ? `, the class takes ${mmss(rc.cl)} on the same ones` : ''}.</p>
       <div class="chips" data-in="reach" style="margin-bottom:12px">${t.sheet.filter(getSet('reach').fn).slice(0, 12).map(x => chip(x.n, '')).join('')}</div>
       <div class="fix"><b>Next mock:</b> ${roundOne(t)}</div>
-      <div class="acts">${openBtn('reach', `See the ${rc.q} questions`)}<a href="#pickCard">Easy ones first? →</a><button class="pinit" data-note="${roundOne(t)}" data-tip="Add to my learnings" aria-label="Add to my learnings">＋</button></div></article>` : ''}${A.slice(0, top3).map(card).join('')}</div>
+      <div class="acts">${openBtn('reach', `See the ${rc.q} questions`)}<a href="#pickCard">Easy ones first? →</a><button class="pinit" data-note="${roundOne(t)}" data-tip="Add to my notes" aria-label="Add to my notes">＋</button></div></article>` : ''}${A.slice(0, top3).map(card).join('')}</div>
     <div class="notes2 ${big ? 'one' : ''}">
       ${big ? '' : study}
-      <article class="paper note keep"><i class="pinx"></i><div class="nh"><span class="lbl g">Keep doing</span></div>
+      <article class="paper note keep"><div class="nh"><span class="lbl g">Keep doing</span></div>
         <ul>${K.map(([a, b, h]) => `<li><b>${a}</b><span>${b}</span><a href="${h}" aria-label="More about ${a}">→</a></li>`).join('') || '<li><b>Every mock you finish adds to your pattern</b><span>Strengths show up here once they repeat.</span></li>'}</ul></article>
     </div>
     ${planHTML(t)}`;
@@ -556,13 +778,13 @@ function renderCall() {
   const gu = gutOf(t), feelN = gu && gu.kind !== 'right' ? `<p class="small own g"><b>Don’t decide this by feel.</b> You read this paper at least ${Math.abs(gu.off)} marks too ${gu.kind === 'over' ? 'high' : 'low'}. Use the checks above.</p>` : '';
   const real = !op && C.go, skip = C.verdict === 'skip', goV = op ? b.strategy ?? b.marks : a.jump, stV = skip ? 4 * Math.max(1, Math.ceil(a.jump / 4)) : C.stay, goWins = !skip && goV > stV + 2, stWins = skip || stV > goV + 2;
   $('#callCard').innerHTML = `<div class="split2 call"><div>
-      <div class="callh"><span class="stamp" style="--c:${word[1]}">${word[0]}</span><div><small>Bonus: go or stay? ${NEW}</small><h3>${v.head}</h3></div></div>
+      <div class="callh"><span class="stamp" style="--c:${word[1]}">${word[0]}</span><div><small>${op ? 'Did you open the bonus at the right time?' : 'Should you have opened the bonus?'} ${NEW}</small><h3>${v.head}</h3></div></div>
       <p class="lead">${v.body}</p>
       <p class="lockw"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4"/><rect x="4" y="10" width="16" height="11" rx="2.5" fill="currentColor"/></svg><span><b>Open the bonus and your 130 are locked.</b> You can't go back to any of them. ${op ? (nv => nv.length ? `You opened it at ${cmin(b.opened_min)} with ${list2(nv.slice(0, 2).map(qn))}${nv.length > 2 ? ` and ${nv.length - 2} more` : ''} still marked, never reopened.` : `You opened it at ${cmin(b.opened_min)} with nothing pending. That is how to do it.`)(t.marked.never) : 'Finish every recheck first.'}</span></p>
       ${C.verdict === 'slow' ? '' : `<div class="scale"><div class="${stWins ? 'win' : ''}"><span>${C.redo ? `Solving ${C.redo.solve} of your guesses` : skip ? `Fixing ${plural(stV / 4, 'mistake')} of your own` : real ? 'You stayed and made' : op ? 'Staying would have made' : 'Staying, at that pace'}</span><b>${real || skip ? '' : '≈ '}${sg(stV)}</b></div><i>vs</i>
         <div class="${goWins ? 'win' : ''}"><span>${op ? 'Going made you' : skip ? 'The whole bonus' : `Going at ${cmin(a.min)}`}</span><b>${op ? '' : '≈ '}${sg(goV)}</b></div></div>
       <p class="small" style="margin:8px 0 0">${op ? `Bonus ${sg(b.marks)}${t.rush ? `, guesses ${sg(t.rush.net)}` : ''}.` : `${plural(a.fits, 'bonus question')} × ${s1(C.each)} each at ${p100(C.p)}% accuracy. ${a.blanks ? `${plural(a.blanks, 'blank')} guessed: 0 on average, −${a.blanks} at worst.` : 'Nothing was blank, so no guessing needed.'}`}</p>`}
-      <div class="fix" style="margin-top:12px"><b>Next mock:</b> ${v.rule} <button class="linkbtn" data-note="${v.rule}">Add to my learnings</button></div>
+      <div class="fix" style="margin-top:12px"><b>Next mock:</b> ${v.rule} <button class="linkbtn" data-note="${v.rule}">Add to my notes</button></div>
     </div><div>
       <h4>What decides it</h4><ul class="checks">${rows.join('')}</ul>${(e => e && !op && e.kind === 'locked' ? `<p class="small own g"><b>${e.head}.</b> ${e.say}</p>` : '')(endOf(t))}${own}${feelN}
       <details class="more"><summary>The rule, in order</summary>
@@ -591,7 +813,7 @@ function renderSim() {
     : gos.length ? `<b>${key === 'you' ? 'Your' : `At ${key}%, the`} window: ${cmin(gos[0][1])} to ${cmin(gos[gos.length - 1][2])}.</b> ${lane.tier === 'strong' ? 'This accurate, always aim for the bonus.' : 'Before that, your own paper paid better.'}`
       : `<b>${key === 'you' ? 'No minute said go.' : `At ${key}%, still no go.`}</b> There were new ones left to open, or new answers were still coming.`;
   const start = S.simMock === t.mock && S.sim ? S.sim : C.at.min, cur = Math.max(m0, Math.min(mE, start));
-  $('#simCard').innerHTML = `<h4>Go or stay, minute by minute</h4>
+  $('#simCard').innerHTML = `<h4>Best minute to open the bonus</h4>
     <p class="lead">Slide the time. The solid line is what your own paper paid in the last 10 minutes. Under the dashed line it has <b>dried up</b>.</p>
     <div class="what"><span>If your accuracy was</span>${Object.keys(C.lanes).map(k => `<button data-lane="${k}" aria-pressed="${k === key}">${k === 'you' ? `You ${p100(Math.min(C.today, C.avg))}%` : k + '%'}</button>`).join('')}</div>
     <svg class="simsvg" viewBox="0 0 ${W} 170" role="img" aria-label="For each minute from 2:00: whether ${who} should stay, go to the bonus or avoid it">${g}</svg>
@@ -623,7 +845,7 @@ function renderLoop() {
   const need = Math.max(1, Math.round(C.per10 / 4)), rule = `Rechecking is worth it while it fixes about <b>${plural(need, 'answer')} every 10 minutes</b>. That matches the bonus at your accuracy. Below that it is only a safety check.`;
   if (L.grade === 'light') {
     $('#loopCard').innerHTML = `<h4>Rechecks: a quick, healthy check</h4><p class="lead">In the last 45 min you solved <b>${a.new} new</b> and gave old answers only ${plural(L.n, 'quick look')} (${L.minutes.toFixed(1)} min).</p>${strip}<p class="small" style="margin:10px 0 0">${rule}</p>${last15HTML(t)}
-      ${rel(['#callCard', 'Go or stay?'], ['#c-change', 'When changing pays'], ['#habits', 'Rechecks across mocks'])}`;
+      ${rel(['#callCard', 'The bonus decision'], ['#c-change', 'When changing pays'], ['#habits', 'Rechecks across mocks'])}`;
     return;
   }
   const at0 = C.rows.find(r => r[0] >= k.start_min) || C.rows[0], could = Math.min(Math.floor(L.minutes * 60 / C.sec_q), at0[3]), worth = Math.round(could * (4 * C.today - 1));
@@ -637,7 +859,7 @@ function renderLoop() {
     <div><div class="small" style="margin-bottom:6px">Marks for every 10 minutes spent</div>
     <div class="cmp">${rate.map(([n, v, c]) => `<span>${n}</span><span class="bar"><span style="width:${v < 0 ? 0 : Math.max(2, 100 * v / mx)}%;background:${c}"></span></span><span class="v ${v < 0 ? 'red' : ''}">${v < 0 ? '−' : ''}${Math.abs(v).toFixed(0)}</span>`).join('')}</div>
     <div class="whatif">${rule}${L.grade !== 'paid' && could >= 1 ? `<br><br>Those ${L.minutes} minutes were enough for <b>${plural(could, 'new question')}</b>, about <b class="green">${sg(worth)}</b> at your accuracy.${ar && ar.revisits >= 8 && ar.blanks ? ` After the guesses at ${t.rush.start.slice(0, 4)} you made ${ar.revisits} rechecks, solved ${newAfter} new and left ${ar.blanks} blank.` : ''}` : ''}</div>
-    ${rel(['loop', `${L.qs} reopened`].slice(0, k.on ? 2 : 0).length && ['loop', `${L.qs} reopened`], k.changes && ['loopchg', `${k.changes} changed`], ['#callCard', 'Go or stay?'], ['#c-change', 'When changing pays'], ['#c-conf', 'Fought twice'])}</div></div>${last15HTML(t)}`;
+    ${rel(['loop', `${L.qs} reopened`].slice(0, k.on ? 2 : 0).length && ['loop', `${L.qs} reopened`], k.changes && ['loopchg', `${k.changes} changed`], ['#callCard', 'The bonus decision'], ['#c-change', 'When changing pays'], ['#c-conf', 'Fought twice'])}</div></div>${last15HTML(t)}`;
 }
 
 /* ═════ 4a. two rounds: quick ones first, the longer calculation ones on the way back ═════ */
@@ -655,27 +877,27 @@ function renderRounds() {
   const stuck = sum(R, r => r.stuck.length), over = sum(R, r => r.stuck_over);
   const tips = [lateN >= 3 && lateMin >= 8 && `<li><b>Let go sooner.</b> Of the ${z.left} you left, ${z.left - lateN} went within half your usual time. The other <b>${lateN} held you for ${Math.round(lateMin)} min</b> first, and ${lateR ? `${lateR} came right in the end` : 'none came right'}. Longest: ${lateQ.slice(0, 3).map(x => chip(x.n, x.st === 'correct' ? 'c' : x.st === 'wrong' ? 'w' : '')).join(' ')}</li>`,
     lost && `<li><b>Go back for real.</b> ${plural(lost.lost_qs.length, lost.sec + ' question')} you left ended as ${lost.blank && lost.guessed ? 'guesses or blanks' : lost.blank ? 'blanks' : 'guesses'}. Keep 10 minutes for them.</li>`,
-    stuck >= 3 && `<li><b>${stuck} went into overtime on the first look</b>, ${over.toFixed(1)} min past the limit. Those belong in round 2.</li>`,
+    stuck >= 3 && `<li><b>${stuck} became long fights on the first look</b>, ${over.toFixed(1)} min past the limit. Those belong in round 2.</li>`,
     z.back >= 3 && z.min >= 3 && `<li><b>Quick ones first is right.</b> Round 1 paid ${Math.round(p1)} marks every 10 minutes, round 2 paid ${Math.round(p2)}.</li>`].filter(Boolean).slice(0, 3);
   const rule = `Quick ones first. Looks long, or no method by half your usual time (${byPace(t, 'look')})? Leave it and come back at the end of that subject. Already solving? Carry on, up to your limit (${byPace(t, 'stop')}).`;
-  $('#roundCard').innerHTML = `<h4>Two rounds, subject by subject ${NEW}</h4>
+  $('#roundCard').innerHTML = `<h4>Did your second round work? ${NEW}</h4>
     <p class="lead bigl" style="margin:4px 0 6px">${head[0]} ${head[2] ? `<span class="pill ${head[1]}">${head[2]}</span>` : ''}</p>
     <p class="lead">You left <b>${z.left}</b> on the first look and came back to answer <b>${z.back}</b> of them properly${z.back ? `: ${z.right} right in ${Math.round(z.min)} min` : ''}.${z.back >= 3 ? ` ${z.heavy} of those were long or hard ones, which is what round 2 is for.` : ''}</p>
     ${(p => p && p.p !== 'best' ? `<p class="small own g">You said “${p.name.toLowerCase()}”. ${p.na ? 'This is what your clicks did.' : p.ok ? 'Your clicks agree.' : p.half ? 'Your clicks agree, partly.' : 'Your clicks don’t show it.'}</p>` : '')(planOf(t))}
     <div class="rrows">${rows}</div>
     <div class="legend">${[['var(--c-b9d5c1)', 'first look'], ['var(--c-2e7a4b)', 'round 2, right'], ['var(--c-c0392b)', 'round 2, wrong'], ['var(--c-d0467f)', 'guessed'], ['var(--c-85888f)', 'left blank']].map(([c, l]) => `<span><i style="background:${c}"></i>${l}</span>`).join('')}</div>
     ${tips.length ? `<ul class="tips">${tips.join('')}</ul>` : ''}
-    <div class="fix" style="margin-top:14px"><b>Next mock:</b> ${rule} <button class="linkbtn" data-note="${rule}">Add to my learnings</button></div>
-    ${rel(['#pickCard', 'Quick, long or hard?'], z.back && ['r2', `The ${z.back} from round 2`], z.lost && ['r2lost', `${z.lost} guessed or blank`], ['#c-calc', 'Calculation-heavy'], ['#c-conf', 'Fought twice'], ['#routeCard', 'Your route'])}`;
+    <div class="fix" style="margin-top:14px"><b>Next mock:</b> ${rule} <button class="linkbtn" data-note="${rule}">Add to my notes</button></div>
+    ${rel(['#pickCard', 'Quick, long or hard?'], z.back && ['r2', `The ${z.back} from round 2`], z.lost && ['r2lost', `${z.lost} guessed or blank`], ['#c-calc', 'Long calculations'], ['#c-conf', 'Fought twice'], ['#routeCard', 'Your subject order'])}`;
 }
 function confHTML(t) {
   const c = t.confusion, say = z => { const x = t.sheet[z.q - 1], p = z.path.join(' → '); return `<div>${chip(z.q, x.st === 'correct' ? 'c' : x.st === 'wrong' ? 'w' : '')}<span>${z.kind !== 'flip' ? `${mmss(z.fight[0])}, then <b>${mmss(z.fight[1])}</b> more` : `switched <b>${p}</b>`}</span><span class="muted">${{ correct: 'right', wrong: 'wrong' }[x.st] || 'blank'}</span></div>`; };
-  return `<h4>Stuck in confusion ${NEW}</h4>${c.n ? `<p class="lead">Coming back to check is fine. ${c.n === 1 ? 'This one is' : `These <b>${c.n}</b> are`} different: ${[c.again && `a second full fight (${c.again})`, c.flip && `going back and forth between options (${c.flip})`].filter(Boolean).join(' or ')}.</p>
+  return `<h4>Went back and forth ${NEW}</h4>${c.n ? `<p class="lead">Coming back to check is fine. ${c.n === 1 ? 'This one is' : `These <b>${c.n}</b> are`} different: ${[c.again && `a second full fight (${c.again})`, c.flip && `going back and forth between options (${c.flip})`].filter(Boolean).join(' or ')}.</p>
      <div class="dlist conf" data-in="conf">${c.qs.slice(0, 5).map(say).join('')}</div>
      <div class="whatif"><b>${Math.round(c.minutes)} min</b> went here, ${c.right} of ${c.n} right.${c.extra >= 1 ? ` The second fights alone took <b>${Math.round(c.extra)} min</b>.` : ''} ${c.again ? 'Still stuck a minute after coming back? Pick your best option and move.' : 'Switch only when you find the mistake.'}</div>`
     : '<p class="lead">None this time. When you came back to a question, you decided quickly.</p>'}
-     <details class="more"><summary>When does it count?</summary><p>You gave it a real try, came back for another 0.75× the class average or more, and it ended in overtime. Or you changed the option 2 or more times. A short check never counts.</p></details>
-     ${rel(c.n > 1 && ['conf', `All ${c.n}`], ['#c-over', 'Overtime'], ['#loopCard', 'Good and bad rechecks'])}`;
+     <details class="more"><summary>When does it count?</summary><p>You gave it a real try, came back for another 0.75× the class average or more, and it ran past your limit. Or you changed the option 2 or more times. A short check never counts.</p></details>
+     ${rel(c.n > 1 && ['conf', `All ${c.n}`], ['#c-over', 'Long fights'], ['#loopCard', 'Good and bad rechecks'])}`;
 }
 function last15HTML(t) {
   const L = t.last15; if (!L) return ''; const a = L.doubt ? L.doubt_wrong / L.doubt : 0, b = L.rest ? L.rest_wrong / L.rest : 0;
@@ -699,8 +921,8 @@ function renderRoute() {
     sk.length > 1 ? `<li><b>Your start, by opener:</b> ${sk.map(s => `${s} first gave ${avg(starts[s])} right in 30 min${starts[s].length > 1 ? ` (average of ${starts[s].length})` : ''}`).join('; ')}.</li>` : '',
     le.length ? `<li><b>${plural(le.length, 'easy question')} waited past 2:00</b> (all ${leSec}). ${leR === le.length ? 'You got them all. Meet them earlier next time, so a long fight can’t cost you one.' : `${le.length - leR} of them went wrong.`} <button class="linkbtn" data-set="late">see them</button></li>` : '',
     `<li><b>${t.route.switches} subject switches.</b> ${t.route.switches > 24 ? 'Most came at the end, hopping between old answers.' : 'A clean route.'}</li>`].join('');
-  $('#routeCard').innerHTML = `<h4>Your route through the paper ${NEW}</h4><p class="lead">Every subject stop in order, wider where you stayed longer. Drag sideways.</p>
-    <div class="routex" tabindex="0" aria-label="Subject route">${html}</div><ul class="tips">${tips}</ul>${rel(['#c-speed', 'Marks per minute'], ['#timeline', 'Minute by minute'], ['late', 'Easy ones met late'])}`;
+  $('#routeCard').innerHTML = `<h4>Your subject order ${NEW}</h4><p class="lead">Every subject stop in order, wider where you stayed longer. Drag sideways.</p>
+    <div class="routex" tabindex="0" aria-label="Subject route">${html}</div><ul class="tips">${tips}</ul>${rel(['#c-speed', 'Which subject pays fastest'], ['#timeline', 'Minute by minute'], ['late', 'Easy ones met late'])}`;
 }
 
 /* ═════ 5. time ═════ */
@@ -714,30 +936,30 @@ function renderTime() {
   const ots = t.sheet.filter(x => x.otr).sort((a, b) => b.t / b.lim - a.t / a.lim), oMark = ots.filter(x => x.mk).length;
   const faster = vt.filter(v => v.you <= v.cls), gap300 = vt.slice().sort((a, b) => (b.you - b.s300) - (a.you - a.s300))[0];
   const cards = [
-    ['c-over', '2 r2', `<h4>Overtime questions</h4><div class="big">${o.n} <small>${o.minutes} min</small></div>
+    ['c-over', '2 r2', `<h4>Questions that ate your time</h4><div class="big">${o.n} <small>${o.minutes} min</small></div>
      <p class="lead" style="margin-top:6px">${pct(o.acc)} right, net ${sg(o.marks)}. The last <b>${o.freed_min} min</b> of that was past the limit.</p>
      <div class="otrules"><button data-set="ot:you">over 2× your subject average, and slower than the class <b>${o.by_you + o.by_both}</b></button><button data-set="ot:class">over 1.75× the class time for that question <b>${o.by_class + o.by_both}</b></button></div>
      <div class="otlist"><div class="oth"><span></span><span>you</span><span>your subject</span><span>class</span></div>${ots.slice(0, 14).map(x => { const w = otWhy(x, t); return `<div>${chip(x.n, x.st === 'correct' ? 'c' : x.st === 'wrong' ? 'w' : '')}<span class="tm">${mmss(x.t)}</span><span class="${w.byYou ? 'pill bad' : 'ok'}" data-tip="${short(x.sec)} average ${mmss(w.avg)}. It counts past 2×, if you were also slower than the class.">${w.you.toFixed(Math.abs(w.you - 2) < .05 ? 2 : 1)}× <i>your </i>${short(x.sec)}</span><span class="${w.byCls ? 'pill bad' : 'ok'}" data-tip="Class average on this one ${mmss(x.cls)}. The limit is 1.75×.">${w.cls.toFixed(1)}× class</span></div>`; }).join('')}</div>
-     <p class="small" style="margin:7px 0 0"><span class="pill bad">red</span> is the reason it counts as overtime.${ots.length > 14 ? ` <button class="linkbtn" data-set="over">${ots.length - 14} more</button>` : ''}</p>
+     <p class="small" style="margin:7px 0 0"><span class="pill bad">red</span> is the reason it counts.${ots.length > 14 ? ` <button class="linkbtn" data-set="over">${ots.length - 14} more</button>` : ''}</p>
      <div class="whatif"><b>Worth it?</b> Past the limit you made <b>${o.pace_extra.toFixed(1)}</b> marks a minute. On questions you didn't fight: <b>${o.pace_normal.toFixed(1)}</b>.${o.dead.length ? ` ${o.dead.map(qn).join(', ')} took ${o.dead_min} min and stayed blank.` : ''}</div>
      ${(f => { const n = ots.filter(x => x.nys).length; return (f && f.f === 'stuck' ? `<p class="small own g">You said you got stuck on long questions. ${f.verdict}</p>` : '') + (n ? `<p class="small own g"><b>${n}</b> of these ${n === 1 ? 'is' : 'are'} from chapters you haven’t studied yet. <button class="linkbtn" data-set="nys~over">See ${n === 1 ? 'it' : 'them'}</button></p>` : ''); })(feelOf(t))}
-     <details class="more"><summary>How overtime is counted</summary><p>A question is overtime if <b>either</b> is true: more than <b>2×</b> your own average for that subject in this mock <b>and</b> slower than the class on that question (even by a second), or more than <b>1.75×</b> the class average for that exact question. A question that is long for everyone is not your overtime. Both: ${o.by_both}, only yours: ${o.by_you}, only class: ${o.by_class}. The allotted time is not used.</p><table class="cmpt clockt"><thead><tr><th>Your own clock</th><th>Your average</th><th>No method? Leave by</th><th>Solving? Stop at</th></tr></thead><tbody>${SUBJ.map(s => `<tr><td>${s}</td><td>${mmss(t.paces[s].own)}</td><td>${at5(t.paces[s].look)}</td><td>${at5(t.paces[s].stop)}</td></tr>`).join('')}</tbody></table><p>Leave = half your average, if you still don’t see how to solve it. Stop = the overtime limit for that subject.</p></details>
+     <details class="more"><summary>When is it a long fight?</summary><p>When <b>either</b> is true: more than <b>2×</b> your own average for that subject in this mock <b>and</b> slower than the class on that question (even by a second), or more than <b>1.75×</b> the class average for that exact question. A question that is long for everyone does not count. Both: ${o.by_both}, only yours: ${o.by_you}, only class: ${o.by_class}. The allotted time is not used.</p><table class="cmpt clockt"><thead><tr><th>Your own clock</th><th>Your average</th><th>No method? Leave by</th><th>Solving? Stop at</th></tr></thead><tbody>${SUBJ.map(s => `<tr><td>${s}</td><td>${mmss(t.paces[s].own)}</td><td>${at5(t.paces[s].look)}</td><td>${at5(t.paces[s].stop)}</td></tr>`).join('')}</tbody></table><p>Leave = half your average, if you still don’t see how to solve it. Stop = the overtime limit for that subject.</p></details>
      ${rel(['over', `All ${o.n}`], t.confusion.again && ['#c-conf', `${t.confusion.again} fought twice`], oMark >= 2 && ['over~mark', `${oMark} you'd marked for review`], ['#c-ripple', 'What came next'])}`],
-    ['c-ripple', 2, `<h4>The next 2 questions after overtime</h4>
-     <p class="lead">${rp.n_ans < 8 ? 'Too few to judge this time.' : drop <= -.08 ? `You got <b>${got} of ${rp.n_ans}</b> right here. About ${was} was normal for you on these. The long fight may have followed you into them.` : drop >= .05 ? `You bounced back: <b>${got} of ${rp.n_ans}</b> right, when about ${was} was normal for you.` : `<b>${got} of ${rp.n_ans}</b> right, about normal for you on these.`}</p>
+    ['c-ripple', 2, `<h4>What a long fight does to your next 2</h4>
+     <p class="lead">${rp.n_ans < 8 ? 'Too few to judge this time.' : drop <= -.08 ? `You got <b>${got} of ${rp.n_ans}</b> right here. About ${was} was normal for you on these. The long fight may have followed you into them.` : drop >= .05 ? `You bounced back: <b>${got} of ${rp.n_ans}</b> right, when about ${was} was normal for you.` : `<b>${got} of ${rp.n_ans}</b> right, about normal for you on these.`}${t.mock > 1 ? (L => { const n = sum(L, z => z.ripple.n_ans), g = sum(L, z => Math.round((z.ripple.next_acc || 0) * z.ripple.n_ans)), e = Math.round(sum(L, z => (z.ripple.expected ?? z.ripple.base_acc) * z.ripple.n_ans)); return n >= 12 ? ` Over ${L.length} mocks: <b>${g} of ${n}</b>, when about ${e} was normal.` : ''; })(D.tests.slice(0, t.mock)) : ''}</p>
      ${bars([['Expected', usual, 'var(--c-8f9198)'], ['You got', rp.next_acc, drop <= -.08 ? 'var(--c-c0392b)' : 'var(--c-2e7a4b)']])}
      ${t.panic.length ? `<div class="sub">Panic moves: easy ones lost right after</div>
      <div class="panic">${t.panic.slice(0, 3).map(p => `<div>${chip(p.after)} took <b>${mmss(p.after_sec)}</b> → ${chip(p.q, p.final === 'correct' ? 'c' : 'w')} ${p.kind === 'skipped' ? `skipped after ${p.glance_sec}s${p.final === 'correct' ? ', got it later' : ''}` : `rushed in ${p.glance_sec}s, wrong`}<br><span class="muted">${p.chapter} · ${p.cohort}% of the class got it</span></div>`).join('')}</div>
      <div class="verdict red" style="font-size:16.5px">Breathe for 5 seconds before the next one.</div>` : `<p class="small" style="margin-top:12px">No panic moves: you didn't skip or rush an easy one after a long fight.</p>`}
-     <details class="more"><summary>How we judge this</summary><p>${rp.triggers} overtime moments, ${rp.n_ans} answers in the next two. Expected = your usual first-try accuracy (${pct(rp.base_acc)}), adjusted for how hard the class found those questions. You skipped ${pct(rp.next_skip)} of them against ${pct(rp.base_skip)} normally.</p></details>
-     ${rel(['over', 'The overtime questions'], t.panic.length && ['panic', 'The ones that slipped'])}`],
-    ['c-speed', 2, `<h4>Speed: marks per minute</h4>
+     <details class="more"><summary>How we judge this</summary><p>${rp.triggers} long fights, ${rp.n_ans} answers in the next two. Expected = your usual first-try accuracy (${pct(rp.base_acc)}), adjusted for how hard the class found those questions. You skipped ${pct(rp.next_skip)} of them against ${pct(rp.base_skip)} normally.</p></details>
+     ${rel(['over', 'The long fights'], t.panic.length && ['panic', 'The ones you lost'])}`],
+    ['c-speed', 2, `<h4>Which subject pays you fastest</h4>
      <div class="cmp" style="grid-template-columns:52px 1fr 36px">${sp.map(s => `<span>${short(s.section)}</span><span class="bar"><span style="width:${Math.max(2, 100 * Math.max(0, s.per_min) / spMax)}%;background:${SEC[s.section]}"></span></span><span class="v">${s.per_min.toFixed(1)}</span>`).join('')}</div>
      <p class="lead" style="margin-top:10px">${t.order.split(' > ')[0] === sp[sp.length - 1].section ? `You opened with your <b>slowest</b> earner. Bank ${short(sp[0].section)} and ${short(sp[1].section)} first.` : `Bank <b>${short(sp[0].section)}</b> and <b>${short(sp[1].section)}</b> early: they pay the most for your time.`}</p>
      ${t.first_look_min ? `<p class="firstlook"><b>Saw all 130 by ${clock(t.first_look_min * 60)}</b>${t.first_look_min > 120 ? '. Aim for 2:00, so no easy one waits.' : ''}</p>` : ''}
      <details class="more"><summary>Where the 3 hours went</summary><p>${t.time_split.map(s => `${short(s.section)} ${Math.round(s.minutes)} min`).join(' · ')}${t.dead_min ? ` · <b>${Math.round(t.dead_min)} min</b> on questions left blank` : ''}.${t.used_min < 178 ? ` You submitted at ${clock(t.used_min * 60)}, ${180 - t.used_min} min early.` : ''}</p></details>
-     ${rel(['#routeCard', 'Your subject route'])}`],
-    ['c-pace', 4, `<h4>Time per question, by subject</h4>
+     ${rel(['#routeCard', 'Your subject order'])}`],
+    ['c-pace', 4, `<h4>Your speed vs toppers</h4>
      <p class="lead">Faster than the class average in <b>${faster.length} of ${vt.length}</b> subjects.${gap300.you > gap300.s300 + 5 ? ` Biggest gap to the 300+ scorers: <b>${gap300.section}</b>, ${mmss(gap300.you)} vs ${mmss(gap300.s300)} a question.` : ' You are already at the 300+ pace everywhere.'}</p>
      <div class="sttab"><div class="h"><span>Subject</span><span>You</span><span>Class</span><span>300+</span><span>Topper</span><span></span></div>
      ${vt.map(v => { const X = s => (3 + 94 * s / vMax).toFixed(1) + '%', dot = (s, c, r = 5) => `<circle cx="${X(s)}" cy="11" r="${r}" fill="${c}" stroke="var(--c-fbf8f1)" stroke-width="1.5"/>`;
@@ -745,13 +967,13 @@ function renderTime() {
         <svg data-tip="<b>${v.section}</b> · ${v.n} questions you opened<br>You ${mmss(v.you)} · class ${mmss(v.cls)} · 300+ ${mmss(v.s300)} · topper ${mmss(v.topper)}"><line x1="${X(Math.min(v.you, v.topper))}" x2="${X(Math.max(v.you, v.cls))}" y1="11" y2="11" stroke="var(--c-e2dacb)" stroke-width="3"/>
         ${dot(v.cls, 'var(--c-9a968c)')}${dot(v.s300, 'var(--c-2e7a4b)')}${dot(v.topper, 'var(--c-2a4b97)')}${dot(v.you, 'var(--c-c0392b)', 6)}</svg></div>`; }).join('')}</div>
      <div class="legend"><span><i style="background:var(--c-c0392b);border-radius:50%"></i>you</span><span><i style="background:var(--c-9a968c);border-radius:50%"></i>class average</span><span><i style="background:var(--c-2e7a4b);border-radius:50%"></i>300+ scorers</span><span><i style="background:var(--c-2a4b97);border-radius:50%"></i>topper</span><span class="muted">Averages over the questions you opened. Class, 300+ and topper times are dummy.</span></div>${doit(paceSave(t))}`],
-    ['c-calc', 2, `<h4>Calculation-heavy questions</h4>
+    ['c-calc', 2, `<h4>Long calculations</h4>
      <p class="lead">${c.acc != null && n.acc != null && c.acc < n.acc - .08 ? `Calculations cost you: <b>${pct(c.acc)}</b> right vs ${pct(n.acc)} on the rest.` : `Calculations are holding up: ${pct(c.acc)} vs ${pct(n.acc)} on the rest.`}</p>
      ${bars([['Calc-heavy', c.acc, 'var(--c-d9822b)'], ['Others', n.acc, 'var(--c-8f9198)']])}
-     <p class="small" style="margin:10px 0 0">${c.n} calc-heavy questions · ${mmss(c.avg_sec)} each${calcDo(t).cls ? `, the class takes ${mmss(calcDo(t).cls)}` : ''}</p>${doit(calcDo(t).txt)}${rel(['#roundCard', 'Leave them for round 2'], ['calc~wrong', 'Calc-heavy and wrong'], ['calc~over', 'Calc-heavy and overtime'])}`],
-    ['c-quality', 4, `<h4>Attempt quality</h4><p class="lead"><b>${pct(t.quality.perfect ? t.quality.perfect.n / qTot : 0)}</b> of your 130 were perfect attempts: right, on time. Tap a tile to see those questions.</p>
+     <p class="small" style="margin:10px 0 0">${c.n} calc-heavy questions · ${mmss(c.avg_sec)} each${calcDo(t).cls ? `, the class takes ${mmss(calcDo(t).cls)}` : ''}</p>${doit(calcDo(t).txt)}${rel(['#roundCard', 'Leave them for round 2'], ['calc~wrong', 'Long calculations, wrong'], ['calc~over', 'Long calculations that ate time'])}`],
+    ['c-quality', 4, `<h4>How good were your attempts?</h4><p class="lead"><b>${pct(t.quality.perfect ? t.quality.perfect.n / qTot : 0)}</b> of your 130 were perfect attempts: right, on time. Tap a tile to see those questions.</p>
      <div class="qbar">${Qk.map(k => `<span style="flex:${t.quality[k].n};background:${QUAL[k][1]}" data-tip="<b>${QUAL[k][0]}: ${t.quality[k].n}</b><br>${QUAL[k][2]}"></span>`).join('')}</div>
-     <div class="qtiles">${Qk.map(k => `<button class="qtile" data-set="ql:${k}" style="border-color:${QUAL[k][1]}"><b>${t.quality[k].n}</b><span>${QUAL[k][0]}</span><em>${sg(t.quality[k].marks)} · ${Math.round(t.quality[k].minutes)} min</em></button>`).join('')}</div>${(R => R.length ? `<p class="small" style="margin:8px 0 0">Each question sits in one tile. ${sum(R, r => r[1])} more overtime ones are under ${R.map(r => `${r[0]} (${r[1]})`).join(', ')}.</p>` : '')(Qk.filter(k => k !== 'overtime').map(k => [QUAL[k][0], ots.filter(x => x.ql === k).length]).filter(r => r[1]))}${doit(qualDo(t))}`],
+     <div class="qtiles">${Qk.map(k => `<button class="qtile" data-set="ql:${k}" style="border-color:${QUAL[k][1]}"><b>${t.quality[k].n}</b><span>${QUAL[k][0]}</span><em>${sg(t.quality[k].marks)} · ${Math.round(t.quality[k].minutes)} min</em></button>`).join('')}</div>${(R => R.length ? `<p class="small" style="margin:8px 0 0">Each question sits in one tile. ${sum(R, r => r[1])} more long fights are under ${R.map(r => `${r[0]} (${r[1]})`).join(', ')}.</p>` : '')(Qk.filter(k => k !== 'overtime').map(k => [QUAL[k][0], ots.filter(x => x.ql === k).length]).filter(r => r[1]))}${doit(qualDo(t))}`],
   ];
   $('#timeCards').innerHTML = cards.map(([id, sp, h]) => `<article class="paper card s${sp}" id="${id}">${h}</article>`).join('');
 }
@@ -766,11 +988,11 @@ function renderMistakes() {
   const ce = t.sheet.filter(getSet('class').fn).map(x => ({ q: x.n, cohort: x.coh, chapter: x.ch, section: x.sec, status: x.st })).sort((a, b) => b.cohort - a.cohort), ch = t.changing, m = t.marked;
   const two = [['While still solving', ch.during, 'chgd'], ['On coming back later', ch.back, 'chgb']];
   $('#mistakeCards').innerHTML = `
-   <article class="paper card s2" id="c-mist"><h4>What kind of mistakes</h4><p class="lead"><b>${fixable} of ${total}</b> wrong answers were habits (slips, speed, changes, guesses), not concepts. ${pend ? `<b>${pend}</b> ${pend === 1 ? 'is' : 'are'} from chapters you haven’t studied yet. ` : ''}${conf ? `You told us the reason for ${conf}. ` : ''}${(f => f && f.f === 'slip' ? `You said silly mistakes hurt you the most. ${f.verdict} ` : '')(feelOf(t))}Tap a row.</p>
+   <article class="paper card s2" id="c-mist"><h4>Types of mistakes</h4><p class="lead"><b>${fixable} of ${total}</b> wrong answers were habits (silly mistakes, rushing, changed answers, guesses), not concepts. ${pend ? `<b>${pend}</b> ${pend === 1 ? 'is' : 'are'} from chapters you haven’t studied yet. ` : ''}${conf ? `You told us the reason for ${conf}. ` : ''}${(f => f && f.f === 'slip' ? `You said silly mistakes hurt you the most. ${f.verdict} ` : '')(feelOf(t))}Tap a row.</p>
      ${M.map(([k, qs]) => `<div class="mrow" role="button" tabindex="0" data-set="mt:${k}" data-tip="${(MIST[k] || [k, ''])[1]}"><span>${(MIST[k] || [k])[0]}</span><span class="bar"><span style="width:${100 * qs.length / mx}%"></span></span><span class="n">${qs.length}</span><span class="l">−${qs.length * 4}</span></div>`).join('')}
      ${M.length && M[0][1].length ? doit(kindDo(t, ...M[0])) : ''}
-     <details class="more"><summary>How we decide</summary><p>Silly = an easy question wrong. Too fast = under half the class time for that question, and under three-quarters of your own subject average. Time sink = overtime, still wrong. Changed = your first answer was right. Everything else wrong at a normal pace is a concept gap. Your own word always wins: open a question to change its reason. Each wrong answer costs 4 (the 3 you missed + 1 negative).</p></details></article>
-   <article class="paper card s2" id="c-diff"><h4>Easy, medium, hard</h4><p class="lead">${easyGift ? `<b>${plural(easyGift, 'easy one')}</b> wrong (−${t.easy.lost}). ` : 'No easy slips. '}Hard: each attempt was worth <b>${he >= .05 ? '+' : he <= -.05 ? '−' : ''}${Math.abs(he).toFixed(1)}</b> marks. ${he >= .6 ? 'Worth trying, after the easy and medium ones.' : he >= .05 ? 'Barely above zero: leave more of them for last.' : he > -.05 ? 'They gave you nothing: leave most of them for last.' : 'They cost you marks: leave them till everything else is done.'}</p>
+     <details class="more"><summary>How we decide</summary><p>Silly = an easy question wrong. Too fast = under half the class time for that question, and under three-quarters of your own subject average. Long fight = past your limit, still wrong. Changed = your first answer was right. Everything else wrong at a normal pace is a concept gap. Your own word always wins: open a question to change its reason. Each wrong answer costs 4 (the 3 you missed + 1 negative).</p></details></article>
+   <article class="paper card s2" id="c-diff"><h4>Easy vs medium vs hard</h4><p class="lead">${easyGift ? `<b>${plural(easyGift, 'easy one')}</b> wrong (−${t.easy.lost}). ` : 'No easy one lost. '}Hard: each attempt was worth <b>${he >= .05 ? '+' : he <= -.05 ? '−' : ''}${Math.abs(he).toFixed(1)}</b> marks. ${he >= .6 ? 'Worth trying, after the easy and medium ones.' : he >= .05 ? 'Barely above zero: leave more of them for last.' : he > -.05 ? 'They gave you nothing: leave most of them for last.' : 'They cost you marks: leave them till everything else is done.'}</p>
      <div class="dm">${['Easy', 'Medium', 'Hard'].map(d => { const x = DF[d]; const seg = (v, c, l) => v ? `<span style="flex:${v};background:${c}" data-tip="${d}: ${v} ${l}">${v}</span>` : '';
        return `<button class="linkbtn" data-set="d:${d[0]}">${d}</button><span class="stackbar" style="width:${100 * x.n / dmx}%">${seg(x.correct, 'var(--c-2e7a4b)', 'right')}${seg(x.wrong, 'var(--c-c0392b)', 'wrong')}${seg(x.blank, 'var(--c-85888f)', 'blank')}</span><span class="v" style="font-family:var(--num);font-weight:600;text-align:right">${pct(x.acc)}</span>`; }).join('')}</div>
      <div class="legend"><span><i style="background:var(--c-2e7a4b)"></i>right</span><span><i style="background:var(--c-c0392b)"></i>wrong</span><span><i style="background:var(--c-85888f)"></i>blank</span></div>
@@ -789,13 +1011,13 @@ function renderMistakes() {
      ${rel(['mt:changed_correct_to_wrong', 'Right → wrong'], ['#loopCard', 'Late rechecks'], ['#c-conf', 'Kept switching'])}</article>
    <article class="paper card s3" id="c-conf">${confHTML(t)}</article>
    <article class="paper card s3" id="c-guess">${guessCard(t)}</article>
-   <article class="paper card s3" id="c-marked"><h4>Marked for review: is your doubt right? ${NEW}</h4>
+   <article class="paper card s3" id="c-marked"><h4>Marked for review: were you right to doubt? ${NEW}</h4>
      <p class="lead">You marked <b>${m.n}</b>. ${m.acc != null && m.other_acc - m.acc >= .08 ? `Your doubt means something: <b>${pct(m.acc)}</b> right on marked ones, ${pct(m.other_acc)} on the rest.` : `Marked ones did about as well as the rest (${pct(m.acc)} vs ${pct(m.other_acc)}), so trust yourself more.`}</p>
      <div class="stackbar" style="margin-bottom:6px">${[[m.right, 'var(--c-2e7a4b)', 'right'], [m.wrong, 'var(--c-c0392b)', 'wrong'], [m.blank, 'var(--c-85888f)', 'left blank']].filter(a => a[0]).map(([v, c, l]) => `<span style="flex:${v};background:${c}" data-tip="${v} ${l}">${v}</span>`).join('')}</div>
      <div class="legend"><span><i style="background:var(--c-2e7a4b)"></i>right</span><span><i style="background:var(--c-c0392b)"></i>wrong</span><span><i style="background:var(--c-85888f)"></i>blank</span></div>
      <p class="lead" style="margin:10px 0 0">${m.never.length ? `<b>${m.never.length}</b> you marked and never reopened. A mark only helps if you come back.` : 'You came back to every one of them.'}</p>
      ${(d => d && d.d === 'mark' ? `<p class="small own g">You said you mark a question when two options are left. ${d.ok ? 'Your clicks agree.' : d.half ? 'Your clicks agree, partly.' : 'Your clicks don’t show it.'}</p>` : '')(doubtOf(t))}${m.n ? doit(markDo(m)) : ''}
-     ${rel(['mark', `All ${m.n}`], m.never.length && ['never', `${m.never.length} never reopened`], ['mark~over', 'Marked and overtime'])}</article>`;
+     ${rel(['mark', `All ${m.n}`], m.never.length && ['never', `${m.never.length} never reopened`], ['mark~over', 'Marked, and took too long'])}</article>`;
 }
 
 /* ═════ 7. you vs the ones ahead ═════ */
@@ -837,7 +1059,7 @@ function renderZones() {
   const t = T(), scoreable = new Set(['English', 'Logical Reasoning', 'Inorganic (IOC)']);
   const nm = { 'Inorganic (IOC)': 'IOC<small>Inorganic chem</small>', 'Organic (OC)': 'OC<small>Organic chem</small>', 'Physical (PC)': 'PC<small>Physical chem</small>' };
   const sLost = t.zones.filter(z => scoreable.has(z.name)).reduce((a, z) => a + z.lost, 0);
-  $('#zones').innerHTML = `<h4>Section accuracy</h4><p class="lead">The scoreable three <span class="scoreable">✎</span> (English, LR, IOC) still held <b>${sLost} marks</b>. Tap a row for its questions.</p>
+  $('#zones').innerHTML = `<h4>Accuracy by subject</h4><p class="lead">The scoreable three <span class="scoreable">✎</span> (English, LR, IOC) still held <b>${sLost} marks</b>. Tap a row for its questions.</p>
     <div class="zones">${t.zones.map(z => `<button class="zone" data-set="sub:${z.name}"><span class="nm">${(nm[z.name] || z.name).replace(/(<small|$)/, (scoreable.has(z.name) ? '<span class="scoreable">✎</span>' : '') + '$1')}</span>
       <span class="track" data-tip="<b>${z.name}</b><br>${z.correct} right · ${z.wrong} wrong · ${z.blank} blank<br>${z.marks} of ${3 * z.n} marks · ${Math.round(z.minutes)} min"><span style="width:${Math.round(100 * (z.acc || 0))}%;background:${accCol(z.acc)}"></span></span>
       <span class="acc">${pct(z.acc)}</span><span class="lost">${z.lost ? `−${z.lost} lost` : 'nothing lost'}</span></button>`).join('')}</div>${doit(zoneDo(t, scoreable))}${rel(['#compare', 'Against the ones ahead'], ['#subjT', 'Subjects across mocks'])}`;
@@ -849,7 +1071,7 @@ function renderZones() {
       <div class="types"><div class="type hd"><span class="t"></span><span class="f">right</span><span class="f w">you</span><span class="f w">300+</span></div>${F.map(q => `<button class="type" data-set="fmt:${q.fmt}"><span class="t">${q.fmt}</span><span class="f">${q.correct}/${q.n}</span><span class="pill w ${q.acc >= .8 ? 'good' : q.acc < .5 ? 'bad' : 'meh'}">${pct(q.acc)}</span><span class="f w">${pct(q.s300)}</span></button>`).join('')}</div>`}`;
   $('#types .seg').onclick = e => { const b = e.target.closest('[data-typ]'); if (b) { S.typ = b.dataset.typ; renderZones(); } };
   const C = chapterRows(), by = {}; C.forEach(c => (by[c.sec] = by[c.sec] || []).push(c));
-  $('#heat').innerHTML = `<div class="tlhead"><h4>Weak spots and practice spots ${NEW}</h4>${S.mock > 1 ? `<div class="seg" role="group" aria-label="Which mocks"><button data-chall="" aria-pressed="${!S.chAll}">This mock</button><button data-chall="1" aria-pressed="${!!S.chAll}">Mocks 1–${S.mock}</button></div>` : ''}</div>
+  $('#heat').innerHTML = `<div class="tlhead"><h4>What to learn, what to practise ${NEW}</h4>${S.mock > 1 ? `<div class="seg" role="group" aria-label="Which mocks"><button data-chall="" aria-pressed="${!S.chAll}">This mock</button><button data-chall="1" aria-pressed="${!!S.chAll}">Mocks 1–${S.mock}</button></div>` : ''}</div>
     ${spotsHTML(S.chAll)}
     <div class="sub" style="margin-top:18px">Every chapter</div>
     <p class="lead">Weakest first in each subject. Tap a chapter for its questions.</p>
@@ -863,29 +1085,19 @@ function renderZones() {
 function renderHabits() {
   const Ts = D.tests, n = (t, k) => (t.mistakes[k] || []).length;
   const H = [['Bonus call', t => callOf(t).grade[0], t => callOf(t).grade[1], 1, '#callCard'], ['Right in the first 30 min', t => t.phases[0].correct, null, 1, '#phaseCard'], ['Saw all 130 by', t => clock(t.first_look_min * 60), t => t.first_look_min, -1, '#c-speed'],
-    ['Easy ones slipped', t => n(t, 'silly'), null, -1, '#c-mist'], ['Answered too fast', t => n(t, 'rushed'), null, -1, '#c-mist'], ['Right → wrong changes', t => n(t, 'changed_correct_to_wrong'), null, -1, '#c-change'],
-    ['Second round gave', t => sg(r2Of(t).marks), t => r2Of(t).marks, 1, '#roundCard'], ['Long ones that trapped you', t => t.sheet.filter(trap).length, null, -1, '#pickCard'], ['Overtime questions', t => t.overtime.n, null, -1, '#c-over'], ['Stuck in confusion', t => t.confusion.n, null, -1, '#c-conf'], ['Late rechecks gave', t => `${sg(t.recheck.late.net)} <small>from ${t.recheck.late.n}</small>`, t => t.recheck.late.net, 1, '#loopCard'], ['Blanks at the bell', t => t.score.blank, null, -1, '#bonusCard']];
+    ['Silly mistakes', t => n(t, 'silly'), null, -1, '#c-mist'], ['Rushed answers', t => n(t, 'rushed'), null, -1, '#c-mist'], ['Right answers changed', t => n(t, 'changed_correct_to_wrong'), null, -1, '#c-change'],
+    ['Second round gave', t => sg(r2Of(t).marks), t => r2Of(t).marks, 1, '#roundCard'], ['Long ones that pulled you in', t => t.sheet.filter(trap).length, null, -1, '#pickCard'], ['Long fights', t => t.overtime.n, null, -1, '#c-over'], ['Went back and forth', t => t.confusion.n, null, -1, '#c-conf'], ['Late rechecks gave', t => `${sg(t.recheck.late.net)} <small>from ${t.recheck.late.n}</small>`, t => t.recheck.late.net, 1, '#loopCard'], ['Blanks at the bell', t => t.score.blank, null, -1, '#bonusCard']];
   const val = (h, t) => (h[2] || h[1])(t), cur = T(), p = prevT();
   const better = p ? H.filter(h => h[3] * (val(h, cur) - val(h, p)) > 0) : [], worse = p ? H.filter(h => h[3] * (val(h, cur) - val(h, p)) < 0) : [];
-  $('#habits').innerHTML = `<h4>Are the habits getting fixed? ${NEW}</h4><p class="lead">${p ? `Since Mock ${p.mock}: <b class="green">${better.length} better</b>, <b class="red">${worse.length} worse</b>, ${H.length - better.length - worse.length} the same.` : 'Your first mock sets the starting line.'}</p>
+  $('#habits').innerHTML = `<h4>Are your habits improving? ${NEW}</h4><p class="lead">${p ? `Since Mock ${p.mock}: <b class="green">${better.length} better</b>, <b class="red">${worse.length} worse</b>, ${H.length - better.length - worse.length} the same.` : 'Your first mock sets the starting line.'}</p>
     <div class="scrollx"><table class="hab"><thead><tr><th></th>${Ts.map(t => `<th class="${t.mock === S.mock ? 'on' : ''}">Mock ${t.mock}</th>`).join('')}</tr></thead><tbody>
     ${H.map(h => `<tr><td><a href="${h[4]}">${h[0]}</a></td>${Ts.map((t, i) => { const d = i ? h[3] * (val(h, t) - val(h, Ts[i - 1])) : 0; return `<td class="${t.mock === S.mock ? 'on' : ''}">${h[1](t)}${i ? d > 0 ? ' <i class="green" aria-label="better">▲</i>' : d < 0 ? ' <i class="red" aria-label="worse">▼</i>' : ' <i class="muted" aria-label="same">=</i>' : ''}</td>`; }).join('')}</tr>`).join('')}</tbody></table></div>
     <p class="small" style="margin:8px 0 0">▲ better than the mock before · ▼ worse. Tap a habit to see its insight.</p>`;
-  $('#subjT').innerHTML = `<h4>Subject by subject ${NEW}</h4><p class="lead">Marks in each subject. The bar is how much of the subject you took.</p>
+  $('#subjT').innerHTML = `<h4>Marks by subject ${NEW}</h4><p class="lead">Marks in each subject. The bar is how much of the subject you took.</p>
     <div class="scrollx"><table class="hab subj"><thead><tr><th></th>${Ts.map(t => `<th class="${t.mock === S.mock ? 'on' : ''}">Mock ${t.mock}</th>`).join('')}</tr></thead><tbody>
     ${SUBJ.map(s => `<tr><td>${s}</td>${Ts.map(t => { const x = t.subjects.find(z => z.section === s); return `<td class="${t.mock === S.mock ? 'on' : ''}" data-tip="<b>${s}, Mock ${t.mock}</b><br>${x.right} right · ${x.wrong} wrong · ${x.blank} blank<br>ahead of ${Math.min(99, x.pct)}% of the class"><b>${x.marks}</b><small>/${x.max}</small><span class="mb"><i style="width:${Math.max(0, 100 * x.marks / x.max)}%;background:${SEC[s]}"></i></span></td>`; }).join('')}</tr>`).join('')}
     <tr class="tot"><td>Bonus</td>${Ts.map(t => `<td class="${t.mock === S.mock ? 'on' : ''}"><b>${t.score.bonus}</b>${t.bonus.unlocked ? '' : '<small> locked</small>'}</td>`).join('')}</tr><tr class="tot"><td>Total</td>${Ts.map(t => `<td class="${t.mock === S.mock ? 'on' : ''}"><b>${t.score.total}</b></td>`).join('')}</tr></tbody></table></div>`;
 }
-function renderTodo() {
-  const t = T(), s0 = story(t)[0], rl = redoList(t), R = rl.map(n => t.sheet[n - 1]), st = studyOf(t), A = [];
-  if (R.length) A.push([`Solve <button data-set="redo">${plural(R.length, 'question')}</button> again.`, `${R.every(x => x.d === 'E' || x.coh >= 70) ? 'Easy ones, or ones most of the class got.' : 'The wrong ones the class found easiest.'} About ${5 * Math.ceil(sum(R, x => x.cls) * 1.5 / 300)} min, solution closed. <button data-rt="these" data-k="redo">Try them as a test</button>`, 'Today']);
-  const nw = st.worst.filter(w => w[1].spot === 'new').map(w => w[0]).slice(0, 2);
-  if (nw.length) A.push([`Study ${list2(nw)}.`, `Still pending, and ${st.s} is your biggest gap to ${st.vs}: ${Math.round(st.gap)} marks.`, 'This week']);
-  else A.push([`Revise ${st.worst.length ? list2(st.worst.map(w => w[0]).slice(0, 2)) : st.s}.`, `${st.s} is your biggest gap to ${st.vs}: ${Math.round(st.gap)} marks.`, 'This week']);
-  A.push(!s0 ? [t.score.blank >= 8 ? roundOne(t) : 'Same routine again.', t.score.blank >= 8 ? `${t.score.blank} questions stayed blank.` : 'Nothing big leaked this time.', 'Next mock'] : [s0.fix, `${s0.title.replace(/\.$/, '')}: ${s0.marks} marks.`, 'Next mock']);
-  $('#todo').innerHTML = `<h3>Do ${A.length === 1 ? 'this' : `these ${A.length}`} next</h3><ol>${A.map(a => `<li><i>${a[2]}</i>${a[0]}<small>${a[1]}</small></li>`).join('')}</ol>`;
-}
-
 /* ═════ the drawer: any insight's questions, without losing your place ═════ */
 let back = null;
 function openSet(key, n) {
@@ -901,7 +1113,7 @@ function renderDrawer() {
   const other = st.chapter ? D.tests.filter(z => z.mock !== t.mock).map(z => { const q = z.sheet.filter(y => isMain(y) && y.ch === st.chapter); return q.length ? `Mock ${z.mock}: ${q.filter(y => y.st === 'correct').length} of ${q.length}` : null; }).filter(Boolean) : [];
   $('#drawer').innerHTML = `<div class="dh"><div><h3>${st.title}</h3>${st.plain ? '' : `<div class="small">${plural(qs.length, 'question')} · <b class="green">${r} right</b> · <b class="red">${w} wrong</b>${qs.length - r - w ? ` · ${qs.length - r - w} blank` : ''} · ${Math.round(mins)} min</div>`}</div><button class="x" data-close aria-label="Close">✕</button></div>
     ${st.why ? `<p class="lead" style="margin:0 0 8px">${st.why}</p>` : ''}${other.length ? `<p class="small" style="margin:0 0 8px">Same chapter in ${other.join(' · ')}</p>` : ''}
-    ${ov.length ? `<div class="ov"><span>Of these</span>${ov.map(([k, c, l]) => `<button data-set="${key}~${k}"><b>${c}</b> ${l.toLowerCase() === l ? l : l.replace(/^(Overtime|Marked|Easy|Hard|Left|Right|Wrong|Calculation|Class|Slipped|Silly|Rushed|Answered|Concept|Time|Changed|Reopened|The)/, m => m.toLowerCase())}</button>`).join('')}</div>` : ''}
+    ${ov.length ? `<div class="ov"><span>Of these</span>${ov.map(([k, c, l]) => `<button data-set="${key}~${k}"><b>${c}</b> ${l[0].toLowerCase() + l.slice(1)}</button>`).join('')}</div>` : ''}
     ${qs.length > 1 ? `<div class="dq" data-in="${key}">${qs.map(z => `<button class="q ${z.st === 'correct' ? 'c' : z.st === 'wrong' ? 'w' : ''} ${z === x ? 'cur' : ''}" data-q="${z.n}">${qn(z.n)}</button>`).join('')}</div>` : ''}
     <div class="dj">${rtLine(t, x.n)}${journeyHTML(x, key)}</div>
     <div class="df">${qs.length > 1 ? `<button data-step="-1" ${i ? '' : 'disabled'}>← Previous</button><span class="small">${i + 1} of ${qs.length}</span><button data-step="1" ${i < qs.length - 1 ? '' : 'disabled'}>Next →</button>` : ''}${rq.length ? `<button class="rtb" data-rt="these" data-k="${key}">${rq.length === 1 ? 'Try it again' : `Retest ${rq.length === qs.length ? 'these' : 'the'} ${rq.length}${rq.length === qs.length ? '' : ' you missed'}`}</button>` : ''}<a href="${st.go}" data-close>${st.go === '#answers' ? 'Answer sheet' : 'Go to the insight'}</a></div>`;
@@ -915,7 +1127,7 @@ addEventListener('pointermove', e => { const p = pan.down; if (!p) return; const
   if (Math.abs(dx) > 4) { pan.dragged = true; pan.el.classList.add('drag'); } if (pan.dragged) pan.el.scrollLeft = p.sl - dx; });
 addEventListener('pointerup', () => { if (!pan.down) return; pan.down = null; if (pan.el) pan.el.classList.remove('drag'); setTimeout(() => pan.dragged = false, 0); });
 addEventListener('resize', () => S.tlSync && S.tlSync());
-small.addEventListener('change', () => { renderBoard(); renderTimeline(); renderSim(); });
+small.addEventListener('change', () => { renderNext(); renderBoard(); renderTimeline(); renderSim(); });
 /* the whole test as a stream: score, blanks and what you were doing at any second */
 function streamOf(t) {
   if (t._s) return t._s;
@@ -999,7 +1211,7 @@ function renderTimeline() {
     mins(dead) >= 5 ? `${Math.round(mins(dead))} minutes went on ${deadQ.length === 1 ? qn(deadQ[0]) : deadQ.map(qn).join(', ')}, blank at the bell. By your limit (${byPace(t, 'stop', [...new Set(deadQ.map(n => t.sheet[n - 1].sec))].slice(0, 2))}), decide: solve, guess or move.` : lostT >= 12 ? `${Math.round(lostT)} of the 45 minutes added nothing new: ${Math.round(mins(sk))} on questions you left, ${Math.round(mins(rc))} on old answers.` : `${Math.round(good)} minutes went to new questions and the bonus. That's the right place.${early >= 3 ? ` You also finished ${early} min early.` : ''}`];
   const stat = [[at215, 'score at 2:15'], [gave >= 3 ? peak[1] : final, gave >= 3 ? `peak, at ${clock(peak[0])}` : 'final score'], [gave >= 3 ? final : sg(final - at215), gave >= 3 ? 'final score' : 'gained in the last 45'], [`${Math.round(dry[0] / 60)} min`, `without a right answer, from ${clock(dry[1])}`]];
   const leg = [['var(--c-2e7a4b)', 'right'], ['var(--c-c0392b)', 'wrong'], ['var(--c-d3ccbd)', 'moved on'], ['repeating-linear-gradient(45deg,var(--c-c9bfab) 0 3px,var(--c-efe9dc) 3px 6px)', 'blank at the bell', () => vis.some(v => v[2] === 'skip' && isBlank(t.sheet[v[4] - 1]))], ['var(--c-8f9198)', 'rechecked, kept'], ['var(--c-d9822b)', 'changed', () => vis.some(v => v[2] === 'change')], ['var(--c-d0467f)', 'quick guess', () => rs.length], ['var(--c-2a4b97)', 'bonus right', () => t.bonus.unlocked], ['var(--c-eadfc8)', 'recheck loop', () => k.on]].filter(l => !l[2] || l[2]());
-  $('#timeline').innerHTML = `<div class="tlhead"><div><h4 class="tlt">Every minute, replayed ${NEW}</h4><p class="lead" style="margin:0">Each block is one visit to a question, as wide as the time it took. Press play, or move over the chart.</p></div>
+  $('#timeline').innerHTML = `<div class="tlhead"><div><h4 class="tlt">Replay your last 45 minutes ${NEW}</h4><p class="lead" style="margin:0">Each block is one visit to a question, as wide as the time it took. Press play, or move over the chart.</p></div>
       <div class="seg" role="group" aria-label="Timeline range"><button data-zoom="1" aria-pressed="${zoom}">Last 45 min</button><button data-zoom="0" aria-pressed="${!zoom}">Full 3 hours</button></div></div>
     <div class="hud"><button class="play" id="play" aria-label="Replay">▶</button><div><b id="hT"></b><span>test clock</span></div><div><b id="hS"></b><span>score so far</span></div><div><b id="hB"></b><span>still blank</span></div><div class="now"><b id="hQ"></b><span id="hD"></span></div></div>
     <div class="mmrow"><span>Whole test</span><div class="mm" title="Click to jump there"><svg viewBox="0 0 1000 14" preserveAspectRatio="none">${mm}</svg><div class="mmbox"></div></div></div>
@@ -1014,7 +1226,7 @@ function renderTimeline() {
       <div class="wbar">${parts.map(p => `<span style="flex:${p[2]};background:${p[3]}" data-tip="<b>${p[1]}</b>: ${p[2].toFixed(1)} min<br>${p[4]}"></span>`).join('')}${tot > used + .3 ? `<span style="flex:${tot - used};background:repeating-linear-gradient(45deg,var(--c-eee7d8) 0 4px,var(--c-f8f4ea) 4px 8px)" data-tip="${early >= 3 ? 'Submitted early' : 'Moving between questions'}"></span>` : ''}</div>
       <div class="wkey" style="--n:${parts.length}">${parts.map(p => `<button data-hl="${p[0]}" aria-pressed="false"><i style="background:${p[3]}"></i><b>${Math.round(p[2])} min</b><span>${p[1]}</span><small>${p[4]}</small></button>`).join('')}</div>
       <div class="hand wv">${verdict.map(v => `<div>${v}</div>`).join('')}</div>
-      ${rel(['#simCard', 'Bonus: go or stay?'], ['#loopCard', 'Your late rechecks'], deadQ.length && ['dead', 'Time spent, left blank'], ['#routeCard', 'Your route through the paper'])}</div>`;
+      ${rel(['#simCard', 'The bonus decision'], ['#loopCard', 'Your late rechecks'], deadQ.length && ['dead', 'Time spent, left blank'], ['#routeCard', 'Your subject order'])}</div>`;
   const box = $('#timeline .mmbox'), tlx = $('#timeline .tlx'), mmEl = $('#timeline .mm'), play = $('#play');
   const sync = S.tlSync = () => { const a = Math.max(0, lo + (tlx.scrollLeft - padL) / pps), b = Math.min(10800, a + tlx.clientWidth / pps);
     box.style.left = (100 * a / 10800) + '%'; box.style.width = (100 * (b - a) / 10800) + '%';
@@ -1048,14 +1260,11 @@ function renderTimeline() {
 function renderSheet() {
   const t = T(), p = prevT(), s = t.score, pr = predict(s.total), rk = t.rank;
   const delta = p ? s.total - p.score.total : null;
-  const lead = leadOf(t);
-  $('#sheet').innerHTML = `<span class="tape" style="left:44%"></span>
-    <div class="meta">Mock ${t.mock} · ${dt(t.date)} · ${t.level} paper<br><span class="pat" title="Which real paper this mock is modelled on">Pattern: ${t.pattern}</span></div>
+  $('#sheet').innerHTML = `<div class="meta">Mock ${t.mock} · ${dt(t.date)} · ${t.level} paper<br><span class="pat" title="Which real paper this mock is modelled on">Pattern: ${t.pattern}</span></div>
     <div class="scoreRow">
       <div class="score">
-        <svg class="circ" viewBox="0 0 200 120" preserveAspectRatio="none"><path d="${scribble(196, 112)}" transform="translate(2 4)" fill="none" stroke="var(--c-c0392b)" stroke-width="2.6" stroke-linecap="round" pathLength="1" class="draw"/></svg>
         <span class="n">${s.total}</span><span class="of">/390</span>
-        ${delta != null ? `<span class="delta">${sg(delta)} since Mock ${p.mock}</span>` : ''}
+        ${delta != null ? `<span class="delta ${delta < 0 ? 'red' : 'green'}">${sg(delta)} since Mock ${p.mock}</span>` : ''}
         <div class="split">${s.main} main ${s.bonus ? `+ ${s.bonus} bonus` : '· bonus not opened'}</div>
       </div>
       <div class="kv"><span class="k">Accuracy</span><span class="v">${pct(s.acc)}</span><span class="s">${s.correct} right · ${s.wrong} wrong · ${s.blank} blank${t.sheet.some(x => isMain(x) && x.gx) ? `<br><a href="#c-guess">${pct(solvedAcc(t))} without guesses</a>` : ''}</span></div>
@@ -1072,12 +1281,7 @@ function renderSheet() {
       <div class="also">${pr.also.length ? `Also cleared: <b>${pr.also.map(c => c.campus + ' ' + c.short).join('</b>, <b>')}</b>.` : ''}
         ${pr.near ? `${pr.also.length ? '<br>' : ''}Next B.E. up: <b>${pr.near.campus} ${pr.near.short}</b>, ${plural(pr.near.cutoff - s.total, 'mark')} away.` : ''}
         <br><span class="small">Official BITS cutoffs of ${t.year}, the year this paper is based on.</span></div>
-    </div>
-    ${lead ? `<a class="note" href="#must">First thing to check: <u>${lead.title}</u> ↓</a>` : ''}`;
-  requestAnimationFrame(() => {
-    const path = $('#sheet .draw'); if (!path) return;
-    path.animate([{ strokeDasharray: 1, strokeDashoffset: 1 }, { strokeDasharray: 1, strokeDashoffset: 0 }], { duration: 750, easing: 'ease-out', fill: 'forwards' });
-  });
+    </div>`;
 }
 
 /* ═════ 1b. dream three as highway milestones ═════ */
@@ -1097,16 +1301,15 @@ function renderGoals() {
   const opts = sel => cutoffsOf(t).slice().sort((a, b) => b.cutoff - a.cutoff).map(c => `<option value="${c.code}" ${c.code === sel ? 'selected' : ''}>${c.campus} · ${c.programme} (${c.off ? `${c.cutoff} in ${c.yr}` : c.cutoff})</option>`).join('');
   const closest = tg.filter(c => c.cutoff > sc).sort((a, b) => a.cutoff - b.cutoff)[0];
   const unlocked = tg.filter(c => c.cutoff > sc && c.cutoff <= pot);
-  $('#goals').innerHTML = `<span class="tape" style="left:38%;transform:rotate(4deg)"></span>
-    <h3>Your dream three</h3><div class="sub">Distance from today's ${sc}, on official BITSAT ${t.year} cutoffs</div>
+  $('#goals').innerHTML = `<h3>Your dream colleges</h3><div class="sub">Distance from today's ${sc}, on official BITSAT ${t.year} cutoffs</div>
     <div class="stones">${tg.map((c, i) => stone(c, i, sc)).join('')}</div>
     <div class="road"></div>
     <div class="you"><span>${closest ? `<span class="hand" style="font-size:18px;color:var(--ink)">Next stop: ${closest.campus} ${closest.short}, ${plural(closest.cutoff - sc, 'mark')} away</span><br>${closeBy(t, closest.cutoff - sc)}` : '<span class="hand green" style="font-size:17px">All three crossed!</span>'}</span>
       <button class="linkbtn" id="editT">change</button></div>
     <div class="picker" id="picker">${[0, 1, 2].map(i => `<label>#${i + 1}<select data-i="${i}">${opts(S.targets[i])}</select></label>`).join('')}</div>
-    <div class="potline">Fix only what was fixable and this paper was <b>${pot}</b>${unlocked.length ? `, enough for <b>${unlocked.map(c => c.campus + ' ' + c.short).join(' & ')}</b>` : ''}. <a href="#must">See how →</a></div>`;
+    <div class="potline">Fix only what was fixable and this paper was <b>${pot}</b>${unlocked.length ? `, enough for <b>${unlocked.map(c => c.campus + ' ' + c.short).join(' & ')}</b>` : ''}. <a href="#fixes">See how →</a></div>`;
   $('#editT').onclick = () => $('#picker').classList.toggle('open');
-  $('#picker').onchange = e => { S.targets[+e.target.dataset.i] = e.target.value; store.set('targets', S.targets); renderGoals(); renderBoard(); renderTrend(); renderTakes(); tidy(); $('#picker').classList.add('open'); };
+  $('#picker').onchange = e => { S.targets[+e.target.dataset.i] = e.target.value; store.set('targets', S.targets); renderGoals(); renderTop(); renderNext(); renderBoard(); renderTrend(); renderTakes(); tidy(); $('#picker').classList.add('open'); };
 }
 
 /* ═════ 2b. the 3 hours, stop by stop ═════ */
@@ -1145,7 +1348,7 @@ function renderPhases() {
   notes.push(`Best stretch: ${best.name}, ${sg(best.marks)} in ${best.end - best.start} min.`);
   const fe = feelOf(t); if (fe && (fe.f === 'tired' || fe.f === 'nerv')) notes.unshift(`You said “${fe.name.toLowerCase()}”. ${fe.verdict} ${fe.me.say}`);
   $('#phaseCard').innerHTML = `<p class="lead" style="margin-bottom:0">Questions you <b>answered for the first time</b> in each stretch, how many were right, and the easy / medium / hard mix. The solid part of each bar is what you got right.</p>
-    ${rail}<div class="phases">${cards}</div><div class="phnote">${notes.map(n => `<div>${n}</div>`).join('')}</div>${rel(['#pickCard', 'Easy ones first?'], ['#roundCard', 'Your two rounds'], ['#routeCard', 'Your subject route'], ['#c-diff', 'Easy, medium, hard'])}`;
+    ${rail}<div class="phases">${cards}</div><div class="phnote">${notes.map(n => `<div>${n}</div>`).join('')}</div>${rel(['#pickCard', 'Easy ones first?'], ['#roundCard', 'Your second round'], ['#routeCard', 'Your subject order'], ['#c-diff', 'Easy vs medium vs hard'])}`;
 }
 
 /* ═════ 3b. bonus run card ═════ */
@@ -1153,7 +1356,7 @@ function renderBonus() {
   const t = T(), r = t.rush, b = t.bonus, C = t.call, key = 'ans.' + t.attempt, said = store.get(key, null), shift = store.get('shift.' + t.attempt, null), moved = r ? r.qs.filter(n => t.sheet[n - 1].mine).length : 0;
   let h;
   if (r) {
-    h = `<h4>Did you mark a few just to open the bonus?</h4>
+    h = `<h4>Did you guess a few to open the bonus?</h4>
       <div class="ask"><p>At ${r.start.slice(0, 4)} (${Math.round(r.mins_left)} min left) you answered <b>${r.n} questions in about ${Math.round(r.avg_sec)}s each</b>${r.same_share >= .5 ? `, ${Math.round(r.same_share * 100)}% of them option ${r.same_option}` : ''}. Were these to reach the bonus?</p>
         <div class="btns"><button data-say="yes" aria-pressed="${said === 'yes'}">Yes, to reach bonus</button><button data-say="guess" aria-pressed="${said === 'guess'}">Guessed, but not for the bonus</button><button data-say="no" aria-pressed="${said === 'no'}">No, I'd worked them out</button></div>
         ${said === 'yes' ? `<div class="step2"><p>Move these ${r.n} to your marked guesses?</p><div class="btns"><button data-shift="yes" aria-pressed="${shift === 'yes'}">Yes, mark all ${r.n}</button><button data-shift="no" aria-pressed="${shift === 'no'}">No, leave them</button></div></div>` : ''}
@@ -1167,7 +1370,7 @@ function renderBonus() {
         : C.rush_fits != null && C.rush_fits < C.bars.fit ? `Didn't pay, and it was late: at ${r.start.slice(0, 4)} only ${plural(C.rush_fits, 'bonus question')} would have fitted. Solve what you can instead.` : b.blanks_left ? `Didn't pay. ${b.blanks_left} were still blank, so the bonus stayed shut. Guess all of them, or none.` : C.redo ? 'Too early. These were worth solving, and there was time.' : C.verdict === 'skip' ? `Lucky or not, a blind guess is worth 0 on average. Under ${p100(C.bars.decent)}% you don't need the bonus yet, so there was no reason to fill them.` : 'You filled everything and then never opened the bonus. That is the worst of both.'}</div>
       ${!b.unlocked && t.after_rush && t.after_rush.revisits >= 5 ? `<p class="lead" style="margin:8px 0 0">Instead of guessing the last ${b.blanks_left}, you reopened ${t.after_rush.revisits} old answers: <b class="red">${sg(t.after_rush.net)}</b>.</p>` : ''}
       <div class="chips" data-in="rush" style="margin-top:10px">${r.qs.map(q => { const x = t.sheet[q - 1]; return chip(q, x.st === 'correct' ? 'c' : 'w'); }).join('')}</div>
-      <details class="more"><summary>Why guessing alone never pays</summary><p>A blind 1-in-4 guess is worth exactly 0 on average: +3 × ¼ − 1 × ¾. So guessing only makes sense as the last step before the bonus, and only if you are accurate: at ${p100(C.p)}% a bonus question is worth about <b>${s1(C.each)}</b>.</p></details>${rel(['#callCard', 'Go or stay?'], ['blank', 'What stayed blank'].slice(0, b.unlocked ? 0 : 2).length && ['blank', 'What stayed blank'], ['#timeline', 'See it minute by minute'])}`;
+      <details class="more"><summary>Why guessing alone never pays</summary><p>A blind 1-in-4 guess is worth exactly 0 on average: +3 × ¼ − 1 × ¾. So guessing only makes sense as the last step before the bonus, and only if you are accurate: at ${p100(C.p)}% a bonus question is worth about <b>${s1(C.each)}</b>.</p></details>${rel(['#callCard', 'The bonus decision'], ['blank', 'What stayed blank'].slice(0, b.unlocked ? 0 : 2).length && ['blank', 'What stayed blank'], ['#timeline', 'See it minute by minute'])}`;
   } else if (b.unlocked) {
     h = `<h4>Bonus opened cleanly</h4><p class="lead">All 130 done with ${Math.round(b.mins_left)} min left, no guess burst.</p>
       <div class="big green">${sg(b.marks)}</div><p class="lead">${b.correct} of ${b.attempted} bonus questions right.</p>`;
@@ -1178,7 +1381,7 @@ function renderBonus() {
         <tr class="tot"><td>12 bonus questions, at your accuracy</td><td>≈ ${sg(12 * C.each)}</td></tr></table>
       <div class="verdict ${C.verdict === 'missed' || C.verdict === 'must_try' ? 'red' : ''}">${C.verdict === 'missed' ? `${b.blanks_left ? `${plural(b.blanks_left, 'blank')} kept it shut.` : 'One click away.'} From ${cmin(C.go.min)} it was worth about ${sg(C.go.jump)} to you.` : { skip: 'That is fine for now. Accuracy first, bonus later.', must_try: 'You had the accuracy and the time for it. Open it next time.', close: 'It made little difference here.', slow: 'There was no time for it. Speed first.', redo: 'Your guessed questions were worth more. Solve those first.' }[C.verdict] || 'That is fine here. Your own paper was worth more.'}</div>
       <div class="dlist" data-in="blank">${t.sheet.filter(x => isMain(x) && isBlank(x)).map(x => `<div>${chip(x.n)}<span>${x.ch}</span><b>${mmss(x.t)}</b><span class="muted">${plural(x.v, 'visit')}</span></div>`).join('')}</div>
-      ${rel(['#callCard', 'Go or stay?'], ['blank', 'The blanks'], t.bursts.length && ['burst', 'Guesses spent too early'])}`;
+      ${rel(['#callCard', 'The bonus decision'], ['blank', 'The blanks'], t.bursts.length && ['burst', 'Guesses spent too early'])}`;
   }
   $('#bonusCard').innerHTML = h;
   $('#bonusCard').onclick = e => { const s = e.target.dataset.say, v = e.target.dataset.shift; if (!s && !v) return;
@@ -1191,7 +1394,7 @@ function renderBonus() {
 /* ═════ 7. answer sheet (OMR) + question journey ═════ */
 const FILTERS = [
   ['all', 'All', () => true], ['right', 'Right', x => x.st === 'correct'], ['wrong', 'Wrong', x => x.st === 'wrong'], ['blank', 'Blank', x => x.st === 'unattempted' || x.st === 'not_visited'],
-  ['guess', 'Guessed', x => x.gx], ['mine', 'Marked guess', x => x.mine], ['chg', 'Changed answer', x => x.chg > 0], ['mark', 'Marked for review', x => x.mk], ['over', 'Overtime', x => !!x.otr],
+  ['guess', 'Guessed', x => x.gx], ['mine', 'Marked guess', x => x.mine], ['chg', 'Changed answer', x => x.chg > 0], ['mark', 'Marked for review', x => x.mk], ['over', 'Long fight', x => !!x.otr],
   ['easy', 'Easy missed', x => x.d === 'E' && x.n <= 130 && x.st !== 'correct'], ['class', 'Class-easy missed', x => x.coh >= 70 && x.n <= 130 && x.st !== 'correct'], ['calc', 'Calc-heavy', x => x.calc],
 ];
 function filterFn() {
@@ -1206,7 +1409,7 @@ function renderOMR() {
   const blocks = [['Physics', 1, 30], ['Chemistry', 31, 60], ['English', 61, 70], ['Logical Reasoning', 71, 90], ['Mathematics', 91, 130], ['Bonus', 131, 142]];
   $('#omr').innerHTML = `<div class="filters">${FILTERS.map(([k, l, f]) => `<button data-f="${k}" aria-pressed="${(S.filter || 'all') === k}">${l}<b>${t.sheet.filter(f).length}</b></button>`).join('')}${extra}</div>
     ${blocks.map(([nm, a, b]) => `<div class="blk"><h5><i style="background:${SEC[nm] || 'var(--c-2a4b97)'}"></i>${nm} · ${a > 130 ? 'B1–B12' : a + '–' + b}</h5><div class="bubbles">${t.sheet.filter(x => x.n >= a && x.n <= b).map(x =>
-      `<button class="bub ${x.st} ${x.mine ? 'g' : x.gx ? 'g2' : ''} ${x.chg ? 'chg' : ''} ${x.mk ? 'mk' : ''} ${fn(x) ? '' : 'dim'} ${S.sel === x.n ? 'sel' : ''}" data-q="${x.n}" data-tip="<b>${qn(x.n)}</b> · ${x.ch}<br>${x.st.replace('_', ' ')}${x.v ? ` · you ${mmss(x.t)} · class ${mmss(x.cls)}` : ''}${x.otr ? `<br><b>overtime:</b> ${(w => [w.byYou && `${w.you.toFixed(1)}× your ${short(x.sec)} average`, w.byCls && `${w.cls.toFixed(1)}× class`].filter(Boolean).join(', '))(otWhy(x))}` : ''}${x.mk ? '<br>marked for review' : ''}${x.mine ? '<br>your marked guess' : x.gx ? '<br>looks like a guess' : ''}">${x.n > 130 ? 'B' + (x.n - 130) : x.n}</button>`).join('')}</div></div>`).join('')}
+      `<button class="bub ${x.st} ${x.mine ? 'g' : x.gx ? 'g2' : ''} ${x.chg ? 'chg' : ''} ${x.mk ? 'mk' : ''} ${fn(x) ? '' : 'dim'} ${S.sel === x.n ? 'sel' : ''}" data-q="${x.n}" data-tip="<b>${qn(x.n)}</b> · ${x.ch}<br>${x.st.replace('_', ' ')}${x.v ? ` · you ${mmss(x.t)} · class ${mmss(x.cls)}` : ''}${x.otr ? `<br><b>too long:</b> ${(w => [w.byYou && `${w.you.toFixed(1)}× your ${short(x.sec)} average`, w.byCls && `${w.cls.toFixed(1)}× class`].filter(Boolean).join(', '))(otWhy(x))}` : ''}${x.mk ? '<br>marked for review' : ''}${x.mine ? '<br>your marked guess' : x.gx ? '<br>looks like a guess' : ''}">${x.n > 130 ? 'B' + (x.n - 130) : x.n}</button>`).join('')}</div></div>`).join('')}
     <div class="legend"><span><i style="background:var(--green);border-radius:50%"></i>right</span><span><i style="background:var(--red);border-radius:50%"></i>wrong</span><span><i style="border:2px solid var(--c-b9b2a2);border-radius:50%;width:8px;height:8px"></i>blank</span>
       <span><i style="box-shadow:0 0 0 2px var(--rush);border-radius:50%;background:var(--c-fff)"></i>guess, marked by you</span><span><i style="box-shadow:0 0 0 2px var(--c-eba9c6);border-radius:50%;background:var(--c-fff)"></i>looks like a guess</span><span><i style="background:var(--amber);border-radius:50%"></i>changed</span><span><i class="mki"></i>marked for review</span></div>`;
 }
@@ -1247,7 +1450,7 @@ function journeyHTML(x, inKey) {
       : x.fin && x.st === 'wrong' ? `<p class="lead" style="margin:0 0 10px">You marked <b>${x.fin}</b>. Answer: <b>${x.key}</b>.</p>` : ''}
     <div class="cmp" style="grid-template-columns:88px 1fr 40px">${[['You', x.t, x.otr ? 'var(--c-c0392b)' : 'var(--c-23262d)'], ownA && [`Your ${short(x.sec)} avg`, ownA, 'var(--c-7d8494)'], ['Class, this Q', x.cls, 'var(--c-9a968c)'], ['Allotted', x.ideal, 'var(--c-d3c6a6)'], ['300+ avg', x.s3, 'var(--c-2e7a4b)'], ['Topper', x.top, 'var(--c-2a4b97)']].filter(Boolean).map(([l, v, c]) =>
       `<span>${l}</span><span class="bar"><span style="width:${100 * v / mx}%;background:${c}"></span></span><span class="v">${mmss(v)}</span>`).join('')}</div>
-    ${x.v ? x.st !== 'correct' && x.st !== 'wrong' && glance(x) ? `<p class="small" style="margin:6px 0 0">Only a ${secs(x.t)} look. The class takes ${mmss(x.cls)} on this one.</p>` : `<p class="small" style="margin:6px 0 0">${x.otr ? `<b class="red">Why overtime:</b> ${otText(x)}` : x.mt === 'rushed' && x.hs ? `<b class="red">Why rushed:</b> only <b>${(x.t / x.cls).toFixed(1)}×</b> the class time (${mmss(x.cls)}) and <b>${(x.t / ownA).toFixed(1)}×</b> your ${short(x.sec)} average (${mmss(ownA)})` : `${(x.t / x.cls).toFixed(1)}× the class average for this question${T().overtime.sec_avg[x.sec] ? ` and ${(x.t / T().overtime.sec_avg[x.sec]).toFixed(1)}× your ${short(x.sec)} average (${mmss(T().overtime.sec_avg[x.sec])})` : ''}${T().overtime.sec_avg[x.sec] && x.t > 2 * T().overtime.sec_avg[x.sec] ? '. You were faster than the class, so it is a long question, not overtime' : '. Not overtime'}`}. <span class="muted">Allotted time is only a guide.</span></p>` : ''}
+    ${x.v ? x.st !== 'correct' && x.st !== 'wrong' && glance(x) ? `<p class="small" style="margin:6px 0 0">Only a ${secs(x.t)} look. The class takes ${mmss(x.cls)} on this one.</p>` : `<p class="small" style="margin:6px 0 0">${x.otr ? `<b class="red">Why it was too long:</b> ${otText(x)}` : x.mt === 'rushed' && x.hs ? `<b class="red">Why rushed:</b> only <b>${(x.t / x.cls).toFixed(1)}×</b> the class time (${mmss(x.cls)}) and <b>${(x.t / ownA).toFixed(1)}×</b> your ${short(x.sec)} average (${mmss(ownA)})` : `${(x.t / x.cls).toFixed(1)}× the class average for this question${T().overtime.sec_avg[x.sec] ? ` and ${(x.t / T().overtime.sec_avg[x.sec]).toFixed(1)}× your ${short(x.sec)} average (${mmss(T().overtime.sec_avg[x.sec])})` : ''}${T().overtime.sec_avg[x.sec] && x.t > 2 * T().overtime.sec_avg[x.sec] ? '. You were faster than the class, so the question itself is long' : '. Within your limit'}`}. <span class="muted">Allotted time is only a guide.</span></p>` : ''}
     ${x.cf ? (z => `<p class="small" style="margin:6px 0 0"><b class="red">Confusion:</b> ${[z.kind !== 'flip' && `${mmss(z.fight[0])} on the first real try, then ${mmss(z.fight[1])} more`, z.kind !== 'again' && `switched ${z.path.join(' → ')}`].filter(Boolean).join('; ')}.</p>`)(t.confusion.qs.find(q => q.q === x.n)) : ''}
     ${(tg => tg.length ? `<div class="tags"><span>Part of</span>${tg.map(k => `<button data-set="${k}" data-at="${x.n}">${getSet(k).title}</button>`).join('')}<button data-set="ch:${x.ch}" data-at="${x.n}">${x.ch}</button></div>` : '')(isMain(x) ? tagsOf(x).filter(k => k !== inKey) : [])}
     <h4 style="font-size:15px;margin-top:16px">Its journey · ${plural(x.v, 'visit')}</h4>
@@ -1280,43 +1483,24 @@ function renderTrend() {
       <text x="${x(i)}" y="${bot + 49}" text-anchor="middle" font-size="11" fill="var(--c-85888f)">${t.year} paper</text>`;
   });
   const first = D.tests[0].score.total, last = D.tests[D.tests.length - 1].score.total;
-  $('#trend').innerHTML = `<h4>Score vs your dream three</h4><p class="lead">${D.tests.length < 2 ? 'Your first point.' : `<b>${D.tests.map(t => t.score.total).join(' → ')}</b>: ${last > first ? `up ${last - first}` : last < first ? `down ${first - last}` : 'level'} over ${D.tests.length} mocks.`} Each mock is set against the cutoffs of its own paper’s year, so the coloured lines step. The dotted green line is your score with the fixable leaks plugged.</p>
+  $('#trend').innerHTML = `<h4>Your score vs your dream colleges</h4><p class="lead">${D.tests.length < 2 ? 'Your first point.' : `<b>${D.tests.map(t => t.score.total).join(' → ')}</b>: ${last > first ? `up ${last - first}` : last < first ? `down ${first - last}` : 'level'} over ${D.tests.length} mocks.`} Each mock is set against the cutoffs of its own paper’s year, so the coloured lines step. The dotted green line is your score with the fixable leaks plugged.</p>
     <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Score across mocks against target cutoffs">${g}</svg>`;
 }
 function renderNotes() {
   const t = T(), key = 'notes.' + t.attempt;
-  $('#notes').innerHTML = `<h4>My learnings from Mock ${t.mock}</h4><p class="small" style="margin:0 0 6px">Write up to 3. They stay on this device.</p><textarea id="noteTxt" placeholder="1. …">${store.get(key, '')}</textarea>`;
+  $('#notes').innerHTML = `<h4>My notes from Mock ${t.mock}</h4><p class="small" style="margin:0 0 6px">Write up to 3. They stay on this device.</p><textarea id="noteTxt" placeholder="1. …">${store.get(key, '')}</textarea>`;
   $('#noteTxt').oninput = e => store.set(key, e.target.value);
 }
-function addNote(txt) { const key = 'notes.' + T().attempt, cur = store.get(key, ''); if (cur.includes(txt)) { toast('Already in your learnings.'); return; } store.set(key, (cur ? cur.trimEnd() + '\n' : '') + '• ' + txt); renderNotes(); toast('Added to your learnings.'); }
-
-/* ═════ the world: scroll runs the test clock ═════ */
-const ticks = $('#ticks');
-ticks.innerHTML = Array.from({ length: 12 }, (_, i) => { const a = i * Math.PI / 6, r1 = i % 3 ? 44 : 40; return `<line x1="${300 + r1 * Math.sin(a)}" y1="${404 - r1 * Math.cos(a)}" x2="${300 + 50 * Math.sin(a)}" y2="${404 - 50 * Math.cos(a)}"/>`; }).join('');
-let raf = 0;
-function onScroll() {
-  raf = 0;
-  const max = document.documentElement.scrollHeight - innerHeight, p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0, min = p * 180;
-  $('#minHand').style.transform = `rotate(${min * 6}deg)`;
-  $('#hourHand').style.transform = `rotate(${(9 + min / 60) * 30}deg)`;
-  $('#clockTxt').textContent = clock(min * 60);
-  const sx = 160 + p * 1280, sy = 150 + 380 * Math.pow(p - .5, 2) * 4 - 60;
-  $('#sun').setAttribute('transform', `translate(${sx} ${sy})`);
-  const secs = [...document.querySelectorAll('.sec, .hero')]; let cur = secs[0];
-  secs.forEach(s => { if (s.getBoundingClientRect().top < innerHeight * .35) cur = s; });
-  if (p > .995) cur = secs[secs.length - 1];
-  if (S.navOn !== cur.id + S.mock) { S.navOn = cur.id + S.mock; document.querySelectorAll('.jump a').forEach(a => { const on = a.getAttribute('href') === '#' + cur.id; a.classList.toggle('on', on); if (on && a.parentElement.scrollWidth > a.parentElement.clientWidth) a.parentElement.scrollTo({ left: a.offsetLeft - 60, behavior: 'smooth' }); }); }
-}
-addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(onScroll); }, { passive: true });
+function addNote(txt) { const key = 'notes.' + T().attempt, cur = store.get(key, ''); if (cur.includes(txt)) { toast('Already in your notes.'); return; } store.set(key, (cur ? cur.trimEnd() + '\n' : '') + '• ' + txt); renderNotes(); toast('Saved to your notes.'); }
 
 /* ═════ 0. the one-minute check-in. The clicks show what happened, only the student knows why. Every answer goes back into applyGuesses(), so the whole page follows ═════ */
 const GUT = [[0, 99, 'Under 100'], [100, 149], [150, 199], [200, 249], [250, 299], [300, 349], [350, 450, '350+']], gutL = g => g[2] || `${g[0]}–${g[1]}`;
 const FEEL = { slip: ['Silly mistakes', 'I knew these', 'silly mistakes'], stuck: ['Stuck on long questions', 'I could not let go', 'long fights'], rush: ['Ran out of time', 'Some never got a fair try', 'running out of time'], nerv: ['Nervous at the start', 'Took time to settle', 'a shaky start'], tired: ['Tired by the end', 'My head gave up', 'a tired finish'], fine: ['Nothing much', 'It went fine', 'nothing big'] };
 const PLAN = { two: ['Two rounds', 'Easy ones first, then came back for the rest'], one: ['One go', 'Finished each question before the next'], best: ['Strong subjects first', 'Weak ones at the end'], none: ['No real plan', 'Went with the flow'] };
-const SLIP = { read: ['Misread it', 'misreading the question', 'Read the last line twice and ask “what do they want?” before you see the options.'], slip: ['Calculation slip', 'calculation slips', 'Redo your last step once before you click.'], hurry: ['Went too fast', 'going too fast', 'Reread once before you click, even on the easy ones. You have the time.'] };
+const SLIP = { read: ['Misread it', 'misreading the question', 'Read the last line twice and ask “what do they want?” before you see the options.'], slip: ['Calculation mistake', 'calculation mistakes', 'Redo your last step once before you click.'], hurry: ['Went too fast', 'going too fast', 'Reread once before you click, even on the easy ones. You have the time.'] };
 const DOUBT = { pick: ['Picked one and moved on', 'Took the chance'], mark: ['Marked it for later', 'Planned to come back'], leave: ['Left it blank', 'Didn’t want the −1'], fight: ['Kept solving till I was sure', 'However long it took'] };
 const REDO = { all: ['Yes, most of them', 'Found out why each one went wrong'], few: ['A few of them', 'Only some subjects'], no: ['Not really', 'Saw the score and moved on'] };
-const WHYS = { slip: ['Silly slip', 'silly'], read: ['Misread it', 'misread'], hurry: ['Rushed it', 'rushed'], dk: ['Didn’t know', 'concept'] }, STUDY = ['Physics', 'Chemistry', 'Mathematics'];
+const WHYS = { slip: ['Silly mistake', 'silly'], read: ['Misread it', 'misread'], hurry: ['Rushed it', 'rushed'], dk: ['Didn’t know', 'concept'] }, STUDY = ['Physics', 'Chemistry', 'Mathematics'];
 /* nobody remembers question numbers after three hours. So the check-in only asks what a student does remember: the plan, the last stretch, the feeling, the chapters */
 function ckLists(t) {
   const by = {}; t.sheet.filter(x => isMain(x) && STUDY.includes(x.sec)).forEach(x => { const c = by[x.ch] = by[x.ch] || { ch: x.ch, sec: x.sec, n: 0, r: 0, no: 0 }; c.n++; c.r += x.st === 'correct' && !x.gx; c.no += !isAns(x) || x.gx; });
@@ -1334,17 +1518,17 @@ const firstAt = x => { for (const h of x.h) for (const e of h[6]) if (e[3]) retu
 function planOf(t) {
   const p = ckOf(t).plan; if (!PLAN[p]) return null;
   const z = r2Of(t), ours = z.back >= 6 && z.lost <= z.back ? 'two' : z.left >= 8 && z.lost > z.back ? 'half' : 'one', won = `came back for ${z.back} and got ${z.right} right: <b>${sg(z.marks)}</b> in ${Math.max(1, Math.round(z.min))} min`, left = `You left <b>${z.left}</b> on the first look`, lost = `${z.lost} ended as guesses or blanks`;
-  const S = { go: '#roundCard', goL: 'Your two rounds' }, o = t.overtime.n, good = t.score.blank <= 5 && solvedAcc(t) >= .75;      // good = one go already works at this speed
+  const S = { go: '#roundCard', goL: 'Your second round' }, o = t.overtime.n, good = t.score.blank <= 5 && solvedAcc(t) >= .75;      // good = one go already works at this speed
   if (p === 'two') Object.assign(S, ours === 'two' ? { ok: 1, say: `${left}, ${won}.`, fix: z.marks <= 0 ? 'Keep the two rounds, but go back only to the ones you nearly had.' : z.lost >= 3 && t.call.verdict !== 'right_go' ? `Keep it, and start round 2 ten minutes earlier. ${z.lost} you left never got a real second try.` : 'Same plan again. It pays you.' }
     : ours === 'half' ? { half: 1, say: `${left}, but ${z.back ? `only ${z.back} got a real second try` : 'none got a real second try'}. ${lost}.`, fix: 'See all 130 by 2:15, so round 2 gets 25 minutes.' } : { say: `${z.left ? `You left only <b>${z.left}</b> on the first look` : 'You left nothing on the first look'}. That is closer to one go.`, fix: good ? 'One go works at your speed. Keep it.' : `${lookRule(t)} That is what makes a round 2.` });
-  else if (p === 'one') Object.assign(S, ours === 'one' ? { ok: 1, say: `You solved almost everything on the first look${o ? `, and ${plural(o, 'question')} went into overtime` : ''}.`, fix: good ? `It works at your speed. Keep it, and stop long ones at your limit: ${byPace(t, 'stop')}.` : `Try two rounds once. ${lookRule(t)}` }
+  else if (p === 'one') Object.assign(S, ours === 'one' ? { ok: 1, say: `You solved almost everything on the first look${o ? `, and ${plural(o, 'question')} ran past your limit` : ''}.`, fix: good ? `It works at your speed. Keep it, and stop long ones at your limit: ${byPace(t, 'stop')}.` : `Try two rounds once. ${lookRule(t)}` }
     : ours === 'half' ? { half: 1, say: `${left}. ${z.back ? `${z.back} got a second try, ` : ''}${lost}.`, fix: 'Plan a real second round. Keep 25 minutes for it.' } : { say: `It was really two rounds. ${left}, ${won}.`, fix: z.marks > 0 ? 'It worked, so do it on purpose next time.' : 'If you go back, go to the ones you nearly had.' });
   else if (p === 'best') {
     const O = t.order.split('>').map(x => x.trim()), V = t.speed.filter(x => x.minutes > 1).sort((a, b) => b.per_min - a.per_min).map(x => x.section), a = V.indexOf(O[0]) + 1, w = V[V.length - 1], b = O.indexOf(w) + 1, th = ['', 'best', '2nd best', '3rd best', '4th best', 'slowest'][a] || 'slowest';
     const early = a > 0 && a <= 2, late = b >= O.length - 1; S.go = '#routeCard'; S.goL = 'Your route'; S.ok = +(early && late); S.half = +(early !== late);
     S.say = `You opened with ${O[0]}, your ${th} for marks per minute.${w === O[0] ? '' : ` ${w}, your slowest, came ${b === O.length ? 'last' : b === O.length - 1 ? 'near the end' : `${['', 'first', '2nd', '3rd', '4th'][b]} of ${O.length}`}.`}${ours === 'two' && z.marks > 0 ? ` You also did a second round, worth ${sg(z.marks)}.` : ''}`;
     S.fix = early && late ? 'Keep this order.' + (ours === 'two' || good ? '' : ' Now add a second round for the long ones.') : `Open with ${V.slice(0, 2).join(' or ')}. ${w} goes last.`; }
-  else Object.assign(S, { na: 1, say: ours === 'two' ? `Still, you did two rounds. ${left}, ${won}.` : ours === 'half' ? `${left}, and ${lost}.` : `You solved almost everything on the first look${o ? `, and ${plural(o, 'question')} went into overtime` : ''}.`, fix: ours === 'two' ? (z.marks > 0 ? 'Make it your plan: quick ones first, then a second round.' : 'Make it a plan: quick ones first, then go back only to the ones you nearly had.') : ours === 'one' && good ? `It worked. Make it your plan: one go, long ones stopped at your limit (${byPace(t, 'stop')}).` : 'Pick this one before you start: quick ones first, all 130 seen by 2:15, then the rest.' });
+  else Object.assign(S, { na: 1, say: ours === 'two' ? `Still, you did two rounds. ${left}, ${won}.` : ours === 'half' ? `${left}, and ${lost}.` : `You solved almost everything on the first look${o ? `, and ${plural(o, 'question')} ran past your limit` : ''}.`, fix: ours === 'two' ? (z.marks > 0 ? 'Make it your plan: quick ones first, then a second round.' : 'Make it a plan: quick ones first, then go back only to the ones you nearly had.') : ours === 'one' && good ? `It worked. Make it your plan: one go, long ones stopped at your limit (${byPace(t, 'stop')}).` : 'Pick this one before you start: quick ones first, all 130 seen by 2:15, then the rest.' });
   return { p, ours, name: PLAN[p][0], ...S };
 }
 const s0 = v => Math.abs(v) < .05 ? '0' : s1(v);
@@ -1355,7 +1539,7 @@ function doubtOf(t) {
   if (d === 'pick') Object.assign(S, left >= 3 ? { half: 1, say: `Right call: with 2 options out, a pick is worth <b>+1</b> on average. But <b>${left}</b> you worked on still stayed blank.`, fix: 'Do it every time. 2 options out? Answer it.', go: 'leftb', goL: `The ${left} you left` } : { ok: 1, say: `Right call: with 2 options out, a pick is worth <b>+1</b> on average. ${left ? `Only ${left} you worked on stayed blank.` : 'Nothing you worked on stayed blank.'}`, fix: 'Keep it for 2 options out. With no idea at all, a pick is worth 0.' });
   else if (d === 'mark') Object.assign(S, { go: '#c-marked', goL: 'Your marked ones', fix: 'Tick your best pick while you mark it. If time runs out, it still counts.' }, !m.n ? { say: 'You marked none this time.' } : nv ? { ok: +(nv <= m.n / 4), half: +(nv > m.n / 4 && nv <= .6 * m.n), say: `You marked <b>${m.n}</b>, and ${nv === m.n ? 'reopened none of them' : `never reopened <b>${nv}</b>`}.` } : { ok: 1, say: `You marked <b>${m.n}</b> and went back to all of them. ${m.right} came right.` });
   else if (d === 'leave') Object.assign(S, { ok: +(left >= 3), say: left >= 3 ? `<b>${left}</b> you worked on stayed blank. Each one that was down to 2 options was worth about <b>+1</b>.` : `${left ? `Only ${left} you worked on` : 'Nothing you worked on'} stayed blank. You answered more than you remember.`, fix: '2 options out? Answer it. A blank is 0, a pick there is +1 on average.' }, left ? { go: 'leftb', goL: left === 1 ? 'The one you left' : `The ${left} you left` } : {});
-  else Object.assign(S, { go: '#c-over', goL: 'Your overtime', ok: +(o.freed_min >= 8), half: +(o.freed_min >= 4 && o.freed_min < 8) }, o.freed_min >= 4 ? { say: `${plural(o.n, 'long fight')} took <b>${o.freed_min} min</b> past the limit, at ${s0(o.pace_extra)} marks a minute. Your normal is ${s0(o.pace_normal)}.`, fix: pay && t.score.blank >= 15 ? `They pay, but ${t.score.blank} questions stayed blank. Quick ones first, long fights after.` : pay ? `It pays you, so keep it. Just stop at your limit: ${byPace(t, 'stop')}.` : `Down to 2 options at your limit (${byPace(t, 'stop')})? Pick the better one, mark it, move.` } : { say: `Only ${o.freed_min} min went past the limit. You moved on faster than you remember.`, fix: 'Keep that pace.' });
+  else Object.assign(S, { go: '#c-over', goL: 'Your long fights', ok: +(o.freed_min >= 8), half: +(o.freed_min >= 4 && o.freed_min < 8) }, o.freed_min >= 4 ? { say: `${plural(o.n, 'long fight')} took <b>${o.freed_min} min</b> past the limit, at ${s0(o.pace_extra)} marks a minute. Your normal is ${s0(o.pace_normal)}.`, fix: pay && t.score.blank >= 15 ? `They pay, but ${t.score.blank} questions stayed blank. Quick ones first, long fights after.` : pay ? `It pays you, so keep it. Just stop at your limit: ${byPace(t, 'stop')}.` : `Down to 2 options at your limit (${byPace(t, 'stop')})? Pick the better one, mark it, move.` } : { say: `Only ${o.freed_min} min went past the limit. You moved on faster than you remember.`, fix: 'Keep that pace.' });
   return { d, name: DOUBT[d][0], ...S };
 }
 /* chapters that cost marks last mock and were asked again: clean now, or the same story? Counts only, because one mock is too little for a trend */
@@ -1389,7 +1573,7 @@ const endVal = t => t.rush ? store.get('ans.' + t.attempt, null) : ckOf(t).end |
 function endOf(t) {
   if (!(ckOf(t).did || []).includes('end')) return null;
   const A = endAsk(t), v = endVal(t); if (!A.opts[v]) return null;
-  const C = t.call, a = C.at, b = t.bonus, V = callOf(t), want = ['missed', 'must_try'].includes(C.verdict), skip = C.verdict === 'skip', o = { v, kind: A.kind, name: A.opts[v][0].replace(/^(Yes|No), /, ''), go: '#callCard', goL: 'Bonus: go or stay?', fix: V.rule, rule: 1 };
+  const C = t.call, a = C.at, b = t.bonus, V = callOf(t), want = ['missed', 'must_try'].includes(C.verdict), skip = C.verdict === 'skip', o = { v, kind: A.kind, name: A.opts[v][0].replace(/^(Yes|No), /, ''), go: '#callCard', goL: 'The bonus decision', fix: V.rule, rule: 1 };
   const own = fix => { o.fix = fix; o.rule = 0; }, half = 'If you can rule out 2 options, guess. That is worth +1 on average.', Q = A.qs ? A.qs.map(n => t.sheet[n - 1]) : [], ok = Q.filter(x => x.st === 'correct').length, net = sum(Q, x => x.m), worth = want ? ` The bonus was worth about <b>${sg(C.go ? C.go.jump : a.jump)}</b> to you.` : skip ? ` At ${p100(C.today)}% the bonus is not for you yet, so you lost little.` : '';
   if (A.qs) {
     if (v === 'no') { o.ok = 0; o.head = `You solved those ${Q.length}`; o.say = `We took them for guesses. They count as solved now: ${ok} of ${Q.length} right.`; own(2 * ok < Q.length ? 'Mark each answer as you solve it. A rush at the end costs you.' : 'Mark each answer as you solve it, so nothing waits for the end.'); o.go = '#bonusCard'; o.goL = 'Those quick answers'; return o; }
@@ -1424,15 +1608,15 @@ function clicksOf(t) {
   const few = (a, w) => a.n < 6 ? (a.n ? `You only solved ${a.n} ${w}, too few to tell.` : `You solved nothing new ${w}.`) : null;
   const sl = t.sheet.filter(x => isMain(x) && x.st === 'wrong' && !x.gx && ['silly', 'misread', 'rushed'].includes(x.mt)).length, sk = SLIP[ckOf(t).slip];
   const R = {
-    slip: { v: sl / 7, say: sl ? `<b>${plural(sl, 'wrong answer')}</b> ${sl === 1 ? 'was a slip or a rushed click' : 'were slips or rushed clicks'}, not ${sl === 1 ? 'a gap' : 'gaps'}.${sk ? ` You said it is mostly ${sk[1]}.` : ''}` : 'We found no careless ones. Your wrong answers were hard or slow.', go: sl ? 'slips' : '#c-mist', goL: sl ? `The ${plural(sl, 'careless one')}` : 'Why marks fell', fix: sk ? sk[2] : SLIP.read[2] },
-    stuck: { v: o.freed_min / 14, say: `${plural(o.n, 'long fight')} took <b>${o.freed_min} min</b> past the limit.`, go: '#c-over', goL: 'Your overtime', fix: `At your limit (${byPace(t, 'stop')}), mark it and move on.` },
+    slip: { v: sl / 7, say: sl ? `<b>${plural(sl, 'wrong answer')}</b> ${sl === 1 ? 'was a silly mistake or a rushed click' : 'were silly mistakes or rushed clicks'}, not ${sl === 1 ? 'a gap' : 'gaps'}.${sk ? ` You said it is mostly ${sk[1]}.` : ''}` : 'We found no careless ones. Your wrong answers were hard or slow.', go: sl ? 'slips' : '#c-mist', goL: sl ? `The ${plural(sl, 'careless one')}` : 'Types of mistakes', fix: sk ? sk[2] : SLIP.read[2] },
+    stuck: { v: o.freed_min / 14, say: `${plural(o.n, 'long fight')} took <b>${o.freed_min} min</b> past the limit.`, go: '#c-over', goL: 'Your long fights', fix: `At your limit (${byPace(t, 'stop')}), mark it and move on.` },
     rush: { v: Math.max(bl / 10, un / 5, late / 7), say: un >= 3 ? `<b>${un} questions</b> were never opened.` : bl >= 5 ? `<b>${bl} blank</b> at the bell.` : late >= 3 ? `You opened everything, but <b>${late} quick ones</b> waited past 2:00.` : `You saw all 130${t.first_look_min ? ` by <b>${cmin(t.first_look_min)}</b>` : ''}, ${bl ? plural(bl, 'blank') : 'nothing blank'}.`, go: '#pickCard', goL: 'Easy ones first?', fix: 'Round 1 is quick ones only. Anything long waits.' },
     nerv: { v: -d1 / .12, say: few(s1_, 'in the first 30 minutes') || `<b>${pct(s1_.acc)}</b> right in the first 30 minutes, ${pct(s2.acc)} after that.`, go: '#phaseCard', goL: 'Your first 30 minutes', fix: `Open with 5 easy ones from ${t.speed.filter(s => s.minutes > 1).sort((a, b) => b.per_min - a.per_min)[0]?.section || 'your best subject'}. No clock till they are done.` },
     tired: { v: -d2 / .12, say: few(e2, 'after 2:00') || `<b>${pct(e2.acc)}</b> right after 2:00, ${pct(e1.acc)} before.`, go: '#phaseCard', goL: 'Hour by hour', fix: 'Give full 3-hour mocks at your exam slot. At 2:00, close your eyes for 20 seconds.' },
   };
   const top = Object.entries(R).sort((a, b) => b[1].v - a[1].v)[0], ours = top[1].v >= 1 ? top[0] : 'fine';
   const lead = story(t)[0];      // nothing in the clicks: point to the biggest leak on the page instead
-  R.fine = { v: ours === 'fine' ? 1 : 0, say: lead ? `Your biggest leak: <b>${lead.title.replace(/\.$/, '')}</b>.` : 'No single thing stands out.', go: '#must', goL: 'Check these first', fix: lead ? lead.fix : 'Keep the same routine.' };
+  R.fine = { v: ours === 'fine' ? 1 : 0, say: lead ? `Your biggest leak: <b>${lead.title.replace(/\.$/, '')}</b>.` : 'No single thing stands out.', go: '#must', goL: 'What went wrong', fix: lead ? lead.fix : 'Keep the same routine.' };
   return { R, ours };
 }
 function feelOf(t) {
@@ -1455,9 +1639,9 @@ const snapOf = t => ({ acc: solvedAcc(t), fix: t.potential.total - t.score.total
 /* the strip above the score: invite before, edit and reset after */
 function renderStrip() {
   const t = T(), c = ckOf(t), a = agreeOf(t), n = hasInput(t);
-  $('#checkin').className = 'ckstrip paper' + (c.done ? ' on' : '');
+  $('#checkin').className = 'ckstrip' + (c.done ? ' on' : '');
   $('#checkin').innerHTML = c.done ? `<span class="hand">Checked by you</span><p>${agreeSay(a) || 'Your answers are part of this page now.'}${a.n ? ' <a href="#told">See both</a>' : ''}</p><button data-ck="open">Edit answers</button><button data-ck="reset" class="q0">Reset</button>`
-    : `<span class="hand">Only you know why.</span><p>${n ? 'You corrected a few things here.' : 'A few quick taps and this analysis fits you better.'}</p><button data-ck="open" class="go">1-minute check-in</button>${hasInput(t) ? '<button data-ck="reset" class="q0">Reset</button>' : ''}`;
+    : `<span class="hand">Rested now?</span><p>${n ? 'You corrected a few things here.' : 'Tell us how it felt, and this analysis fits you better. Optional.'}</p><button data-ck="open">1-minute check-in</button>${hasInput(t) ? '<button data-ck="reset" class="q0">Reset</button>' : ''}`;
 }
 const lowI = s => s.replace(/\bI was\b/, 'you were').replace(/^./, c => c.toLowerCase());
 /* what they said next to what the clicks say */
@@ -1465,7 +1649,7 @@ function renderFelt() {
   const t = T(), g = gutOf(t), P = planOf(t), e = endOf(t), f = feelOf(t), p = pendingOf(t), dq = doubtOf(t), rd = redoOf(t), box = $('#told'), C = [], pill = o => o.na ? '' : ` <span class="pill ${o.ok ? 'good' : 'meh'}">${o.ok ? 'clicks agree' : o.half ? 'clicks partly agree' : 'clicks differ'}</span>`;
   const link = (h, l) => h ? (h[0] === '#' ? `<a href="${h}">${l}</a>` : t.sheet.some(getSet(h).fn) ? `<button data-set="${h}">${l}</button>` : '') : '', row = (l, tag, h, say, fix, a, o) => C.push([o && (o.ok || o.na) ? 1 : 0, `<div><div><small>${l}</small>${tag}<h4>${h}</h4></div><p>${say} <span class="do"><b>Next mock:</b> ${fix}</span></p><nav>${a}</nav></div>`]);
   if (g) row('Your gut score', '', `You thought ${g.label.replace('Under', 'under')}. You got ${t.score.total}.`, g.kind === 'over' ? `At least <b>${g.off} lower</b> than it felt.${g.sure ? ` <b>${plural(g.sure, 'wrong answer')}</b> never gave you a doubt.` : ''}` : g.kind === 'under' ? 'You did <b>better than it felt</b>. A bad feeling in the hall is not a reason to start guessing.' : 'You read your own paper well.',
-    g.kind === 'over' ? 'Mark even a small doubt, so your last 15 minutes go to the right ones.' : g.kind === 'under' ? 'Stay calm when it feels bad, and keep solving.' : ['skip', 'slow', 'redo'].includes(t.call.verdict) ? 'Use that feeling: when a question feels shaky, leave it and move on.' : 'Trust that feeling when you decide on the bonus.', g.kind === 'over' && g.sure ? link('sure', `The ${g.sure} you were sure of`) : link('#callCard', 'Bonus: go or stay?'));
+    g.kind === 'over' ? 'Mark even a small doubt, so your last 15 minutes go to the right ones.' : g.kind === 'under' ? 'Stay calm when it feels bad, and keep solving.' : ['skip', 'slow', 'redo'].includes(t.call.verdict) ? 'Use that feeling: when a question feels shaky, leave it and move on.' : 'Trust that feeling when you decide on the bonus.', g.kind === 'over' && g.sure ? link('sure', `The ${g.sure} you were sure of`) : link('#callCard', 'The bonus decision'));
   if (P) row('Your plan', pill(P), `You said: ${P.name.toLowerCase()}`, P.say, P.fix, link(P.go, P.goL), P);
   if (dq) row('Two options left', pill(dq), `You said: ${lowI(dq.name)}`, dq.say, dq.fix, link(dq.go, dq.goL), dq);
   if (e) row(e.kind === 'early' ? 'Halfway through' : 'The last stretch', e.v === 'no' ? ' <span class="pill meh">corrected</span>' : pill(e), e.head, e.say, e.fix, link(e.go, e.goL), e.v === 'no' ? 0 : e);
@@ -1475,7 +1659,7 @@ function renderFelt() {
     p.poor ? `Skip ${p.ch.length === 1 ? 'it' : 'these'} on sight until you study ${p.ch.length === 1 ? 'the chapter' : 'them'}. That gives back about ${Math.max(1, Math.round(p.back))} min.` : 'You still made marks here. Try the easy ones, leave the rest.', link('nys', `The ${plural(p.n, 'question')}`));
   // what differs is worth reading first. The rest folds away, so the must-see insights stay close
   const O = C.length > 4 ? [...C.filter(c => !c[0]), ...C.filter(c => c[0])] : C, top = O.slice(0, 3), more = O.slice(3), wrap = L => `<div class="feltg">${L.map(c => c[1]).join('')}</div>`, was = box.querySelector('details');
-  box.hidden = !C.length; box.innerHTML = C.length ? `<h3>What you told us, next to your clicks</h3>${more.length > 1 ? `${wrap(top)}<details class="more"${was && was.open ? ' open' : ''}><summary>${more.length} more of your answers</summary>${wrap(more)}</details>` : wrap(O)}` : '';
+  box.hidden = !C.length; box.innerHTML = C.length ? `<h3>Your answers, next to your clicks</h3>${more.length > 1 ? `${wrap(top)}<details class="more"${was && was.open ? ' open' : ''}><summary>${more.length} more of your answers</summary>${wrap(more)}</details>` : wrap(O)}` : '';
 }
 
 /* ── the check-in itself ── */
@@ -1484,13 +1668,13 @@ function ckOpen() {
   const t = T(), c = ckOf(t), L = ckLists(t);
   closeDrawer(); back = document.activeElement;
   S.ck = { i: 0, L, A: endAsk(t), steps: ['gut', 'plan', 'doubt', 'end', 'feel', (againOf(t) || {}).n >= 3 && 'redo', L.C.length && 'ch'].filter(Boolean), gut: c.gut ?? null, plan: c.plan || null, end: endVal(t), doubt: c.doubt || null, redo: c.redo || rtRedo(D.tests[t.mock - 2]), feel: c.feel || null, slip: c.slip || null, ch: new Set((c.ch || (D.tests[t.mock - 2] && ckOf(D.tests[t.mock - 2]).ch) || []).filter(h => L.all.some(z => z.ch === h))),
-    did: new Set((c.did || []).filter(k => TAPS.includes(k) || k === 'ch')), edit: !!c.done, fresh: !c.done && !c.skip && t.mock === D.tests.length };
-  $('.wrap').inert = true; document.documentElement.classList.add('ckon'); $('#ck').classList.add('on'); $('#ck').setAttribute('aria-hidden', 'false'); renderCk();
+    did: new Set((c.did || []).filter(k => TAPS.includes(k) || k === 'ch')), edit: !!c.done };
+  $('.wrap').inert = $('.bar').inert = true; document.documentElement.classList.add('ckon'); $('#ck').classList.add('on'); $('#ck').setAttribute('aria-hidden', 'false'); renderCk();
 }
-function ckClose() { S.ck = null; $('#ck').classList.remove('on'); $('#ck').setAttribute('aria-hidden', 'true'); $('.wrap').inert = false; document.documentElement.classList.remove('ckon'); if (back && back !== document.body && back.isConnected) back.focus({ preventScroll: true }); else { const b = $('#checkin button'); if (b) b.focus({ preventScroll: true }); } back = null; }
+function ckClose() { S.ck = null; $('#ck').classList.remove('on'); $('#ck').setAttribute('aria-hidden', 'true'); $('.wrap').inert = $('.bar').inert = false; document.documentElement.classList.remove('ckon'); if (back && back !== document.body && back.isConnected) back.focus({ preventScroll: true }); else { const b = $('#checkin button'); if (b) b.focus({ preventScroll: true }); } back = null; }
 function ckBody(k) {
   const c = S.ck, L = c.L, list = (O, k) => Object.entries(O).map(([v, [a, b]], i) => `<button class="ckopt" data-pick="${k}" data-v="${v}" aria-pressed="${c[k] === v}"><i>${'ABCDEF'[i]}</i><span><b>${a}</b><small>${b}</small></span></button>${k === 'feel' && v === 'slip' && c.feel === 'slip' ? `<div class="ckfu"><p>Mostly what?</p><div class="ckseg">${Object.entries(SLIP).map(([w, [l]]) => `<button data-pick="slip" data-v="${w}" aria-pressed="${c.slip === w}">${l}</button>`).join('')}</div></div>` : ''}`).join('');
-  if (k === 'gut') return [c.fresh ? 'Before you see it: what do you think you scored?' : 'When you finished, what did you think you had scored?', '', `<div class="ckgut">${GUT.map((g, i) => `<button data-pick="gut" data-v="${i}" aria-pressed="${c.gut === i}">${gutL(g)}</button>`).join('')}</div>`];
+  if (k === 'gut') return ['When you finished, what did you think you had scored?', '', `<div class="ckgut">${GUT.map((g, i) => `<button data-pick="gut" data-v="${i}" aria-pressed="${c.gut === i}">${gutL(g)}</button>`).join('')}</div>`];
   if (k === 'plan') return ['What was your strategy in this paper?', 'Pick the closest one.', `<div class="ckopts">${list(PLAN, 'plan')}</div>`];
   if (k === 'end') return [c.A.h, c.A.sub, `<div class="ckopts">${list(c.A.opts, 'end')}</div>`];
   if (k === 'feel') return ['What hurt you the most in there?', 'Go with your first feeling. We check it against your clicks.', `<div class="ckopts">${list(FEEL, 'feel')}</div>`];
@@ -1504,9 +1688,8 @@ function renderCk(keep) {
   if (c.res) { el.innerHTML = ckResult(); $('#ck h2').focus({ preventScroll: true }); return; }
   const [h, sub, body] = ckBody(k), tap = TAPS.includes(k), act = document.activeElement, sel = keep && act && el.contains(act) ? [...act.attributes].filter(a => a.name.startsWith('data-')).map(a => `[${a.name}="${a.value}"]`).join('') : '';
   const yes = c.ch.size ? `${c.ch.size === 1 ? 'This one is' : `These ${c.ch.size} are`} pending` : 'I’ve studied them all';
-  el.innerHTML = `<div class="ckp paper"><span class="tape" style="left:42%"></span>${c.i ? '' : `<p class="proto">Prototype project made by Srijan Bhushan${c.fresh ? '<span>This screen appears just after your test for quick short feedback (For first time visit)</span>' : ''}</p>`}
-    <div class="ckt"><span class="ckd" aria-label="Question ${c.i + 1} of ${N}">${c.steps.map((s, i) => `<i class="${i < c.i ? 'f' : i === c.i ? 'c' : ''}"></i>`).join('')}</span><button class="linkbtn" data-ck="quit">${c.edit ? 'Cancel' : c.did.size ? 'Skip the rest' : c.fresh ? 'Skip to my score' : 'Close'}</button></div>
-    <div class="ckb">${!c.i && !c.edit ? `<p class="ckhi"><b>${c.fresh ? 'Three hours done. Breathe.' : `Mock ${t.mock}, one quick look back.`}</b>${N} quick taps, about a minute. Your clicks show what happened. Only you know why.</p>${c.edit ? '' : '<button class="ckvid" data-ck="video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><span>First time here? <u>Watch how to use this analysis</u>&nbsp;<span style="white-space:nowrap">(2 min)</span></span></button>'}` : ''}
+  el.innerHTML = `<div class="ckp paper"><div class="ckt"><span class="ckd" aria-label="Question ${c.i + 1} of ${N}">${c.steps.map((s, i) => `<i class="${i < c.i ? 'f' : i === c.i ? 'c' : ''}"></i>`).join('')}</span><button class="linkbtn" data-ck="quit">${c.edit ? 'Cancel' : c.did.size ? 'Skip the rest' : 'Close'}</button></div>
+    <div class="ckb">${!c.i && !c.edit ? `<p class="ckhi"><b>Mock ${t.mock}, one quick look back.</b>${N} quick taps, about a minute. Your clicks show what happened. Only you know why.</p>` : ''}
     <h2 tabindex="-1" id="ckT">${h}</h2>${sub ? `<p class="cks">${sub}</p>` : ''}${body}</div>
     <div class="ckf">${c.i ? '<button class="linkbtn" data-ck="back">Back</button>' : '<span class="small">Stays on this device</span>'}<span></span>${tap && c[k] == null ? `<button class="linkbtn" data-ck="skip">${k === 'gut' ? 'No idea' : k === 'feel' ? 'Not sure' : 'Don’t remember'}</button>` : `${tap ? '' : '<button class="linkbtn" data-ck="skip">Not sure</button>'}<button class="ckgo" data-ck="next">${tap ? 'Next' : yes}</button>`}</div></div>`;
   const f = sel && $('#ck ' + sel); if (keep) { $('#ck .ckb').scrollTop = scr; if (f) f.focus({ preventScroll: true }); } else $('#ck h2').focus({ preventScroll: true });
@@ -1546,7 +1729,7 @@ function ckResult() {
   const nx = f && f.f !== 'fine' ? f.tip.fix : P && !P.ok ? P.fix : e ? e.fix : P ? P.fix : f ? f.tip.fix : '';      // one thing to carry into the next mock
   const tile = (l, x, y) => x === y ? '' : `<div><small>${l}</small><b><s>${x}</s> ${y}</b></div>`, st = s => s.study.worst.slice(0, 1).map(w => w[0])[0] || s.study.s;
   const tiles = tile('Marks you can win back', '+' + was.fix, '+' + now.fix) + tile('Accuracy when you solve', pct(was.acc), pct(now.acc)) + tile('Study first', st(was), st(now));
-  return `<div class="ckp paper res"><span class="tape" style="left:42%"></span><div class="ckb">
+  return `<div class="ckp paper res"><div class="ckb">
     ${g ? `<div class="ckrev"><p>You thought</p><b>${g.label}</b><p>You got</p><b class="sc">${t.score.total}</b></div><p class="cks" style="text-align:center">${g.kind === 'over' ? 'Lower than it felt. That gap is what this page is for.' : g.kind === 'under' ? 'Better than it felt. Take that in for a second.' : 'You read your own paper well.'}</p>` : ''}
     <h2 tabindex="-1" id="ckT">${agreeSay(a) || 'Saved. This analysis is yours now.'}</h2>
     <ul class="ckch">${show.map(l => l[1]).join('')}</ul>${L.length > show.length ? `<p class="small ckmo">${L.length - show.length} more on your page, next to your clicks.</p>` : ''}${nx ? `<p class="cknx"><small>One thing for your next mock</small>${nx}</p>` : ''}
@@ -1571,7 +1754,6 @@ $('#ck').addEventListener('click', e => {
     case 'next': ckGo(); return;
     case 'skip': ckGo(true); return;
     case 'back': clearTimeout(c.tm); if (c.res) { c.res = null; c.edit = true; } else c.i--; renderCk(); return;
-    case 'video': openVid(); return;
     case 'quit': ckQuit(); return;
     case 'done': ckClose(); scrollTo({ top: 0, behavior: 'instant' });
   }
@@ -1615,7 +1797,7 @@ function zoneDo(t, S) {
 }
 function qualDo(t) {
   const q = t.quality, n = k => q[k] ? q[k].n : 0, m = k => q[k] ? Math.round(q[k].minutes) : 0, ok = t.sheet.filter(x => isMain(x) && x.ql === 'overtime' && x.st === 'correct').length;
-  const L = [[4 * n('wasted'), `${plural(n('wasted'), 'answer')} went in too fast and came out wrong. Slow down only there: read once more, then click.`], [m('overtime') > 25 ? m('overtime') : 0, `${plural(n('overtime'), 'overtime question')} took ${m('overtime')} min: ${ok} right, ${n('overtime') - ok} wrong. ${ok ? `Practise the ${ok === 1 ? 'right one' : `${ok} right ones`} for speed, you already know ${ok === 1 ? 'it' : 'them'}.` : 'Stop at your limit next time.'}`], [m('dead') * 2, `${m('dead')} min went on questions you left blank. ${lookRule(t)}`]].filter(a => a[0] > 0).sort((a, b) => b[0] - a[0]);
+  const L = [[4 * n('wasted'), `${plural(n('wasted'), 'answer')} went in too fast and came out wrong. Slow down only there: read once more, then click.`], [m('overtime') > 25 ? m('overtime') : 0, `${plural(n('overtime'), 'long fight')} took ${m('overtime')} min: ${ok} right, ${n('overtime') - ok} wrong. ${ok ? `Practise the ${ok === 1 ? 'right one' : `${ok} right ones`} for speed, you already know ${ok === 1 ? 'it' : 'them'}.` : 'Stop at your limit next time.'}`], [m('dead') * 2, `${m('dead')} min went on questions you left blank. ${lookRule(t)}`]].filter(a => a[0] > 0).sort((a, b) => b[0] - a[0]);
   return L.length ? L[0][1] : n('plain_wrong') ? `Your pace is clean. The ${plural(n('plain_wrong'), 'wrong answer')} came at a normal speed, so that is study, not speed.` : '';
 }
 /* a kind of question that stays weak mock after mock is a pattern, one bad paper is not */
@@ -1638,7 +1820,7 @@ function renderAgain() {
     ${rd ? `<p class="small own g">${rd.r === 'no' ? 'You didn’t solve them again after that mock.' : `You solved ${rd.r === 'all' ? 'most' : 'a few'} of them again after that mock.`} ${c > k ? 'More came clean than came back.' : rd.r === 'all' ? 'They have not stuck yet, so give them one more try after two days.' : 'Do all of them this time, and see how this bar moves.'}</p>` : ''}
     ${top.length ? `<div class="agl"><div class="h"><span>Lost marks</span><span>Mock ${A.p.mock}</span><span>now</span></div>${top.map(x => `<button data-set="ch:${x.ch}"><span>${x.ch}<small>${short(x.sec)}</small></span><b>−${x.was.lost}</b><b class="${x.lost < x.was.lost ? '' : 'red'}">−${x.lost}</b></button>`).join('')}</div>` : ''}
     ${doit(k ? 'Solve each wrong one again with the solution closed. Do it today, then once more after two days.' : 'Do the same with this mock’s wrong ones.')}
-    ${rel(k && ['again', `The ${plural(t.sheet.filter(getSet('again').fn).length, 'question')}`], ['#heat', 'Weak and practice spots'])}`;
+    ${rel(k && ['again', `The ${plural(t.sheet.filter(getSet('again').fn).length, 'question')}`], ['#heat', 'What to learn'])}`;
 }
 /* ═════ the retest: this mock's own wrong, guessed and blank questions, as a short test. The mock's score never changes ═════ */
 /* saved as rt.<attempt>: { live: a paused test, runs: finished ones }. A test = { at, name, qs, limit (seconds, 0 = no timer), used, i, mk: [marked], a: { question: { o: option, s: seconds, g: guessed } } } */
@@ -1663,8 +1845,8 @@ function rtSay(t, E) {      // the two or three things this retest proves
   const L = [], was = z => z.x.gx ? 'guess' : !isAns(z.x) ? 'blank' : RTHAD.includes(z.x.mt) ? 'had' : 'gap', G = k => E.R.filter(z => was(z) === k && z.k !== 'blank'), ok = a => a.filter(z => z.k === 'fixed').length;
   const qs = a => a.slice(0, 5).map(z => qn(z.n)).join(', ') + (a.length > 5 ? ` and ${a.length - 5} more` : ''), topCh = a => { const c = {}; a.forEach(z => c[z.x.ch] = (c[z.x.ch] || 0) + 1); return list2(Object.entries(c).sort((x, y) => y[1] - x[1]).slice(0, 2).map(e => e[0])); }, bad = a => a.filter(z => z.k !== 'fixed');
   const same = E.R.filter(z => z.k === 'wrong' && z.o === z.x.fin), had = G('had'), gap = G('gap'), gs = G('guess'), bl = G('blank'), slow = E.R.filter(z => z.k === 'fixed' && z.x.lim && z.s > z.x.lim);
-  if (same.length) L.push([90 + same.length, 0, `<b>Same wrong option again</b> in ${qs(same)}. That is a wrong idea, not a slip. Read the solution before you try ${same.length === 1 ? 'it' : 'them'} once more.`]);
-  if (had.length) L.push([had.length * 2, ok(had) * 5 >= had.length * 3, ok(had) * 5 >= had.length * 3 ? `<b>${ok(had)} of ${had.length} careless ones</b> came right. You knew ${ok(had) === 1 ? 'it' : 'them'}. Reading and speed cost you those marks, not the chapter.` : `Only <b>${ok(had)} of ${had.length} careless ones</b> came right. Some of these are gaps, not slips. Study ${topCh(bad(had))}.`]);
+  if (same.length) L.push([90 + same.length, 0, `<b>Same wrong option again</b> in ${qs(same)}. That is a wrong idea, not a silly mistake. Read the solution before you try ${same.length === 1 ? 'it' : 'them'} once more.`]);
+  if (had.length) L.push([had.length * 2, ok(had) * 5 >= had.length * 3, ok(had) * 5 >= had.length * 3 ? `<b>${ok(had)} of ${had.length} careless ones</b> came right. You knew ${ok(had) === 1 ? 'it' : 'them'}. Reading and speed cost you those marks, not the chapter.` : `Only <b>${ok(had)} of ${had.length} careless ones</b> came right. Some of these are gaps, not silly mistakes. Study ${topCh(bad(had))}.`]);
   if (gap.length) L.push([gap.length, ok(gap) * 5 >= gap.length * 3, ok(gap) * 5 >= gap.length * 3 ? `<b>${ok(gap)} of ${gap.length} concept gaps</b> came right today.${bad(gap).length ? ` Still open: ${topCh(bad(gap))}.` : ''} Check them once more after two days.` : `<b>${bad(gap).length} of ${gap.length} concept gaps</b> are still open. Start with ${topCh(bad(gap))}.`]);
   if (gs.length) L.push([gs.length, ok(gs) * 2 >= gs.length, ok(gs) ? `You guessed ${gs.length} of these in the mock. <b>${ok(gs)}</b> you can really solve.` : `You guessed ${gs.length === 1 ? qs(gs) : `${gs.length} of these`} in the mock, and still can’t solve ${gs.length === 1 ? 'it' : 'them'}. Study ${topCh(gs)}.`]);
   if (bl.length) L.push([bl.length * 1.5, ok(bl) * 2 >= bl.length, ok(bl) * 2 >= bl.length ? `<b>${ok(bl)} of ${bl.length}</b> you had left blank came right. You needed time there, not study.` : `Only <b>${ok(bl)} of ${bl.length}</b> you had left blank came right. Time was not the problem. Study ${topCh(bad(bl))}.`]);
@@ -1703,10 +1885,10 @@ function rtStart(qs, name, timer = 1) {
 }
 function rtBegin(run) { rtPut(T(), { live: run }); rtShow({ run }); }
 function rtShow(s) {
-  closeDrawer(); S.rtBack = S.rtBack || document.activeElement; S.rt = { ...s, t0: Date.now() }; $('.wrap').inert = true; document.documentElement.classList.add('ckon'); const e = $('#rt'); e.classList.add('on'); e.setAttribute('aria-hidden', 'false'); clearInterval(S.rtI); if (!s.res && !s.ask) S.rtI = setInterval(rtTick, 500); renderRt();
+  closeDrawer(); S.rtBack = S.rtBack || document.activeElement; S.rt = { ...s, t0: Date.now() }; $('.wrap').inert = $('.bar').inert = true; document.documentElement.classList.add('ckon'); const e = $('#rt'); e.classList.add('on'); e.setAttribute('aria-hidden', 'false'); clearInterval(S.rtI); if (!s.res && !s.ask) S.rtI = setInterval(rtTick, 500); renderRt();
 }
 function rtHide() {
-  clearInterval(S.rtI); S.rt = null; $('#rt').classList.remove('on'); $('#rt').setAttribute('aria-hidden', 'true'); $('.wrap').inert = false; document.documentElement.classList.remove('ckon'); renderRetest(); renderTodo(); tidy();
+  clearInterval(S.rtI); S.rt = null; $('#rt').classList.remove('on'); $('#rt').setAttribute('aria-hidden', 'true'); $('.wrap').inert = $('.bar').inert = false; document.documentElement.classList.remove('ckon'); renderRetest(); renderNext(); tidy();
   const b = S.rtBack && S.rtBack.isConnected && S.rtBack !== document.body ? S.rtBack : $('#rtCard .ckgo'); S.rtBack = null; if (b) b.focus({ preventScroll: true });
 }
 const rtTicking = () => S.rt && !S.rt.res && !S.rt.ask, rtNow = () => (Date.now() - S.rt.t0) / 1000;
@@ -1721,7 +1903,7 @@ function rtTick() {
 function rtFinish() { rtFlush(); const t = T(), r = S.rt.run, o = rtOf(t); rtPut(t, { live: null, runs: [...(o.runs || []), r].slice(-10) }); clearInterval(S.rtI); S.rt = { run: r, res: 1 }; renderRt(); }
 function rtGo(i) { const r = S.rt.run; rtFlush(); S.rt.end = false; r.i = Math.max(0, Math.min(r.qs.length - 1, i)); rtPut(T(), { live: r }); renderRt(); }
 function renderRt(keep) {
-  const t = T(), s = S.rt, r = s.run, el = $('#rt'), N = r.qs.length, act = document.activeElement, sel = keep && act && el.contains(act) ? [...act.attributes].filter(a => a.name.startsWith('data-')).map(a => `[${a.name}="${a.value}"]`).join('') : '', shell = (a, b, c, k = '') => `<div class="ckp paper rtp ${k}"><span class="tape" style="left:42%"></span>${a}${b}${c}</div>`;
+  const t = T(), s = S.rt, r = s.run, el = $('#rt'), N = r.qs.length, act = document.activeElement, sel = keep && act && el.contains(act) ? [...act.attributes].filter(a => a.name.startsWith('data-')).map(a => `[${a.name}="${a.value}"]`).join('') : '', shell = (a, b, c, k = '') => `<div class="ckp paper rtp ${k}">${a}${b}${c}</div>`;
   if (s.ask) el.innerHTML = shell('', `<div class="ckb"><h2 tabindex="-1" id="rtH">You have a retest paused</h2><p class="cks">${r.name}: ${Object.values(r.a).filter(rtDone).length} of ${N} answered. Starting a new one removes it.</p></div>`, '<div class="ckf"><button class="linkbtn" data-rt="hide">Not now</button><span></span><button class="linkbtn" data-rt="fresh">Start the new one</button><button class="ckgo" data-rt="resume">Continue the paused one</button></div>');
   else if (s.res) {
     const E = rtRes(t, r), say = rtSays(rtSay(t, E)), row = z => `<tr><td><span class="q ${z.k === 'fixed' ? 'c' : z.k === 'wrong' ? 'w' : ''}">${qn(z.n)}</span></td><td class="l">${z.x.ch}<small>${short(z.x.sec)}</small></td><td>${z.x.fin || '–'}</td><td class="${z.k === 'fixed' ? 'green' : z.k === 'wrong' ? 'red' : ''}">${z.o || '–'}${z.g ? '<small> guess</small>' : ''}</td><td><b>${z.x.key}</b></td><td>${mmss(z.s)}<small> / ${mmss(z.x.cls)}</small></td></tr>`;
@@ -1776,8 +1958,8 @@ const rtLine = (t, n) => { const r = (rtOf(t).runs || []).filter(q => q.qs.inclu
 const rtRedo = p => { if (!p) return null; const seen = new Set((rtOf(p).runs || []).flatMap(r => r.qs.filter(n => rtDone(r.a[n])))), W = p.sheet.filter(x => isMain(x) && x.st === 'wrong'), k = W.filter(x => seen.has(x.n)).length; return !k ? null : 2 * k > W.length ? 'all' : 'few'; };
 /* ═════ wire up ═════ */
 function render() {
-  closeDrawer(); renderTabs(); renderNav(); renderStrip(); renderSheet(); renderGoals(); renderFelt(); renderBoard(); renderPhases(); renderPick(); renderRounds(); renderRoute(); renderTimeline(); renderCall(); renderBonus(); renderSim(); renderLoop();
-  renderTime(); renderMistakes(); renderCompare(); renderZones(); renderTakes(); renderOMR(); renderJourney(); renderTrend(); renderAgain(); renderHabits(); renderRetest(); renderTodo(); renderNotes(); tidy(); onScroll();
+  closeDrawer(); renderTabs(); renderTop(); renderHabit(); renderNext(); renderStrip(); renderSheet(); renderGoals(); renderFelt(); renderNav(); renderBoard(); renderPhases(); renderPick(); renderRounds(); renderRoute(); renderTimeline(); renderCall(); renderBonus(); renderSim(); renderLoop();
+  renderTime(); renderMistakes(); renderCompare(); renderZones(); renderTakes(); renderOMR(); renderJourney(); renderTrend(); renderAgain(); renderHabits(); renderRetest(); renderNotes(); tidy(); showDeep(S.deep);
 }
 /* a button that would open an empty list goes away (links) or goes quiet (rows) */
 function tidy() {
@@ -1789,6 +1971,11 @@ const phone = () => innerWidth <= 1000;
 document.addEventListener('click', e => {
   const on = s => e.target.closest(s); let el;
   if (el = on('[data-mock]')) { S.mock = +el.dataset.mock; S.sel = null; S.filter = null; S.sim = null; render(); return; }
+  if (el = on('[data-deep]')) { const id = el.dataset.deep; showDeep(id === S.deep ? '' : id, true); return; }
+  if (el = on('[data-did]')) { const t = T(), k = el.dataset.did, d = didOf(t); store.set('did.' + t.attempt, d.includes(k) ? d.filter(x => x !== k) : [...d, k]); renderNext(); tidy(); $(`[data-did="${k}"]`).focus({ preventScroll: true }); return; }
+  if (el = on('[data-fx]')) { S.fx = { at: T().attempt, k: el.dataset.fx }; renderNext(); tidy(); $(`[data-fx="${el.dataset.fx}"]`).focus({ preventScroll: true }); return; }
+  if (el = on('[data-fxall]')) { const t = T(), k = $('#redoBox [aria-pressed=true][data-fx]').dataset.fx; S.fx = { at: t.attempt, k, all: !(S.fx && S.fx.at === t.attempt && S.fx.all) }; renderNext(); tidy(); $('[data-fxall]').focus({ preventScroll: true }); return; }
+  if (el = on('[data-wf]')) { const t = T(), k = el.dataset.wf, o = wfOff(t); S.wf = { at: t.attempt, off: o.includes(k) ? o.filter(z => z !== k) : [...o, k] }; renderTop(); tidy(); $(`[data-wf="${k}"]`).focus({ preventScroll: true }); return; }
   if (el = on('[data-g]')) { markGuess([+el.dataset.n], el.dataset.g || null); regrade(el); toast({ me: 'Marked as your guess.', no: 'Counted as solved.' }[el.dataset.g] || 'Mark removed.'); return; }
   if (el = on('[data-gall]')) { const v = el.dataset.gall, ns = T().sheet.filter(getSet('unsaid').fn).map(x => x.n); markGuess(ns, v); regrade(el); toast(v === 'me' ? `${plural(ns.length, 'question')} marked as ${ns.length === 1 ? 'your guess' : 'your guesses'}.` : 'Counted as solved.'); return; }
   if (el = on('#checkin [data-ck]')) { el.dataset.ck === 'reset' ? ckReset() : ckOpen(); return; }
@@ -1800,8 +1987,8 @@ document.addEventListener('click', e => {
   if (el = on('[data-q]')) { const n = +el.dataset.q, box = on('[data-in]');
     if (on('#omr')) { S.sel = n; renderOMR(); renderJourney(); if (phone()) openSet(S.filter || 'q:' + n, n); }
     else if (on('#drawer')) { S.dr.n = n; renderDrawer(); } else openSet(box ? box.dataset.in : 'q:' + n, n); return; }
-  if (el = on('a[href^="#"]')) { const to = document.getElementById(el.getAttribute('href').slice(1)); closeDrawer(); if (to) { e.preventDefault(); to.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if (!to.classList.contains('sec') && !to.classList.contains('hero')) { to.classList.remove('flash'); void to.offsetWidth; to.classList.add('flash'); } } return; }
+  if (el = on('a[href^="#"]')) { const to = document.getElementById(el.getAttribute('href').slice(1)); closeDrawer(); if (to) { e.preventDefault(); const dp = to.closest('.deep'); if (dp) showDeep(dp.id); to.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (!to.matches('.sec, .hero, .t-sec, .t-now')) { to.classList.remove('flash'); void to.offsetWidth; to.classList.add('flash'); } } return; }
   if (on('[data-close]') || on('#scrim')) closeDrawer();
 });
 document.addEventListener('keydown', e => { if ($('#vid').open) return; if (S.rt) { rtKey(e); return; } if (S.ck) { if (e.key === 'Escape') ckQuit(); return; } if (e.key === 'Escape') closeDrawer(); if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.mrow')) { e.preventDefault(); e.target.click(); }
@@ -1824,14 +2011,20 @@ function openVid() { clearTimeout(S.ck && S.ck.tm); const v = $('#vid video'); $
 $('#vid').addEventListener('keydown', e => { const v = $('#vid video'), d = { ArrowRight: 5, ArrowLeft: -5 }[e.key]; if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('button') && e.key === ' ') return; if (d) v.currentTime = Math.max(0, Math.min((v.duration || 0) - .1, v.currentTime + d)); else if (e.key === ' ' || e.key === 'k') { if (v.paused) v.play().catch(() => {}); else v.pause(); } else return; e.preventDefault(); e.stopPropagation(); }, true);
 { let t; for (const n of ['seeked', 'volumechange']) $('#vid video').addEventListener(n, () => { clearTimeout(t); t = setTimeout(() => { if ($('#vid').open) $('#vid video').focus(); }, 250); }); }      // the browser's own sliders keep the keys to themselves, so hand the focus back
 // two voices, one picture: switching keeps the moment, and the choice is remembered on this device
-const VOICE = { indian: 'walkthrough-indian.mp4?v=53', universal: 'walkthrough.mp4?v=53' }; let vidAt = 0;
+const VOICE = { indian: 'walkthrough-indian.mp4?v=58', universal: 'walkthrough.mp4?v=58' }; let vidAt = 0;
 function vidVoice(k) { const v = $('#vid video'), was = !v.paused; if (v.readyState) vidAt = v.currentTime; document.querySelectorAll('#vid [data-voice]').forEach(b => b.setAttribute('aria-pressed', b.dataset.voice === k)); if (v.getAttribute('src') === VOICE[k]) return; if (vidAt) v.preload = 'metadata'; v.src = VOICE[k]; if (was) v.play().catch(() => {}); }
 $('#vid video').addEventListener('loadedmetadata', e => { if (vidAt) e.target.currentTime = vidAt; vidAt = 0; });
 document.querySelectorAll('#vid [data-voice]').forEach(b => b.addEventListener('click', () => { store.set('voice', b.dataset.voice); vidVoice(b.dataset.voice); }));
 vidVoice(VOICE[store.get('voice')] ? store.get('voice') : 'universal');
+// the parts of the film: label, start in seconds. A tap jumps there and plays, in either voice, even before the video has loaded
+const CHAPTERS = [['Your score', 10.6], ['What went wrong', 27.7], ['Your exam habits', 42.8], ['Redo your mistakes', 66.4], ['Your BITSAT route', 80.6], ['Go deeper', 102.9], ['After every mock', 123.2]];
+$('#vidCh').innerHTML = CHAPTERS.map(([l, s], i) => `<button data-ch="${i}" title="${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}">${l}</button>`).join('');
+function vidMark(at) { const row = $('#vidCh'), n = CHAPTERS.reduce((a, c, i) => at >= c[1] - .05 ? i : a, -1); if (row.dataset.n === String(n)) return; row.dataset.n = n; [...row.children].forEach((b, i) => i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); const b = row.children[n]; row.scrollLeft = b ? b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2 : 0; }
+$('#vidCh').addEventListener('click', e => { const b = e.target.closest('[data-ch]'); if (!b) return; const v = $('#vid video'), at = CHAPTERS[b.dataset.ch][1]; if (v.readyState) v.currentTime = at; else { vidAt = at; v.preload = 'metadata'; } vidMark(at); v.play().catch(() => {}); });
+for (const n of ['timeupdate', 'seeking']) $('#vid video').addEventListener(n, e => { if (e.target.readyState && !vidAt) vidMark(e.target.currentTime); });
 $('#vidOpen').addEventListener('click', openVid);
 $('#vidX').addEventListener('click', () => $('#vid').close()); $('#vid').addEventListener('close', () => $('#vid video').pause()); $('#vid').addEventListener('click', e => { if (e.target.id === 'vid') $('#vid').close(); });
 D.tests.forEach(t => applyGuesses(t));
 render();
-if (!Object.keys(ckOf(T())).length) ckOpen();      // a fresh mock starts with the check-in; skipped or answered, it never pops up again
+// the check-in never opens by itself: right after three hours nobody wants a form. It waits at the end of the page
 })();
