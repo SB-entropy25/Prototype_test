@@ -2022,7 +2022,7 @@ $('#vidCh').innerHTML = CHAPTERS.map(([l, s], i) => `<button data-ch="${i}" titl
 function vidMark(at) { const row = $('#vidCh'), n = CHAPTERS.reduce((a, c, i) => at >= c[1] - .05 ? i : a, -1); if (row.dataset.n === String(n)) return; row.dataset.n = n; [...row.children].forEach((b, i) => i === n ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')); const b = row.children[n]; row.scrollLeft = b ? b.offsetLeft - row.offsetLeft - (row.clientWidth - b.offsetWidth) / 2 : 0; }
 $('#vidCh').addEventListener('click', e => { const b = e.target.closest('[data-ch]'); if (!b) return; const v = $('#vid video'), at = CHAPTERS[b.dataset.ch][1]; if (v.readyState) v.currentTime = at; else { vidAt = at; v.preload = 'metadata'; } vidMark(at); v.play().catch(() => {}); });
 for (const n of ['timeupdate', 'seeking']) $('#vid video').addEventListener(n, e => { if (e.target.readyState && !vidAt) vidMark(e.target.currentTime); });
-$('#vidOpen').addEventListener('click', openVid);
+for (const id of ['#vidTop', '#vidOpen']) $(id).addEventListener('click', openVid);
 $('#vidX').addEventListener('click', () => $('#vid').close()); $('#vid').addEventListener('close', () => $('#vid video').pause()); $('#vid').addEventListener('click', e => { if (e.target.id === 'vid') $('#vid').close(); });
 D.tests.forEach(t => applyGuesses(t));
 render();

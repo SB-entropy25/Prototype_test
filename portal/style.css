@@ -878,6 +878,8 @@ svg text{font-family:var(--num)}
 .topr{justify-content:flex-end}
 .who,[data-theme=dark] .who{background:none;color:#f1dfea;padding:0;font-size:13px;white-space:nowrap}.who b{background:#fff;color:#5a2046;font-weight:800}
 .thm,[data-theme=dark] .thm{background:rgba(255,255,255,.12);color:#fff;font-size:13px;padding:6px 12px 6px 10px;min-height:34px}.thm:hover,[data-theme=dark] .thm:hover{background:rgba(255,255,255,.22)}
+.t-vtop,[data-theme=dark] .t-vtop{appearance:none;border:0;cursor:pointer;font:700 13px/1 var(--body);background:#f6dd8f;color:#3a1832;border-radius:30px;min-height:34px;padding:0 14px 0 9px;display:flex;align-items:center;gap:4px;white-space:nowrap;flex:none}.t-vtop:hover{background:#ffe9a6}.t-vtop svg{width:18px;height:18px;flex:none}.t-vtop small{font-weight:600;font-size:12px;margin-left:4px;opacity:.72}.t-vtop :is(i,em){font-style:normal}.t-vtop em{display:none}
+.bar .t-vtop:focus-visible{outline-color:#fff}
 .bar :focus-visible{outline:2.5px solid #f6dd8f;outline-offset:2px}
 .wrap>.proto,[data-theme=dark] .wrap>.proto{display:table;margin:14px auto 12px;padding:5px 16px;border-radius:30px;background:#f6dd8f;color:#3a1832;font-size:12.5px;font-weight:600}
 
@@ -1040,3 +1042,9 @@ footer{color:var(--ink-3);text-shadow:none;margin-top:30px}
 /* the video window: jump to a part */
 .vch{display:flex;flex-wrap:wrap;gap:6px;margin:11px 0 0}.vch button{appearance:none;border:1px solid var(--line);background:var(--paper-2);color:var(--ink-2);font:600 13px/1.25 var(--body);border-radius:20px;padding:7px 11px;cursor:pointer;white-space:nowrap}.vch button:hover{border-color:var(--brand);color:var(--ink)}.vch button[aria-current=true]{background:var(--brand);border-color:var(--brand);color:#fff}
 @media (max-width:640px){.vch{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:9px -18px 0;padding:2px 18px}.vch::-webkit-scrollbar{display:none}.vch button{flex:none;padding:9px 13px}}
+
+/* the video button in the top bar: shorter on narrow screens, so the bar never breaks */
+@media (max-width:1100px){.t-vtop small{display:none}.who,[data-theme=dark] .who{font-size:0;gap:0}.who b{font-size:13px}}
+@media (max-width:640px){.t-vtop,[data-theme=dark] .t-vtop{font-size:12.5px;padding:0 11px 0 6px;gap:2px}.t-vtop i{display:none}.t-vtop em{display:inline}}
+@media (max-width:400px){.who{display:none}}
+@media (max-width:350px){.t-vtop em,.t-vtop span{display:none}.t-vtop,[data-theme=dark] .t-vtop{padding:0 8px}}
