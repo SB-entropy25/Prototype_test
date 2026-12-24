@@ -398,7 +398,7 @@ function renderTop() {
       <div class="t-dream"><p class="t-eye">${fix > 0 ? 'With these fixed <small>tap to add or remove</small>' : 'Your dream colleges'}</p>${fix > 0 ? `<p class="t-jump">${s.total} <i>→</i> <b>${tot}</b></p><div class="t-wf" role="group" aria-label="Fixes counted in this score">${t.potential.steps.map(z => `<button data-wf="${z.key}" aria-pressed="${!off.includes(z.key)}"><i aria-hidden="true">${off.includes(z.key) ? '+' : '✓'}</i>${WFN[z.key]} <b>+${z.marks}</b></button>`).join('')}</div>` : ''}
         <ul>${tg.map(c => { const g = c.cutoff - s.total; return `<li class="${g <= 0 ? 'ok' : c.cutoff <= tot ? 'near' : ''}"><span>${c.campus} ${c.short}</span><em>${g <= 0 ? '✓ cleared' : c.cutoff <= tot ? '✓ yours' : `${c.cutoff - tot} short`}</em></li>`; }).join('')}</ul><a href="#goals">Change colleges</a></div></div>
     <div class="t-subs">${t.subjects.map(x => `<button data-set="sec:${x.section}" class="${x.pct === lo ? 'lo' : x.pct === hi ? 'hi' : ''}" data-tip="${x.right} right · ${x.wrong} wrong${x.blank ? ` · ${x.blank} blank` : ''}"><span>${short(x.section)}</span><b>${minus(x.marks)}<small>/${x.max}</small></b><i><u style="width:${Math.max(2, 100 * x.marks / x.max)}%"></u></i><em>ahead of ${Math.min(99, x.pct)}%</em></button>`).join('')}</div>
-    <nav class="t-use" aria-label="How to use this page"><b>How to use this</b><a href="#must"><i>1</i>See what cost you</a><a href="#redoBox"><i>2</i>${!fk ? 'All mistakes fixed ✓' : `Redo ${{ blunder: plural(nB, 'blunder'), gap: plural(nB, 'concept gap'), guess: nB === 1 ? '1 guess' : `${nB} guesses`, blank: `the ${nB} you left` }[fk]}${fk === 'blunder' ? ' today' : ' next'}`}</a><a href="#routePlan"><i>3</i>Follow your route in Mock ${t.mock + 1}</a></nav>`;
+    <nav class="t-use" aria-label="How to use this page"><b>How to use this</b><a href="#must"><i>1</i>See what cost you</a><a href="#redoBox"><i>2</i>${!fk ? 'All mistakes fixed ✓' : `Redo ${{ blunder: plural(nB, 'blunder'), gap: plural(nB, 'concept gap'), guess: nB === 1 ? '1 guess' : `${nB} guesses`, blank: `the ${nB} you left` }[fk]}${fk === 'blunder' ? ' today' : ' next'}`}</a><a href="#routePlan"><i>3</i>Follow your route in Mock ${t.mock + 1}</a><button class="t-show" data-tour>Show me step by step</button></nav>`;
   const three = L.slice(0, 3), rest = L.slice(3), again = c => c.go ? 0 : t.sheet.filter(getSet(c.set, t).fn).filter(x => rtMiss(x) || rtOpen0(x)).length;
   $('#must').innerHTML = `<header><h2>${three.length ? 'What went wrong' : 'Nothing big went wrong'}</h2>${three.length ? `<p>Your ${three.length === 1 ? 'biggest leak' : `${three.length} biggest leaks`}, in order.</p><a class="t-all" href="#fixes">How we count this →</a>` : ''}</header>
     <div class="t-cards">${three.map((c, i) => { const k = again(c); return `<article class="t-card k-${c.key}"><p class="t-no"><i>${i + 1}</i>${i ? '' : '<em>Fix this first</em>'}${i ? `<b>−${c.marks}</b>` : pen(`<b>−${c.marks}</b>`)}<small>${c.unit}</small></p><h3>${c.title}</h3><p class="t-why">${c.why}</p>${c.viz}${repOf(t, c)}<p class="t-do"><b>Fix</b>${c.fix}</p><p class="t-ft">${c.go ? `<a class="t-link" href="${c.go}">See why →</a>` : `<button class="t-link" data-set="${c.set}">See ${c.n === 1 ? 'the question' : `the ${c.n}`} →</button>`}${k ? `<button class="t-re" data-rt="these" data-k="${c.set}">Redo ${k === 1 ? 'it' : `${k === c.n ? 'these' : 'the'} ${k}`}</button>` : ''}</p></article>`; }).join('')}</div>
@@ -2006,7 +2006,7 @@ const isDark = () => document.documentElement.dataset.theme === 'dark', themeUI 
 $('#theme').addEventListener('click', () => { if (isDark()) delete document.documentElement.dataset.theme; else document.documentElement.dataset.theme = 'dark'; store.set('theme', isDark() ? 'dark' : 'light'); themeUI(); });
 themeUI();
 /* the walkthrough video: nothing loads until it is opened */
-function openVid() { clearTimeout(S.ck && S.ck.tm); const v = $('#vid video'); $('#vid').showModal(); v.focus(); v.play().catch(() => {}); }
+function openVid() { store.set('vidSeen', 1); noteOff(); clearTimeout(S.ck && S.ck.tm); const v = $('#vid video'); $('#vid').showModal(); v.focus(); v.play().catch(() => {}); }
 // Space or K: play and pause. Left and right: 5 seconds back and ahead. They work wherever the focus is inside the window
 $('#vid').addEventListener('keydown', e => { const v = $('#vid video'), d = { ArrowRight: 5, ArrowLeft: -5 }[e.key]; if (e.ctrlKey || e.metaKey || e.altKey || e.target.closest('button') && e.key === ' ') return; if (d) v.currentTime = Math.max(0, Math.min((v.duration || 0) - .1, v.currentTime + d)); else if (e.key === ' ' || e.key === 'k') { if (v.paused) v.play().catch(() => {}); else v.pause(); } else return; e.preventDefault(); e.stopPropagation(); }, true);
 { let t; for (const n of ['seeked', 'volumechange']) $('#vid video').addEventListener(n, () => { clearTimeout(t); t = setTimeout(() => { if ($('#vid').open) $('#vid video').focus(); }, 250); }); }      // the browser's own sliders keep the keys to themselves, so hand the focus back
@@ -2026,5 +2026,53 @@ for (const id of ['#vidTop', '#vidOpen']) $(id).addEventListener('click', openVi
 $('#vidX').addEventListener('click', () => $('#vid').close()); $('#vid').addEventListener('close', () => $('#vid video').pause()); $('#vid').addEventListener('click', e => { if (e.target.id === 'vid') $('#vid').close(); });
 D.tests.forEach(t => applyGuesses(t));
 render();
+/* the pencil note at the video button: drawn when the page is first seen, gone after 15 seconds or once the video or the guide opens. Whoever has opened the video once on this device never sees it again */
+const noteOff = () => document.body.classList.remove('vnote');
+{ const at = () => { const b = $('#vidTop').getBoundingClientRect(), w = $('.wrap').getBoundingClientRect(); $('.vn-w').style.left = Math.round(b.left + b.width / 2 - w.left) + 'px'; };
+  const on = () => { if (document.hidden) return; document.removeEventListener('visibilitychange', on); at(); document.body.classList.add('vnote'); setTimeout(noteOff, 15000); };
+  if (!store.get('vidSeen')) { document.addEventListener('visibilitychange', on); on(); addEventListener('resize', at); } }
+
+/* the step-by-step guide: one small box per part of the page, with Back and Next. It lights up the part it talks about */
+const TOUR = [
+  { on: ['.t-ring, .t-say, .t-say > *'], t: () => 'Start with this', p: () => 'Your score, how near your next college is, and the marks you should have had.' },
+  { on: ['.t-dream'], live: '.t-wf button', t: () => $('.t-wf') ? 'What if you fix these?' : 'Your dream colleges', p: () => $('.t-wf') ? 'Tap a mistake to add or remove it. Your score changes at once. Try one now.' : 'See which ones this score clears, and how far the others are.' },
+  { on: ['#must .t-cards', '#must .t-card:first-child'], t: () => 'What went wrong', p: () => `Your biggest leaks, worst first. Every card ends with its fix.${small.matches ? ' Swipe to see them all.' : ''}` },
+  { on: ['#habit .t-me, #habit .t-pats', '#habit .t-pats', '#habit .t-me'], t: () => 'Your exam habits', p: () => 'What you keep doing in the exam without noticing, and what to do about it.' },
+  { on: ['#redoBox', '#redoBox .t-bh, #redoBox .t-types'], t: () => 'Redo your mistakes', p: () => 'Start with blunders, the easiest marks to win back. The Redo button makes a short timed test.' },
+  { on: ['#routePlan', '#routePlan .t-bh, #routePlan .t-days, #routePlan .t-stops', '#routePlan .t-bh, #routePlan .t-days'], t: () => `Your route for Mock ${T().mock + 1}`, p: () => 'What to attempt first and when to move on, planned from how this mock went.' },
+  { on: ['#jump', '#jump button:nth-child(-n+4)'], t: () => 'Want to go deeper?', p: () => 'Open the ones marked ★ Must see first. The rest can wait.' },
+  { on: ['#tabs'], t: () => 'Come back after every mock', p: () => 'Switch mocks here and check that the same mistakes are going away.' }
+];
+{ const tour = $('#tour'), hole = $('.tr-hole'), box = $('.tr-box'), beak = $('.tr-beak'), go = $('.tr-go'), calm = matchMedia('(prefers-reduced-motion:reduce)'); let n = -1, cur = null, run = 0, from = null, side = '';
+  const barH = () => $('.bar').offsetHeight, clamp = (v, a, b) => Math.max(a, Math.min(v, b));
+  // the frame around everything a step points at, as it would sit on the screen with the page scrolled to y
+  const frame = (sel, y = scrollY) => { let l = 1e9, t = 1e9, r = -1e9, b = -1e9; document.querySelectorAll(sel).forEach(e => { const q = e.getBoundingClientRect(); if (q.width && q.height) { l = Math.min(l, q.left); t = Math.min(t, q.top); r = Math.max(r, q.right); b = Math.max(b, q.bottom); } });
+    const W = document.documentElement.clientWidth, d = $(sel.split(',')[0]).closest('.bar') ? 0 : scrollY - y; l = Math.max(5, l - 8); r = Math.min(W - 5, r + 8); return { l, t: t + d - 8, w: r - l, h: b - t + 16 }; };
+  const put = f => { hole.style.cssText = `left:${f.l}px;top:${f.t}px;width:${f.w}px;height:${f.h}px`; cur = f; };
+  const seat = f => { const W = document.documentElement.clientWidth, H = innerHeight, w = box.offsetWidth, h = box.offsetHeight, g = 15, mid = f.l + f.w / 2, my = f.t + f.h / 2; let x = clamp(mid - w / 2, 10, W - w - 10), y;
+    if (f.t + f.h + g + h <= H - 8) { side = 'b'; y = f.t + f.h + g; } else if (f.t - g - h >= 8) { side = 't'; y = f.t - g - h; }
+    else if (f.l + f.w + g + w <= W - 10) { side = 'r'; x = f.l + f.w + g; y = clamp(my - h / 2, 10, H - h - 10); } else if (f.l - g - w >= 10) { side = 'l'; x = f.l - g - w; y = clamp(my - h / 2, 10, H - h - 10); }
+    else { side = ''; x = clamp(f.l + f.w - w - 14, 10, W - w - 10); y = H - h - 10; }
+    box.style.left = x + 'px'; box.style.top = y + 'px'; box.dataset.side = side; beak.style.left = side === 'b' || side === 't' ? clamp(mid - x, 24, w - 24) + 'px' : ''; beak.style.top = side === 'l' || side === 'r' ? clamp(my - y, 24, h - 24) + 'px' : ''; };
+  const pick = () => { const room = innerHeight - barH() - box.offsetHeight - 40, S1 = TOUR[n].on; return S1.find(s => frame(s).h <= room) || S1[S1.length - 1]; };
+  const sync = () => { if (n < 0 || run) return; const f = frame(TOUR[n].now); put(f); seat(f); };
+  function step(i) { const s = TOUR[n = i], me = ++step.id; $('#trN').textContent = `${i + 1} of ${TOUR.length}`; $('#trT').textContent = s.t(); $('#trP').textContent = s.p(); $('.tr-dots').innerHTML = TOUR.map((_, k) => `<i${k === i ? ' class="on"' : ''}></i>`).join('');
+    $('.tr-b').hidden = !i; go.textContent = i === TOUR.length - 1 ? 'Done' : 'Next'; s.now = pick();
+    const max = document.documentElement.scrollHeight - innerHeight, top0 = frame(s.now, 0), y1 = $(s.now.split(',')[0]).closest('.bar') || top0.t + top0.h + box.offsetHeight + 24 <= innerHeight ? 0 : clamp(top0.t - barH() - 8, 0, max), y0 = scrollY, a = cur || frame(s.now), b = frame(s.now, y1), ms = calm.matches || document.hidden ? 0 : cur ? Math.min(620, 340 + Math.abs(y1 - y0) / 6) : 260, t0 = performance.now();
+    box.classList.remove('in'); run = me; clearTimeout(step.tm);
+    const end = () => { if (me !== step.id || run !== me) return; run = 0; clearTimeout(step.tm); scrollTo({ top: y1, behavior: 'instant' }); sync(); box.classList.add('in'); go.focus({ preventScroll: true }); };
+    const tick = now => { if (me !== step.id || run !== me) return; const k = Math.min(1, (now - t0) / ms), e = k < .5 ? 4 * k ** 3 : 1 - (2 - 2 * k) ** 3 / 2; if (k >= 1) return end(); scrollTo({ top: y0 + (y1 - y0) * e, behavior: 'instant' }); put({ l: a.l + (b.l - a.l) * e, t: a.t + (b.t - a.t) * e, w: a.w + (b.w - a.w) * e, h: a.h + (b.h - a.h) * e }); requestAnimationFrame(tick); };
+    if (ms) { requestAnimationFrame(tick); step.tm = setTimeout(end, ms + 250); } else end(); }
+  step.id = 0;
+  const open = by => { if (n >= 0) return; from = by; noteOff(); closeDrawer(); cur = null; tour.hidden = false; document.body.classList.add('touring'); step(0); };
+  const shut = () => { if (n < 0) return; n = -1; run = 0; step.id++; clearTimeout(step.tm); tour.hidden = true; box.classList.remove('in'); document.body.classList.remove('touring'); const f = from && from.isConnected ? from : $('#guide'); f.focus({ preventScroll: true }); };
+  const next = d => { const i = n + d; if (i >= TOUR.length) shut(); else if (i >= 0) step(i); };
+  // while the guide is open only its own box works, plus the buttons a step invites you to try
+  addEventListener('click', e => { const o = e.target.closest && e.target.closest('[data-tour]'); if (n < 0) { if (o) open(o); return; } if (e.target.closest('.tr-x')) shut(); else if (e.target.closest('.tr-go')) next(1); else if (e.target.closest('.tr-b')) next(-1);
+    else if (TOUR[n].live && e.target.closest(TOUR[n].live)) { setTimeout(sync, 0); setTimeout(sync, 260); return; } e.preventDefault(); e.stopPropagation(); }, true);
+  addEventListener('keydown', e => { if (n < 0) return; const k = e.key; if (k === 'Tab') { const L = [...box.querySelectorAll('button:not([hidden])'), ...(TOUR[n].live ? document.querySelectorAll(TOUR[n].live) : [])], i = L.indexOf(document.activeElement); L[(i + (e.shiftKey ? -1 : 1) + L.length) % L.length].focus({ preventScroll: true }); }
+    else if (k === 'Escape') shut(); else if (k === 'ArrowRight') { if (n < TOUR.length - 1) next(1); } else if (k === 'ArrowLeft') next(-1); else { e.stopPropagation(); return; } e.preventDefault(); e.stopPropagation(); }, true);
+  addEventListener('scroll', sync, { passive: true }); addEventListener('resize', () => { if (n >= 0) { cur = null; TOUR[n].now = pick(); run = 0; step.id++; box.classList.add('in'); sync(); } });
+  addEventListener('scroll', () => $('#guide').classList.toggle('mini', scrollY > 160), { passive: true }); }
 // the check-in never opens by itself: right after three hours nobody wants a form. It waits at the end of the page
 })();
